@@ -32,6 +32,8 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 - Editor: cursori, SP, boost e «×» più grandi; il valore modificato sta sotto il totale; ricerca e set a tutta larghezza
 - Matrice a cumulativo: il bollino ①② sta in alto a sinistra e non va più a capo; le pastiglie di «Omaggio ai KO» e dei colpi sono più grandi e non si rubano i tocchi; «Fails (mossa)» si legge in italiano («Fallisce (Mangiasogni)»)
 - Matrice: una mossa che fallisce mostra solo «Fallisce» (il nome resta sugli schermi larghi); il bollino ①② non copre più il numero
+- Matrice: immunità da abilità o strumento e meteo estremo sono tradotte («Immune (Levitazione)», «Fallisce (Pioggia battente)»); sul telefono solo «Immune» o «Fallisce», senza parole spezzate
+- Dettaglio: quando nessuna mossa fa danno, ogni mossa è elencata col motivo, al posto di «Nessuna mossa offensiva disponibile»
 - Editor col tocco: i dieci colpi di Population Bomb stanno su due righe da cinque
 
 ### Importa e piccole rifiniture

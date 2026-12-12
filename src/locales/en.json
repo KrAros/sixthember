@@ -2,6 +2,8 @@
   "ui": {
     "fails": "Fails",
     "fails_move": "Fails ({{mossa}})",
+    "heavy rain": "Heavy Rain",
+    "harsh sunshine": "Harsh Sunshine",
     "immune_type": "Immune (type)",
     "skip_to_content": "Skip to main content",
     "options": "Options",

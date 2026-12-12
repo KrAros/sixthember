@@ -15,8 +15,9 @@ import IconaAzione from './editor/IconaAzione.jsx'
 import { psMassimi, psCorrenti, colorePS } from '../lib/psSlot'
 import useFieldState from '../hooks/useFieldState'
 import useBordiScorrimento from '../hooks/useBordiScorrimento'
+import { immuneLabel } from '../lib/immuneLabel.js'
+import { toTitleCase } from '../utils/toTitleCase.js'
 
-const toTitleCase = s => s.replace(/(^|-)\w/g, c => c.replace('-', ' ').toUpperCase()).trim()
 
 // Fasce di danno della legenda: pallino col colore del numero, testo t3 (mockup).
 const FASCE_LEGENDA = [['bg-green-400', '0–25%'], ['bg-teal-300', '25–50%'], ['bg-orange-400', '50–100%'], ['bg-red-400', '100%+']]
@@ -33,35 +34,6 @@ const Fulmine = () => (
 
 // Sul telefono (< 721 px) il «per primo» è un triangolino nell'angolo.
 const TRIANGOLO = 'border-t-8 border-l-8 border-t-amber-400 border-l-transparent min-[721px]:hidden'
-
-function immuneLabel(result, t) {
-  if (!result?.immune) return null
-  if (result.reason === 'ability') {
-    return { text: `Immune (${result.abilityName})`, cls: 'text-purple-400' }
-  }
-  // Meteo estremo: la mossa non viene ridotta, fallisce. Il colore è quello
-  // del meteo perché la causa è di campo, non del difensore.
-  // La mossa che fallisce da se', senza che il difensore c'entri: oggi solo
-  // Dream Eater contro chi non dorme (`calcEngine.js`, `reason: 'move'`).
-  if (result.reason === 'move') {
-    const mossa = t(`moves.${result.moveName}`, { defaultValue: toTitleCase(result.moveName || '') })
-    // Sul telefono la cella è larga 47-56 px: «(Mangiasogni)» si spezzava a metà parola.
-    return { text: t('ui.fails_move', { mossa }), breve: t('ui.fails'), cls: 'text-gray-400' }
-  }
-  // L'immunita' che viene dallo STRUMENTO e non dall'abilita': oggi solo il
-  // Palloncino contro le mosse Terra (`calcEngine.js`, `reason: 'item'`). Il
-  // colore e' quello degli strumenti, non quello delle abilita': chi legge deve
-  // capire da dove viene lo zero senza aprire il pannello.
-  if (result.reason === 'item') {
-    const nome = toTitleCase(result.itemName || '')
-    return { text: `Immune (${nome})`, cls: 'text-amber-400' }
-  }
-  if (result.reason === 'weather') {
-    const nome = result.weatherName === 'heavy rain' ? 'Heavy Rain' : 'Harsh Sunshine'
-    return { text: `Fails (${nome})`, cls: 'text-sky-400' }
-  }
-  return { text: t('ui.immune_type'), cls: 'text-gray-400' }
-}
 
 // ── DamageCell ────────────────────────────────────────────────────────────────
 

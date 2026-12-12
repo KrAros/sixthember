@@ -9,11 +9,11 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 12/12/2026, alla chiusura di ZZ e YY (**ultima sessione chiusa: ZZ, 12/12/2026**).
+Ultimo aggiornamento: 12/12/2026, alla chiusura di BBB (**ultima sessione chiusa: BBB, 12/12/2026**).
 
 ## Prossima sessione
 
-**Resti della vista telefono: fatti (XX, YY).** In corso, in una sessione a parte: testi delle celle immuni e del pannello quando la mossa fallisce (piano, sezione YY).
+**Resti della vista telefono: fatti (XX, YY, BBB).**
 
 **Rework matrice e dettaglio: fatto (S1, S2, S3).** Restano i minor in `docs/piano-risanamento.md`, sezione MM (parte S3), e le decisioni di Simone sotto. Non rigenerati `lighthouse:gen`, `og:gen` e `layout:gen` (vedi decisioni).
 
