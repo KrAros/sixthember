@@ -513,7 +513,8 @@ function SottoRiga({ tipo, etichetta, numeri, children }) {
   return (
     <div data-sotto-riga={tipo} className="ml-3.5 flex flex-wrap items-center gap-2 rounded-r-md border-l-2 border-purple-700 bg-purple-950/30 px-2 py-1 text-xs">
       <span className="shrink-0 text-gray-400">{etichetta}</span>
-      <div className="flex flex-wrap gap-1 pointer-coarse:gap-x-0.5 pointer-coarse:gap-y-2">{numeri}</div>
+      {/* Dieci colpi da 32 px non stanno su una riga del telefono: cinque per riga, non nove più uno. */}
+      <div className={`flex flex-wrap gap-1 pointer-coarse:gap-x-0.5 pointer-coarse:gap-y-2 ${numeri.length > 6 ? 'pointer-coarse:max-w-[168px]' : ''}`}>{numeri}</div>
       {children}
     </div>
   )

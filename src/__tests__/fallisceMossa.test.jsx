@@ -33,6 +33,15 @@ describe('«Fails» in matrice', () => {
       expect(renderToStaticMarkup(<DamageTable onCellSelect={() => {}} />)).toContain(atteso)
     })
 
+  // La cella da 47-60 px non contiene «(Mangiasogni)»: spezzava la parola e arrivava a 60 px di altezza.
+  it.each([['it', 'Fallisce', 'Mangiasogni'], ['en', 'Fails', 'Dream Eater']])('%s · telefono: solo «%s», il nome resta da 721 px in su', async (lingua, parola, nome) => {
+    await caricaLingua(lingua)
+    Object.assign(iniziale, { team1: squadra('gengar', 'dream eater'), team2: squadra('charizard', 'protect') })
+    const html = renderToStaticMarkup(<DamageTable onCellSelect={() => {}} />)
+    expect(html).toContain(`<span class="min-[721px]:hidden">${parola}</span>`)
+    expect(html).toContain(`<span class="max-[721px]:hidden">${parola} (${nome})</span>`)
+  })
+
   // A cumulativo attivo il disco ①② (14 px, in alto a sinistra) copriva la prima riga del testo che riempie
   // la cella da 47 px («llisce» al posto di «Fallisce»): ora il testo parte sotto il disco.
   it('telefono, a cumulativo: il testo di «Fallisce» parte sotto il disco', async () => {
@@ -41,10 +50,10 @@ describe('«Fails» in matrice', () => {
     Object.assign(iniziale, { team1: t1, team2: squadra('charizard', 'protect') })
     const classeEtichetta = (hash) => {
       globalThis.window = { location: { search: '', origin: 'http://test', pathname: '/', hash } }
-      return renderToStaticMarkup(<DamageTable onCellSelect={() => {}} />).match(/class="([^"]*)">Fallisce \(Mangiasogni\)/)?.[1] ?? ''
+      return renderToStaticMarkup(<DamageTable onCellSelect={() => {}} />).match(/class="([^"]*)"><span class="min-\[721px\]:hidden">Fallisce</)?.[1] ?? ''
     }
-    expect(classeEtichetta('')).not.toContain('max-[721px]:pt-3')
-    expect(classeEtichetta('#c=0.0.t1&c2=1.0.t1')).toContain('max-[721px]:pt-3')
+    expect(classeEtichetta('')).not.toContain('max-[721px]:pt-1')
+    expect(classeEtichetta('#c=0.0.t1&c2=1.0.t1')).toContain('max-[721px]:pt-1')
     delete globalThis.window
   })
 })
