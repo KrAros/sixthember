@@ -19,6 +19,8 @@ import { calcFinalStat } from '../utils/statCalc'
 import pokemonData from '../data/pokemon.json'
 import movesData from '../data/moves.json'
 import { TYPE_NAMES, TYPE_COLORS } from '../data/typeChart'
+import { immuneLabel } from '../lib/immuneLabel.js'
+import { toTitleCase } from '../utils/toTitleCase.js'
 
 // ── Helpers generici ──────────────────────────────────────────────────────────
 //
@@ -592,22 +594,44 @@ function useMosseCalcolate({ atk, def, dir }) {
   // uno fuori: due copie della stessa cosa che potevano divergere.
   const field = useMemo(() => buildField(campo, dir), [campo, dir])
 
-  const computedMoves = useMemo(() => {
+  const tutte = useMemo(() => {
     const attacker = buildAttackerInput(atk)
     const defender = buildDefenderInput(def)
     return (atk.moves || []).filter(Boolean)
       .map(move => ({ move, result: calculateDamage({ attacker, defender, move, field }) }))
-      .filter(({ result }) => result && !result.immune && result.maxPct > 0)
   }, [atk, def, field])
 
+  const computedMoves = tutte.filter(({ result }) => result && !result.immune && result.maxPct > 0)
+  // Servono quando non ne resta nessuna: il dettaglio dice perché.
+  const fallite = tutte.filter(({ result }) => result?.immune)
   const defaultMove = computedMoves.length > 0 ? computedMoves.reduce((a, b) => b.result.maxPct > a.result.maxPct ? b : a) : null
-  return { field, computedMoves, defaultMove }
+  return { field, computedMoves, fallite, defaultMove }
+}
+
+/** Nessuna mossa fa danno: una riga per mossa col suo motivo, o il messaggio se non ce ne sono. */
+function SenzaDanno({ fallite }) {
+  const { t } = useTranslation()
+  if (fallite.length === 0) return <span className="text-xs text-gray-400">{t('ui.no_offensive_moves')}</span>
+  return (
+    <span className="grid gap-0.5 text-xs">
+      {fallite.map(({ move, result }, i) => {
+        // La mossa è già scritta a sinistra: per `reason: 'move'` basta «Fallisce».
+        const { text, breve, cls } = immuneLabel(result, t)
+        return (
+          <span key={i} className="flex items-baseline justify-between gap-2">
+            <span className="text-gray-100">{t(`moves.${move}`, { defaultValue: toTitleCase(move) })}</span>
+            <span className={`text-right ${cls}`}>{result.reason === 'move' ? breve : text}</span>
+          </span>
+        )
+      })}
+    </span>
+  )
 }
 
 function SinglePanel({ entry, onDirezione }) {
   const { t } = useTranslation()
   const { atk, def } = entry
-  const { field, computedMoves, defaultMove } = useMosseCalcolate(entry)
+  const { field, computedMoves, fallite, defaultMove } = useMosseCalcolate(entry)
 
   // La mossa scelta vale per la direzione in cui la si è scelta.
   const chiave = `${entry.ri}.${entry.ci}.${entry.dir}`
@@ -621,7 +645,7 @@ function SinglePanel({ entry, onDirezione }) {
     <div className="grid grid-cols-1 gap-4">
       <Intestazione titolo={t('report.selected_matchup')} />
       <Direzioni dir={entry.dir} atk={atk} def={def} onDirezione={onDirezione} />
-      <div className="text-gray-400 text-xs">{t("ui.no_offensive_moves")}</div>
+      <SenzaDanno fallite={fallite} />
     </div>
   )
 
@@ -837,7 +861,7 @@ export default function ReportPanel({ selection, onDirezione }) {
 export function FasciaDettaglio({ selection, onApri, rif }) {
   const { t } = useTranslation()
   const [voce, seconda] = useVociVive(selection)
-  const { field, defaultMove } = useMosseCalcolate(voce)
+  const { field, fallite, defaultMove } = useMosseCalcolate(voce)
   const ko = defaultMove && verdettoKO(defaultMove.result)
   // Senza KO in un colpo, l'esito del riquadro (mockup: «Garantito 2HKO», «2HKO Possibile 37%»).
   const riquadro = defaultMove && ko.stato === 'no' ? riquadroKO(esitoKO(defaultMove.result, voce.def, field, t), t) : null
@@ -869,7 +893,7 @@ export function FasciaDettaglio({ selection, onApri, rif }) {
                 </span>
               )}
             </span>
-          ) : <span className="text-xs text-gray-400">{t('ui.no_offensive_moves')}</span>}
+          ) : <SenzaDanno fallite={fallite} />}
         </>
       )}
       <span className="text-xs text-gray-400">{t('ui.detail_tap')}</span>

@@ -2,6 +2,8 @@
   "ui": {
     "fails": "Fallisce",
     "fails_move": "Fallisce ({{mossa}})",
+    "heavy rain": "Pioggia battente",
+    "harsh sunshine": "Sole estremo",
     "immune_type": "Immune (tipo)",
     "skip_to_content": "Vai al contenuto principale",
     "options": "Opzioni",
