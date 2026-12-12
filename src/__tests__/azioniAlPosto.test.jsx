@@ -108,7 +108,7 @@ describe('Importa, Esporta, Svuota nell\'editor di ogni team', () => {
   for (const [team, n, altro] of [['team1', 1, 2], ['team2', 2, 1]]) {
     it(`Team ${n}: titolo e tre azioni col proprio nome, nessuna dell'altro team`, () => {
       const h = renderToStaticMarkup(<TeamEditor team={team} />)
-      expect(h).toMatch(new RegExp(`<h3[^>]*>Editor Team ${n}</h3>`))
+      expect(h).toMatch(new RegExp(`<h2[^>]*>Editor Team ${n}</h2>`))
       const b = bottoni(h)
       for (const [azione, visibile] of [['Importa', 'Importa'], ['Esporta', 'Esporta'], ['Svuota', 'Svuota']]) {
         const trovati = b.filter(x => x.ariaLabel === `${azione} Team ${n}`)

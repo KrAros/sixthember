@@ -271,6 +271,7 @@
     "vuoto": "{{nome}}: none",
     "nessuno": "no modifiers",
     "invito": "Hover over a modifier to read what it does.",
+    "invito_touch": "Tap a modifier to read what it does.",
     "gruppo": {
       "attacca": "Attacking",
       "difende": "Defending",

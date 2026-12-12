@@ -271,6 +271,7 @@
     "vuoto": "{{nome}}: nessuno",
     "nessuno": "nessun modificatore",
     "invito": "Passa su un modificatore per leggere cosa fa.",
+    "invito_touch": "Tocca un modificatore per leggere cosa fa.",
     "gruppo": {
       "attacca": "Attacca",
       "difende": "Difende",

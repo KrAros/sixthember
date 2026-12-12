@@ -198,7 +198,7 @@ export default function AzioniTeam({ team }) {
     <>
       {/* Riga `.edh` del mockup: niente fascia né bordo, il margine lo dà la card dell'editor. */}
       <div className="@container flex flex-wrap items-center gap-1 max-[721px]:gap-2">
-        <h3 className="text-sm font-medium text-gray-100">{t('ui.editor_title', { n })}</h3>
+        <h2 className="text-sm font-medium text-gray-100">{t('ui.editor_title', { n })}</h2>
         {/* Sul telefono i tre pulsanti vanno a capo insieme, non uno solo. */}
         <span className="flex-1 max-[721px]:basis-full" />
         {/* Ambra come «Set personali» dello slot: apre una finestra. */}
