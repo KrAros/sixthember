@@ -45,7 +45,8 @@ function immuneLabel(result, t) {
   // Dream Eater contro chi non dorme (`calcEngine.js`, `reason: 'move'`).
   if (result.reason === 'move') {
     const mossa = t(`moves.${result.moveName}`, { defaultValue: toTitleCase(result.moveName || '') })
-    return { text: t('ui.fails_move', { mossa }), cls: 'text-gray-400' }
+    // Sul telefono la cella è larga 47-56 px: «(Mangiasogni)» si spezzava a metà parola.
+    return { text: t('ui.fails_move', { mossa }), breve: t('ui.fails'), cls: 'text-gray-400' }
   }
   // L'immunita' che viene dallo STRUMENTO e non dall'abilita': oggi solo il
   // Palloncino contro le mosse Terra (`calcEngine.js`, `reason: 'item'`). Il
@@ -208,10 +209,10 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
     // ▶/◀ in una colonna da 12 px a sinistra, centrata sulle due righe; sotto i 760 px di matrice sparisce
     // (mockup: la direzione la dice la posizione, sopra T1 e sotto T2, e la legenda).
     const freccia = <span className="w-3 shrink-0 text-center text-xs text-gray-400 @max-[760px]:hidden">{prefix}</span>
-    // Prende il posto del «+». Su telefono sta in alto a sinistra (il ⚡ è a destra); a 360 px la metà è larga 47 px e accanto al numero andava a capo.
+    // Prende il posto del «+». Su telefono sta a filo dell'angolo in alto a sinistra (il ⚡ è a destra); a 360 px la metà è larga 47 px e accanto al numero andava a capo.
     const badge = numero && (
       <span aria-hidden="true"
-        className="absolute top-1 right-1 max-[721px]:top-0.5 max-[721px]:left-0.5 max-[721px]:right-auto max-[721px]:size-3.5 max-[721px]:leading-3.5 w-4 h-4 rounded-full bg-gray-100 text-gray-900 text-xs font-semibold leading-4 text-center">
+        className="absolute top-1 right-1 max-[721px]:top-0 max-[721px]:left-0 max-[721px]:right-auto max-[721px]:size-3.5 max-[721px]:leading-3.5 w-4 h-4 rounded-full bg-gray-100 text-gray-900 text-xs font-semibold leading-4 text-center">
         {numero}
       </span>
     )
@@ -257,7 +258,7 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
         {freccia}
         {goesFirst && <span title={goesFirstTitle} className={`absolute top-0 right-0 ${TRIANGOLO}`} />}
         {/* Contenuto centrato; sotto i 760 px il numero va sopra e i simboli sotto. */}
-        <div className={`flex-1 min-w-0 flex flex-col @max-[760px]:flex-col-reverse ${cumulativo ? 'max-[721px]:pt-[3px]' : ''}`}>
+        <div className={`flex-1 min-w-0 flex flex-col @max-[760px]:flex-col-reverse ${cumulativo ? 'max-[721px]:pt-2.5' : ''}`}>
           {d ? (
             <>
               {/* La matrice non scorre più di lato: le colonne si dividono la
@@ -282,8 +283,11 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
           ) : label ? (
             <>
               {rigaSimboli}
-              <div className={`text-xs font-medium wrap-break-word @max-[760px]:leading-3.5 ${label.cls} ${cumulativo ? 'max-[721px]:pt-3' : ''}`}>
-                {label.text}{badge}
+              <div className={`text-xs font-medium wrap-break-word @max-[760px]:leading-3.5 ${label.cls} ${cumulativo ? 'max-[721px]:pt-1' : ''}`}>
+                {label.breve ? <>
+                  <span className="min-[721px]:hidden">{label.breve}</span>
+                  <span className="max-[721px]:hidden">{label.text}</span>
+                </> : label.text}{badge}
               </div>
             </>
           ) : (
