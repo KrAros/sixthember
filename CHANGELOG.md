@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Tastiera e nomi
+- La ricerca del Pokémon si usa da tastiera: frecce per scorrere, Invio per scegliere, Esc per chiudere
+- Sul telefono i modificatori di squadra dicono «Tocca», non «Passa su»
+- Per i lettori di schermo, Importa ed Esporta dello slot dicono di quale team sono
+
 ### Velocità
 - Slow Start (Regigigas, Varoom) con la levetta accesa dimezza anche la Velocità, non solo l'Attacco
 - Con l'Orbo Adrenalina contro Intimidate il +1 compare anche nella colonna «Mod», nello stadio e nella potenza di Forza Ancestrale
