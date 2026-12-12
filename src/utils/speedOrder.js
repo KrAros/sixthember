@@ -125,26 +125,17 @@ const ITEM_META_VELOCITA = new Set([
  * CONTATI sul vendor, non a memoria — la prima stesura di questo commento
  * diceva che mancavano tutti «per la stessa ragione», e non era vero.
  *
- * Bloccati da uno stato che non modelliamo:
- *   paralisi (÷2, punto 3)      nessuna condizione di stato — §1.12.
- *                               Lo store non ha proprio un campo `status`.
- *   Quick Feet (×1.5, punto d)  idem: si accende con uno status qualsiasi
- *   Slow Start (×0.5, punto e)  richiede il conteggio dei turni in campo
+ * Fuori per scelta:
  *   Unburden (×2, punto f)      richiede «ha PERSO l'item», non «non ha
- *                               item». Un Pokémon senza strumento non è
- *                               sbilanciato: trattare `item: null` come
- *                               Unburden attivo sarebbe SBAGLIATO, non
- *                               incompleto. È l'unico che non va aggiunto
- *                               quando arriverà il resto.
- *                               NOTA (F-2): NCP lo fa proprio nel modo
- *                               ingenuo — `pokemon.item === ""`, riga 337.
- *                               Nella loro interfaccia funziona perché lo
- *                               strumento resta scritto finché non viene
- *                               rimosso. Copiarlo da lì erediterebbe l'errore:
- *                               qui l'oracolo non va trascritto.
+ *                               item». NCP lo fa nel modo ingenuo
+ *                               (`pokemon.item === ""`, riga 337): qui
+ *                               l'oracolo non va trascritto.
  *   Utility Umbrella (punto f)  annulla Chlorophyll e Swift Swim, ma
  *                               l'ombrello non è in `items.json`: è un
  *                               buco di dati, non di motore
+ *
+ * Paralisi (÷2) e Quick Feet (×1,5) ci sono, più sotto. Slow Start (×0,5,
+ * punto e) vale solo con la levetta accesa: il riferimento lo applica sempre.
  *
  * Fatto in F-2:
  *   Surge Surfer (×2, punto f)  raddoppia sul Campo Elettrico. Trascritto dal
@@ -175,7 +166,7 @@ const ITEM_META_VELOCITA = new Set([
  *   Grass/Water Pledge (punto h) le mosse Pledge non esistono nel modello
  *   Quick Powder (punto c)       vale solo per Ditto
  *
- * Finché mancano, il ⚡ della matrice tace nei casi corrispondenti: dice il
+ * Dove manca un ramo, il ⚡ della matrice tace nei casi corrispondenti: dice il
  * falso solo se qualcuno si aspetta che sappia tutto. La sessione F-2 lo
  * dichiara nell'interfaccia insieme alle altre abilità non calcolate.
  *
@@ -223,6 +214,11 @@ export function calcEffectiveSpe(pokemon, weather, tailwind = false, terrain = n
       && String(terrain || '').toLowerCase() === 'electric') {
     altriMod *= 2
   }
+
+  // Punto e — Slow Start: dimezza. Il riferimento (`damage_MASTER.js:327`) lo
+  // fa sempre; noi solo con la levetta, come per l'Attacco.
+  if (ABILITY_EFFECTS[normalizeAbilityKey(pokemon.ability)]?.slowStart
+      && pokemon.abilityFlags?.interruttore === true) altriMod *= 0.5
 
   if (tailwind) altriMod *= 2
 
@@ -286,14 +282,18 @@ function latoPerPreparazione(p) {
   }
 }
 
-/** La Velocità di `p` in campo contro `avversario`, preparazione compresa. */
-export function velocitaContro(p, avversario, weather, tailwind = false, terrain = null) {
-  const prep = preparaCoppia({
+/** Lo stadio di Velocità di `p` contro `avversario`, preparazione compresa. */
+export function stadioVelocita(p, avversario, meteo = null, terreno = null) {
+  return preparaCoppia({
     attaccante: latoPerPreparazione(p),
     difensore:  latoPerPreparazione(avversario),
-    meteo: weather, terreno: terrain,
-  })
-  const stadio = prep.attaccante.boosts.sp
+    meteo, terreno,
+  }).attaccante.boosts.sp
+}
+
+/** La Velocità di `p` in campo contro `avversario`, preparazione compresa. */
+export function velocitaContro(p, avversario, weather, tailwind = false, terrain = null) {
+  const stadio = stadioVelocita(p, avversario, weather, terrain)
   return calcEffectiveSpe((p?.speBoost || 0) === stadio ? p : { ...p, speBoost: stadio }, weather, tailwind, terrain)
 }
 
