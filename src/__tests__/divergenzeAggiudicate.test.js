@@ -30,6 +30,7 @@ import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import { preparaCoppia } from '../lib/preparazione.js'
+import { calcEffectiveSpe } from '../utils/speedOrder.js'
 import { ABILITY_EFFECTS } from '../data/abilityEffects.js'
 import { DANNO_FINE_TURNO_PER_STATO, STATI } from '../lib/rules.js'
 import { vociFineTurnoDaStato } from '../lib/damage.js'
@@ -160,6 +161,26 @@ describe('Battle Bond', () => {
     })
     expect([r.attaccante.boosts.at, r.attaccante.boosts.sa, r.attaccante.boosts.sp])
       .toEqual([0, 0, 0])
+  })
+})
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Slow Start: la Velocità segue la levetta
+// ═══════════════════════════════════════════════════════════════════════════
+
+/**
+ * Il riferimento dimezza la Velocità di Slow Start SEMPRE
+ * (`damage_MASTER.js:327`, `getFinalSpeed` punto e), ma l'Attacco solo con
+ * `abilityOn` (`:1924`). Aggiudicato da Simone (12/12/2026): da noi le due
+ * seguono la stessa levetta. Con la levetta accesa concordiamo col vendor.
+ */
+describe('Slow Start e la Velocità', () => {
+  it('con la levetta spenta non si dimezza, e accesa sì', () => {
+    const spe = (acceso) => calcEffectiveSpe(
+      { key: 'regigigas', ability: 'slow-start', sps: [0, 0, 0, 0, 0, 0],
+        nature: null, abilityFlags: { interruttore: acceso } }, null)
+    expect(spe(false)).toBe(120)
+    expect(spe(true)).toBe(60)
   })
 })
 

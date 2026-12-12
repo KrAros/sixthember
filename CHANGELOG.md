@@ -16,6 +16,10 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Velocità
+- Slow Start (Regigigas, Varoom) con la levetta accesa dimezza anche la Velocità, non solo l'Attacco
+- Con l'Orbo Adrenalina contro Intimidate il +1 compare anche nella colonna «Mod», nello stadio e nella potenza di Forza Ancestrale
+
 ### Icone
 - Slowbro di Galar, Slowking e Stunfisk (anche di Galar) e Floette Fiore Eterno ora usano le icone di Pokémon HOME
 
