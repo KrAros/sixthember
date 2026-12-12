@@ -1130,15 +1130,15 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // l'harness lo passa `false` da tutt'e due le parti. Non e' una divergenza
   // nascosta — e' una casella che nessuno dei due accende — ma e' un confine,
   // e sta scritto invece che essere scoperto.
-  const velocitaDi = (specie, sps, natura, abilita, strumento, stato, boostSp) =>
+  const velocitaDi = (specie, sps, natura, abilita, strumento, stato, boostSp, abilityFlags) =>
     calcEffectiveSpe(
-      { key: specie, sps, nature: natura, speBoost: boostSp, item: strumento, ability: abilita, status: stato },
+      { key: specie, sps, nature: natura, speBoost: boostSp, item: strumento, ability: abilita, status: stato, abilityFlags },
       meteo, false, field.terrain, level,
     )
   const speAttaccante = velocitaDi(
-    atkPokemon, atkSPs, atkNature, atkAbilVera, atkItem, atkStatus, preparazione.attaccante.boosts.sp)
+    atkPokemon, atkSPs, atkNature, atkAbilVera, atkItem, atkStatus, preparazione.attaccante.boosts.sp, atkAbilityFlags)
   const speDifensore = velocitaDi(
-    defPokemon, defSPs, defNature, defAbilVera, defItem, defStatus, preparazione.difensore.boosts.sp)
+    defPokemon, defSPs, defNature, defAbilVera, defItem, defStatus, preparazione.difensore.boosts.sp, defAbilityFlags)
 
   // ── Boost di stat base ───────────────────────────────────────────────────
   // Il boost da usare segue la STATISTICA, non la categoria della mossa.

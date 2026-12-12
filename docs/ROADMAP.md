@@ -46,10 +46,8 @@ Un rimando per voce; il dettaglio sta nel piano.
 - Chat 7: PWA (dalla stessa tabella)
 - Tre test sensibili al carico della macchina (S): misurare quanto oscillano prima di scegliere una soglia
 - Intestazione SPDX di `scripts/ncp/prelude.js` (K)
-- Stadi della preparazione che non arrivano alla Velocità mostrata (F-3): oggi zero casi di caratterizzazione sul percorso
 - Long Reach per nome nel motore (doppia fonte): zero casi di copertura
 - `utility umbrella` e venti `ITEM_EFFECTS` non selezionabili (Punching Glove è da meta)
-- `getFinalSpeed`: paralisi, Quick Feet, Slow Start; Unburden NON va trascritto da NCP
 - Chunk `dati` da 390 kB (`pokemon.json` a caricamento differito); `latin-ext`; navigazione da tastiera nelle tendine
 - Campo `target` in `moves.json` (§1.11), pesi (40 divergenze), 19 specie non mappabili su NCP
 - Clone vecchio `~/vgc-overwhelm` fermo su `main` (da sistemare)
@@ -63,7 +61,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **YY**, 12/12/2026 — tre difetti minori del telefono: «Fallisce», bollino ①②, pastiglie 5+5 (piano, sezione YY).
+- Ultima chiusa: **ZZ**, 12/12/2026 — Slow Start e stadi di Velocità (piano, sezione ZZ).
+- Prima: **YY**, 12/12/2026 — tre difetti minori del telefono: «Fallisce», bollino ①②, pastiglie 5+5 (piano, sezione YY).
 - Prima: **AAA**, 12/12/2026 — generatori `ncp:gen` e `forme:gen` idempotenti (piano, sezione AAA).
 - Prima: **XX**, 11/12/2026 — resti della vista telefono: pastiglie, bollino ①②, «Fails» (piano, sezione XX).
 - Prima: **UU**, 11/12/2026 — nomi veri nelle schede squadra (piano, sezione UU).

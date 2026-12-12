@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-11T14:52:55.654Z",
+    "generatedAt": "2026-12-12T16:39:55.325Z",
     "superficie": [
       "src/calcEngine.js",
       "src/lib",
@@ -542,7 +542,7 @@
         "chiave": "quick feet",
         "prova": {
           "file": "src/utils/speedOrder.js",
-          "riga": 241,
+          "riga": 237,
           "testo": "const quickFeet = normalizeAbilityKey(pokemon.ability) === 'quick-feet'"
         }
       },
@@ -646,7 +646,7 @@
         "chiave": "surge surfer",
         "prova": {
           "file": "src/utils/speedOrder.js",
-          "riga": 222,
+          "riga": 213,
           "testo": "if (normalizeAbilityKey(pokemon.ability) === 'surge-surfer'"
         }
       },
@@ -904,7 +904,7 @@
         "chiave": "choice scarf",
         "prova": {
           "file": "src/utils/speedOrder.js",
-          "riga": 213,
+          "riga": 204,
           "testo": "if (item === 'choice scarf') altriMod *= 1.5"
         }
       },

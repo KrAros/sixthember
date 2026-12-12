@@ -697,18 +697,8 @@ export function preparaSingolo(slot, meteo = null, terreno = null) {
 
   checkParadoxAbilities(lato, terreno ? String(terreno).toLowerCase() : null, normalizzaMeteo(meteo))
   setHighestStat(lato)
-  // `checkBoostSuKO` NON viene chiamata qui, ed è una scelta.
-  //
-  // Se la statistica più alta fosse la Velocità, il +1 di Rapidascesa la
-  // alzerebbe e l'ordine di velocità dovrebbe cambiare. Ma `calcEffectiveSpe`
-  // legge `pokemon.speBoost` — lo stadio messo a mano nell'editor — e non i
-  // boost che escono da qui: applicarlo produrrebbe un numero che nessuno
-  // legge. È esattamente il caso di `rattled`, che `classificazione-badge.mjs`
-  // marca `effetto-non-osservabile` per la stessa ragione.
-  //
-  // Il giorno in cui `calcEffectiveSpe` leggerà i boost preparati, questa
-  // riga va aggiunta e diventa verificabile. Oggi sarebbe codice che nessun
-  // test può dimostrare.
+  // `checkBoostSuKO` NON viene chiamata qui: gli stadi di Velocità di chi ha
+  // un avversario davanti li dà `preparaCoppia`, che la chiama.
 
   return { paradosso: lato.paradosso, statPiuAlta: lato.statPiuAlta }
 }
