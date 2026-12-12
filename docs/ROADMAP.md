@@ -9,11 +9,11 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 12/12/2026, alla chiusura di AAA (**ultima sessione chiusa: AAA, 12/12/2026**).
+Ultimo aggiornamento: 12/12/2026, alla chiusura di YY (**ultima sessione chiusa: YY, 12/12/2026**).
 
 ## Prossima sessione
 
-**Resti della vista telefono: fatti (XX).** Resta «Fallisce (Mangia|sogni)» spezzato a metà parola nella cella da 47 px a 360 (piano, sezione XX).
+**Resti della vista telefono: fatti (XX, YY).** In corso, in una sessione a parte: testi delle celle immuni e del pannello quando la mossa fallisce (piano, sezione YY).
 
 **Rework matrice e dettaglio: fatto (S1, S2, S3).** Restano i minor in `docs/piano-risanamento.md`, sezione MM (parte S3), e le decisioni di Simone sotto. Non rigenerati `lighthouse:gen`, `og:gen` e `layout:gen` (vedi decisioni).
 
@@ -63,7 +63,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **AAA**, 12/12/2026 — generatori `ncp:gen` e `forme:gen` idempotenti (piano, sezione AAA).
+- Ultima chiusa: **YY**, 12/12/2026 — tre difetti minori del telefono: «Fallisce», bollino ①②, pastiglie 5+5 (piano, sezione YY).
+- Prima: **AAA**, 12/12/2026 — generatori `ncp:gen` e `forme:gen` idempotenti (piano, sezione AAA).
 - Prima: **XX**, 11/12/2026 — resti della vista telefono: pastiglie, bollino ①②, «Fails» (piano, sezione XX).
 - Prima: **UU**, 11/12/2026 — nomi veri nelle schede squadra (piano, sezione UU).
 - Prima: **SS**, 11/12/2026 — vista telefono dal mockup approvato; resti nel piano, sezione SS.

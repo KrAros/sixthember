@@ -51,4 +51,11 @@ describe('sotto-riga sotto la mossa', () => {
       }
     }
   })
+
+  // Dieci pastiglie da 32 px non stanno su una riga del telefono: la «10» andava a capo da sola.
+  it('tocco: dieci colpi vanno su 5+5, gli intervalli più corti non hanno tetto', () => {
+    const contenitore = (mossa) => celle([mossa, null, null, null]).h.match(/<div class="(flex flex-wrap gap-1 [^"]*)"/)[1]
+    expect(contenitore('population bomb')).toContain('pointer-coarse:max-w-[168px]')
+    for (const mossa of ['rock blast', 'beat up']) expect(contenitore(mossa)).not.toContain('max-w-')
+  })
 })

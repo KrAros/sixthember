@@ -76,14 +76,15 @@ describe('matrice — segni del cumulativo', () => {
   })
 
   // Telefono (XX): a 360 px la metà è larga 47 px e il bollino accanto al numero andava a capo.
-  // Ora sta nell'angolo in alto a sinistra e, a cumulativo attivo, i numeri di TUTTE le metà
-  // scendono di 3 px insieme (restano allineati). La misura vera è in `prova:telefono`.
+  // Ora sta a filo dell'angolo in alto a sinistra e, a cumulativo attivo, i numeri di TUTTE le metà
+  // scendono di 10 px insieme (restano allineati): a 3 px il disco copriva la prima cifra. La misura vera è in Chrome.
   it('telefono: bollino nell\'angolo, numeri più bassi solo a cumulativo attivo', () => {
     const attivo = rendi('#c=0.1.t1&c2=2.1.t1').html
     const spento = rendi('').html
     expect(attivo).not.toContain('max-[721px]:static')
-    expect(attivo.match(/class="absolute top-1 right-1[^"]*max-\[721px\]:left-0\.5/g)).toHaveLength(2)
-    expect(attivo.match(/max-\[721px\]:pt-\[3px\]/g)).toHaveLength(60)
-    expect(spento).not.toContain('max-[721px]:pt-[3px]')
+    expect(attivo.match(/class="absolute top-1 right-1[^"]*max-\[721px\]:left-0 /g)).toHaveLength(2)
+    expect(attivo.match(/max-\[721px\]:top-0 /g)).toHaveLength(2)
+    expect(attivo.match(/max-\[721px\]:pt-2\.5/g)).toHaveLength(60)
+    expect(spento).not.toContain('max-[721px]:pt-2.5')
   })
 })
