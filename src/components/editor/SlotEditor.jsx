@@ -235,7 +235,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           <span key={b.k} className="group relative">
             <button
               type="button"
-              aria-label={b.nome}
+              // Importa ed Esporta stanno anche in testa all'editor: il nome dice di quale team.
+              aria-label={b.k === 'imp' || b.k === 'exp' ? `${b.nome} (Team ${team === 'team1' ? 1 : 2})` : b.nome}
               onClick={b.vuoto ? undefined : b.onClick}
               disabled={b.vuoto}
               className={`peer flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg transition @min-[35rem]:px-3 hover:bg-gray-700 hover:text-gray-100 focus-visible:outline-2 focus-visible:outline-gray-100 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent ${b.colore}`}

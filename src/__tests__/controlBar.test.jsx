@@ -163,7 +163,8 @@ describe('modificatori di squadra', () => {
   })
 
   it('c\'è la riga della descrizione, annunciata, con l\'invito a passarci sopra', () => {
-    expect(riquadro(spenti())).toMatch(/<p[^>]*aria-live="polite"[^>]*>[^<]*modificatore[^<]*<\/p>/)
+    // Due testi, uno per larghezza: sopra «Passa su», sul telefono «Tocca».
+    expect(riquadro(spenti())).toMatch(/<p[^>]*aria-live="polite"[^>]*><span[^>]*>[^<]*modificatore[^<]*<\/span><span[^>]*>[^<]*modificatore[^<]*<\/span><\/p>/)
   })
 })
 

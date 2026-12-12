@@ -52,7 +52,12 @@ export default function ModificatoriTeam({ lato, nome, valori, onToggle }) {
         </div>
       ))}
       <p aria-live="polite" className="min-h-[27px] border-t border-line pt-2 text-xs text-gray-300">
-        {descritto ? `${nomeDi(descritto)}: ${t(`modificatori.desc.${descritto}`)}` : t('modificatori.invito')}
+        {descritto ? `${nomeDi(descritto)}: ${t(`modificatori.desc.${descritto}`)}` : (
+          <>
+            <span className="max-[721px]:hidden">{t('modificatori.invito')}</span>
+            <span className="min-[721px]:hidden">{t('modificatori.invito_touch')}</span>
+          </>
+        )}
       </p>
     </div>
   )

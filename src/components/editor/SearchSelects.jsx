@@ -2,7 +2,8 @@
 // Copyright (C) 2026 KrAros
 
 import useCalcStore from '../../store/useCalcStore'
-import { useState } from 'react'
+import { useEffect, useId, useState } from 'react'
+import { indiceFrecce } from '../../lib/popupTastiera.js'
 import pokemonData from '../../data/pokemon.json'
 import { cercaSpecie, ordinaPerRoster } from '../../utils/nomiPokemon'
 import movesData   from '../../data/moves.json'
@@ -67,6 +68,9 @@ export function PokemonSearch({ value, onChange }) {
   const [query, setQuery]   = useState('')
   const [focused, setFocused] = useState(false)
   const [open, setOpen]     = useState(false)
+  const [attiva, setAttiva] = useState(-1) // voce scelta con le frecce, -1 = nessuna
+  const id = useId()
+  const idVoce = (i) => `${id}-${i}`
 
   /**
    * ─── LA RICERCA IGNORA I SEGNI, E GUARDA ANCHE IL NOME ───────────────────
@@ -92,6 +96,25 @@ export function PokemonSearch({ value, onChange }) {
     : []
 
   const hasValue = focused ? query.length > 0 : !!value
+  const aperta = open && filtered.length > 0
+
+  // La lista è alta max-h-48: la voce attiva va tenuta in vista.
+  useEffect(() => {
+    if (attiva >= 0) document.getElementById(`${id}-${attiva}`)?.scrollIntoView?.({ block: 'nearest' })
+  }, [attiva, id])
+
+  const scegli = (p) => { onChange(p); setQuery(''); setOpen(false); setAttiva(-1) }
+
+  // Il focus resta nel campo: la voce attiva la annuncia `aria-activedescendant`.
+  const sulTasto = (e) => {
+    if (!aperta) return
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setOpen(false); setAttiva(-1); return }
+    if (e.key === 'Enter') { e.preventDefault(); scegli(filtered[Math.max(attiva, 0)]); return }
+    // Home ed End restano al campo di testo.
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    setAttiva(indiceFrecce(e.key, attiva, filtered.length))
+  }
 
   const handleClear = (e) => {
     e.preventDefault()
@@ -107,8 +130,14 @@ export function PokemonSearch({ value, onChange }) {
         className="h-9 max-[721px]:h-11 w-full min-w-0 rounded-lg bg-gray-800 text-xs max-[721px]:text-base text-gray-100 pl-10 max-[721px]:pl-3 pr-9 max-[721px]:pr-3 outline-none capitalize hover:bg-gray-700 border border-transparent focus:border-brace"
         aria-label={t("ui.search_pokemon")}
         placeholder={t("ui.search_pokemon")}
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={aperta}
+        aria-controls={aperta ? id : undefined}
+        aria-activedescendant={aperta && attiva >= 0 ? idVoce(attiva) : undefined}
+        onKeyDown={sulTasto}
         value={focused ? query : (value || '')}
-        onChange={e => { setQuery(e.target.value); setOpen(true) }}
+        onChange={e => { setQuery(e.target.value); setOpen(true); setAttiva(-1) }}
         onFocus={() => { setFocused(true); setQuery(''); setOpen(true) }}
         onBlur={() => {
           setTimeout(() => { setFocused(false); setOpen(false); setQuery('') }, 150)
@@ -130,13 +159,16 @@ export function PokemonSearch({ value, onChange }) {
           ✕
         </button>
       )}
-      {open && filtered.length > 0 && (
-        <div className="absolute z-50 w-full top-full bg-gray-800 border border-gray-600 rounded mt-1 max-h-48 overflow-y-auto">
-          {filtered.map(p => (
+      {aperta && (
+        <div id={id} role="listbox" aria-label={t("ui.search_pokemon")} className="absolute z-50 w-full top-full bg-gray-800 border border-gray-600 rounded mt-1 max-h-48 overflow-y-auto">
+          {filtered.map((p, i) => (
             <div
               key={p}
-              className="px-2 py-1 text-sm text-gray-300 hover:bg-gray-700 cursor-pointer capitalize"
-              onMouseDown={() => { onChange(p); setQuery(''); setOpen(false) }}
+              id={idVoce(i)}
+              role="option"
+              aria-selected={i === attiva}
+              className={`px-2 py-1 text-sm text-gray-300 hover:bg-gray-700 cursor-pointer capitalize${i === attiva ? ' bg-gray-700' : ''}`}
+              onMouseDown={() => scegli(p)}
             >
               {p}
             </div>
