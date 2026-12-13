@@ -450,7 +450,8 @@ export function decodeTeamsFromURL(encoded) {
 // ─── Inizializzazione: URL ha precedenza su localStorage ─────────────────────
 /**
  * Ordine di priorità per l'idratazione iniziale:
- *  1. Parametro ?share= nell'URL (link condiviso)
+ *  1. Parametro ?share= nell'URL (link condiviso). Se ci sono squadre salvate
+ *     si parte da quelle e il link aspetta un sì (`linkInAttesa`).
  *  2. localStorage (sessione precedente)
  *  3. Team vuoti (primo avvio)
  *
@@ -466,6 +467,10 @@ function getInitialState() {
     if (shared) {
       const decoded = decodeTeamsFromURL(shared)
       if (decoded) {
+        const salvate = loadFromLocalStorage()
+        if (salvate && [...salvate.team1, ...salvate.team2].some(p => p?.key)) {
+          return { ...salvate, field: null, shareError: false, linkInAttesa: decoded }
+        }
         return { team1: decoded.team1, team2: decoded.team2, field: decoded.field, shareError: false }
       }
       shareError = true
@@ -530,6 +535,13 @@ function updateSlot(state, team, index, patch) {
   return { [team]: t }
 }
 
+/** Deciso il link, `?share=` esce dall'indirizzo: F5 non lo ripropone. L'hash resta. */
+function togliShare() {
+  const u = new URL(window.location.href)
+  u.searchParams.delete('share')
+  window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash)
+}
+
 // ─── Store ────────────────────────────────────────────────────────────────────
 let timerAvviso
 
@@ -544,6 +556,17 @@ const useCalcStore = create((set) => ({
   /** true se l'URL conteneva un ?share= illeggibile. Mostrato da App.jsx. */
   shareError: statoIniziale.shareError,
   clearShareError: () => set({ shareError: false }),
+
+  /** Link condiviso letto ma non ancora caricato: sostituirebbe le squadre salvate. */
+  linkInAttesa: statoIniziale.linkInAttesa ?? null,
+  apriLink: () => set((s) => {
+    if (!s.linkInAttesa) return {}
+    const { team1, team2, field } = s.linkInAttesa
+    saveToLocalStorage(team1, team2)
+    togliShare()
+    return { ...field, team1, team2, linkInAttesa: null }
+  }),
+  rifiutaLink: () => { togliShare(); set({ linkInAttesa: null }) },
 
   team1: initialTeam1,
   team2: initialTeam2,
