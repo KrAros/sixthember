@@ -4,8 +4,8 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useCalcStore from '../../store/useCalcStore'
-import { parseShowdownPaste, teamToShowdown, findMoveKey } from '../../utils/showdownIO'
-import pokemonData from '../../data/pokemon.json'
+import { parseShowdownPaste, teamToShowdown, findMoveKey, findPokemonKey } from '../../utils/showdownIO'
+import { nomeCompleto } from '../../utils/nomiPokemon'
 import { PRESETS_BY_SLUG } from '../../data/metaPresets'
 import { salvaSquadra } from '../../lib/libreriaTeam.js'
 import { abilitaPerSpecie } from '../../lib/abilitaSpecie.js'
@@ -15,24 +15,6 @@ import { ICONE, AZIONE_CON_TESTO, bottoneAnnulla, bottonePrincipale } from './ba
 
 // Stessa finestra dell'intestazione della pagina, caricata solo al clic.
 const TeamLibraryModal = lazy(() => import('../TeamLibraryModal.jsx'))
-
-function normalizePokeName(raw) {
-  return raw.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
-}
-
-/**
- * Cerca uno slug in pokemon.json a partire da un nome libero dell'utente.
- * Prova: slug esatto, poi con spazi→trattini, poi match parziale sul campo name.
- */
-function findPokemonSlug(name) {
-  const slug = normalizePokeName(name)
-  if (pokemonData[slug]) return slug
-  const spaced = slug.replace(/-/g, ' ')
-  const found = Object.entries(pokemonData).find(([k, v]) =>
-    v.name?.toLowerCase() === spaced || v.name?.toLowerCase() === slug || k === slug
-  )
-  return found ? found[0] : null
-}
 
 // emptyPokemon non è esportato dallo store: stessi campi di default.
 function buildEmptySlot(key) {
@@ -147,7 +129,7 @@ export default function AzioniTeam({ team }) {
   // la specie; non trovato → segnalato.
   function handleImportNames() {
     const rawNames = namesText
-      .split(/[\n,/]+/)
+      .split(/[\n,/;|]+/)
       .map(s => s.trim())
       .filter(Boolean)
       .slice(0, 6)
@@ -156,7 +138,7 @@ export default function AzioniTeam({ team }) {
     const slots = Array(6).fill(null)
 
     rawNames.forEach((name, i) => {
-      const slug = findPokemonSlug(name)
+      const slug = findPokemonKey(name)
       if (!slug) {
         results.push({ name, status: 'notfound', label: '' })
         return
@@ -175,7 +157,7 @@ export default function AzioniTeam({ team }) {
         results.push({ name, status: 'preset', label: p.label, total: presets.length })
       } else {
         slots[i] = { ...buildEmptySlot(slug), ability: abilitaPerSpecie(slug, null) }
-        results.push({ name, status: 'stat', label: slug })
+        results.push({ name, status: 'stat', label: nomeCompleto(slug) })
       }
     })
 
@@ -196,6 +178,8 @@ export default function AzioniTeam({ team }) {
 
   function handleReset() {
     setTeam(team, Array(6).fill(null))
+    // «Svuota» si spegne e il focus finirebbe sul body: va su «Importa».
+    requestAnimationFrame(() => bottoneImporta.current?.focus())
     mostraAvviso(t('ui.team_cleared', { n }))
   }
 

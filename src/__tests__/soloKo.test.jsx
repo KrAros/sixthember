@@ -31,7 +31,7 @@ function meta(ps, showKoOnly) {
     showKoOnly,
   })
   const html = renderToStaticMarkup(<DamageTable onCellSelect={() => {}} />)
-  const m = html.match(/<div[^>]*role="button"[^>]*aria-label="garchomp uses [^"]*"[^>]*>.*?<\/div>.*?<\/div>/s)
+  const m = html.match(/<div[^>]*role="button"[^>]*aria-label="Garchomp usa [^"]*"[^>]*>.*?<\/div>.*?<\/div>/s)
   if (!m) return null
   return {
     nome: m[0].match(/aria-label="([^"]*)"/)[1],

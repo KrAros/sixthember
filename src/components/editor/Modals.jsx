@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { parseShowdownPaste } from '../../utils/showdownIO.js'
 import { useState } from 'react'
 import useCalcStore from '../../store/useCalcStore'
+import { nomeCompleto } from '../../utils/nomiPokemon'
 import { bottoneAnnulla, bottonePrincipale } from './barraAzioni.js'
 
 // ─── ImportModal (inline nello slot) ─────────────────────────────────────────
@@ -71,7 +72,7 @@ export function ImportModal({ team, index, onClose, alwaysOpen = false }) {
         onChange={e => setText(e.target.value)}
       />
       {warnings.map((w, i) => (
-        <p key={i} className="mt-1.5 text-xs text-yellow-400">⚠ {w}</p>
+        <p key={i} className="mt-1.5 wrap-anywhere text-xs text-yellow-400">⚠ {w}</p>
       ))}
       <div className="mt-2 flex justify-end gap-2">
         {!alwaysOpen && (
@@ -123,25 +124,26 @@ export function DuplicateModal({ team, sourceIndex, onClose }) {
 
   // Tutti gli slot occupati → chiedi dove sovrascrivere
   return (
-    <div className="my-3 mx-1 p-3 bg-gray-900 rounded border border-gray-700">
+    <div onKeyDown={e => { if (e.key === 'Escape') onClose() }} className="my-3 mx-1 p-3 bg-gray-900 rounded border border-gray-700">
       <p className="text-xs text-gray-400 mb-2">{t('editor.all_slots_full')}</p>
       {/* A tutta larghezza: 5 colonne, 3 sul telefono. */}
       <div className="grid grid-cols-5 max-[721px]:grid-cols-3 gap-1">
         {teamData.map((slot, i) => {
           if (i === sourceIndex) return null
-          const name = slot?.key ? slot.key.split('-')[0] : `P${i+1}`
+          const name = slot?.key ? nomeCompleto(slot.key) : `P${i+1}`
           const sprite = slot?.key ? spriteUrl(slot.key) : null
           return (
             <button
               key={i}
               onClick={() => duplicateTo(i)}
+              title={name}
               className="flex min-w-0 flex-col items-center gap-0.5 py-2 rounded bg-gray-700 hover:bg-gray-600 border border-gray-600 transition-colors"
             >
               {sprite && (
                 <img src={sprite} alt={name} className="w-8 h-8 object-contain"
                   onError={e => { const fb = fallbackSpriteUrl(slot.key); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display = 'none' }} />
               )}
-              <span className="max-w-full truncate text-xs text-gray-300 capitalize">{name}</span>
+              <span className="max-w-full px-1 wrap-anywhere text-center text-xs text-gray-300">{name}</span>
             </button>
           )
         })}
@@ -149,6 +151,7 @@ export function DuplicateModal({ team, sourceIndex, onClose }) {
       <div className="mt-3 flex justify-end">
         <button
           onClick={onClose}
+          autoFocus
           className="h-9 max-[721px]:h-11 w-28 max-[721px]:w-full rounded-lg border border-line text-xs text-gray-400 hover:bg-gray-700 hover:text-gray-100"
         >
           {t('ui.cancel')}

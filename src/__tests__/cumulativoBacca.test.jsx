@@ -18,7 +18,7 @@ const pannello = (item) => {
 
 describe('cumulativo e Baccacedro', () => {
   it('senza bacca il KO è garantito e non si nomina nulla', () => {
-    expect(pannello('')).toContain('✓ Garantito KO<')
+    expect(pannello('')).toContain('✓ KO garantito<')
     expect(pannello('')).not.toContain('Baccacedro')
   })
 

@@ -1,5 +1,17 @@
 {
   "ui": {
+    "import_warn_item": "item \"{{nome}}\" not found",
+    "import_warn_pokemon": "Pokémon \"{{nome}}\" not found, skipped",
+    "import_warn_ability": "ability \"{{nome}}\" not found",
+    "import_warn_nature": "nature \"{{nome}}\" not recognized",
+    "import_warn_move": "move \"{{nome}}\" not found",
+    "custom_sets_header": "Custom",
+    "blank_set_confirm_title": "Clear the set?",
+    "blank_set_confirm_body": "Moves, SP, nature and item will be erased. This cannot be undone.",
+    "blank_set_action": "Clear set",
+    "custom_set_name_taken": "A set with this name already exists",
+    "team_library_name_taken": "A team with this name already exists",
+    "search_no_results": "No Pokémon found",
     "fails": "Fails",
     "fails_move": "Fails ({{mossa}})",
     "heavy rain": "Heavy Rain",
@@ -183,6 +195,7 @@
     "toxic": "Toxic"
   },
   "editor": {
+    "sp_max_reached": "{{max}} SP maximum in total: value lowered",
     "selected": "Selected",
     "selected_m": "Selected",
     "status_title": "Status",
@@ -236,6 +249,7 @@
     "move_slot": "Move"
   },
   "eot": {
+    "guaranteed_ko": "Guaranteed {{ko}}",
     "leftovers_recovery": "Leftovers recovery",
     "sitrus_recovery": "Sitrus Berry recovery",
     "guaranteed": "Guaranteed",
@@ -255,6 +269,8 @@
     "hko_possibile": "{{n}}HKO Chance"
   },
   "aria": {
+    "cell": "{{nome}} uses {{mossa}}, {{min}}–{{max}}% damage",
+    "no_move": "no move",
     "switch_language": "Switch language",
     "battle_conditions": "Battle conditions",
     "sp_slider": "{{stat}} SP — slider",

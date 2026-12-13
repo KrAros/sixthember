@@ -118,12 +118,12 @@ describe('e il pannello lo scrive davvero', () => {
   it('il nodo di partenza dice da dove si parte, e solo se serve', () => {
     // A vita piena il nodo torna com'era: «221 HP», niente frazione.
     const pieno = rendi(DIF_MAX)
-    expect(pieno).toContain(`${DIF_MAX} HP`)
-    expect(pieno).not.toContain(`/ ${DIF_MAX} HP`)
+    expect(pieno).toContain(`${DIF_MAX} PS`)
+    expect(pieno).not.toContain(`/ ${DIF_MAX} PS`)
 
     // Ferito, dice tutt'e due i numeri.
     const meta = Math.floor(DIF_MAX / 2)
-    expect(rendi(meta)).toContain(`${meta} / ${DIF_MAX} HP`)
+    expect(rendi(meta)).toContain(`${meta} / ${DIF_MAX} PS`)
   })
 
   it('il VERDETTO scritto nel pannello è quello della cella', () => {
@@ -178,7 +178,7 @@ describe('e il pannello lo scrive davvero', () => {
           computedMoves={[]} activeMoveKey="bulldoze"
           onMoveSelect={() => {}} onClose={() => {}} />))
     }
-    // Il badge si legge «Garantito 4HKO» in un nodo solo, quindi si cerca
+    // Il badge si legge «4HKO garantito» in un nodo solo, quindi si cerca
     // dentro il testo unito e non fra i nodi esatti.
     expect(conBulldoze(DIF_MAX).join(' | ')).toMatch(/\b4HKO\b/)
     expect(conBulldoze(Math.floor(DIF_MAX / 2)).join(' | ')).toMatch(/\b2HKO\b/)
@@ -264,7 +264,7 @@ describe('il badge dice sempre la stessa frase', () => {
    *   KO certo in 1 colpo      100%  ·  1HKO Garantito
    *   KO possibile in 1       12.5%  ·  1HKO Chance     ← inglese, in italiano
    *   KO possibile in 2        2.3%  ·  2HKO            ← manca la parola
-   *   KO certo in 4           100%   ·  Garantito 4HKO  ← ordine invertito
+   *   KO certo in 4           100%   ·  4HKO garantito  ← ordine invertito
    *
    * Cioè: una parola mancante, una non tradotta, e un ordine che cambia.
    *
@@ -290,10 +290,10 @@ describe('il badge dice sempre la stessa frase', () => {
   }
 
   it.each([
-    ['KO certo in un colpo',      'earthquake', 30,      'Garantito 1HKO'],
+    ['KO certo in un colpo',      'earthquake', 30,      '1HKO garantito'],
     ['KO possibile in un colpo',  'earthquake', 110,     '1HKO Possibile'],
     ['KO possibile in due colpi', 'earthquake', DIF_MAX, '2HKO Possibile'],
-    ['KO certo in quattro',       'bulldoze',   DIF_MAX, 'Garantito 4HKO'],
+    ['KO certo in quattro',       'bulldoze',   DIF_MAX, '4HKO garantito'],
   ])('%s → «%s»', (_, mossa, ps, atteso) => {
     expect(badge(mossa, ps)).toContain(atteso)
   })
@@ -359,20 +359,20 @@ describe('nel danno cumulativo il fatto sta sulla scheda di chi lo riguarda', ()
   it('la scheda del difensore mostra i punti salute quando non è intero', () => {
     const meta = Math.floor(DIF_MAX / 2)
     const { difensore } = sezioni(rendiCumulativo(meta))
-    expect(difensore).toContain(`${meta} / ${DIF_MAX} HP`)
+    expect(difensore).toContain(`${meta} / ${DIF_MAX} PS`)
   })
 
   it('e la colonna del danno NON li mostra più: lì parlava dell\'attacco', () => {
     const meta = Math.floor(DIF_MAX / 2)
     const { danno } = sezioni(rendiCumulativo(meta))
     expect(danno, 'la colonna del danno è tornata a dire da dove si parte')
-      .not.toContain(`${meta} / ${DIF_MAX} HP`)
+      .not.toContain(`${meta} / ${DIF_MAX} PS`)
     // Ma il denominatore delle percentuali resta il massimo, e resta lì.
-    expect(danno).toContain(`/ ${DIF_MAX} HP`)
+    expect(danno).toContain(`/ ${DIF_MAX} PS`)
   })
 
   it('a vita piena la scheda non dice niente in più', () => {
     const { difensore } = sezioni(rendiCumulativo(DIF_MAX))
-    expect(difensore).not.toContain(`/ ${DIF_MAX} HP`)
+    expect(difensore).not.toContain(`/ ${DIF_MAX} PS`)
   })
 })

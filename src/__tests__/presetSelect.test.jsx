@@ -13,7 +13,7 @@
  *   · una voce per ogni set meta della specie, filtrati per la reg scelta;
  *   · i set di un'altra reg NON compaiono (un set di un periodo che non si sta
  *     giocando è un consiglio sbagliato presentato come giusto);
- *   · i set personalizzati salvati dall'utente, sotto «★ Custom»;
+ *   · i set personalizzati salvati dall'utente, sotto «★ Personali»;
  *   · la voce selezionata deriva dallo slot corrente (item + ability + nature),
  *     non da uno stato interno: dopo un import il menu deve dire la verità.
  *
@@ -121,17 +121,17 @@ describe('set personalizzati', () => {
     globalThis.localStorage = { getItem: () => JSON.stringify(tutti), setItem() {} }
   }
 
-  it('compaiono in un gruppo «★ Custom» dopo i set meta', () => {
+  it('compaiono in un gruppo «★ Personali» dopo i set meta', () => {
     conSalvati({ [slug]: [custom] })
     const html = render({ currentSlug: slug })
-    expect(html).toContain('>★ Custom</div>')
+    expect(html).toContain('>★ Personali</div>')
     expect(html).toContain('data-valore="custom:abc123"')
-    expect(html.indexOf('★ Custom')).toBeGreaterThan(html.lastIndexOf(`${REG}|`))
+    expect(html.indexOf('★ Personali')).toBeGreaterThan(html.lastIndexOf(`${REG}|`))
   })
 
   it('quelli di un\'altra specie non compaiono', () => {
     conSalvati({ altra: [custom] })
-    expect(render({ currentSlug: slug })).not.toContain('★ Custom')
+    expect(render({ currentSlug: slug })).not.toContain('★ Personali')
   })
 
   it('un salvataggio corrotto non rompe la tendina', () => {

@@ -22,13 +22,13 @@ const riquadro = (item, colpo, defPS) =>
 
 describe('riquadro KO e Baccacedro', () => {
   it('con la bacca servono più colpi (il controllo senza bacca resta a 2)', () => {
-    expect(riquadro('', 55)).toBe('Garantito 2HKO')
-    expect(riquadro('sitrus berry', 55)).toBe('Garantito 3HKO dopo Recupero Baccacedro')
+    expect(riquadro('', 55)).toBe('2HKO garantito')
+    expect(riquadro('sitrus berry', 55)).toBe('3HKO garantito dopo Recupero Baccacedro')
   })
 
   it('su un bersaglio ferito la cura è un quarto del massimo, non del residuo', () => {
     // 60-40=20, +25=45, resta in piedi al secondo (con +15 moriva).
-    expect(riquadro('sitrus berry', 40, 60)).toBe('Garantito 3HKO dopo Recupero Baccacedro')
+    expect(riquadro('sitrus berry', 40, 60)).toBe('3HKO garantito dopo Recupero Baccacedro')
   })
 })
 

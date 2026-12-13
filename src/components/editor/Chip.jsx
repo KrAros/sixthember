@@ -18,6 +18,8 @@ export default function Chip({ icona, valore, nome, aperto = false, onClick, ext
       aria-expanded={aperto}
       aria-label={valore === nome ? nome : `${nome}: ${valore}`}
       onClick={onClick}
+      // Il valore può essere troncato («Lanciafiam…»): al puntatore si legge intero.
+      title={valore === nome ? undefined : String(valore)}
       className={`flex h-9 w-full min-w-0 items-center gap-2 rounded-lg bg-gray-800 px-3 text-left text-xs text-gray-100 hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-gray-100 ${extra}`}
     >
       <span className={`shrink-0 text-brace ${iconaNascosta ? 'invisible' : ''}`} aria-hidden="true">{icona}</span>

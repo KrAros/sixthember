@@ -32,6 +32,7 @@ import { abilitaPerSpecie } from '../../lib/abilitaSpecie.js'
 import useReg, { TUTTE } from '../../store/useReg.js'
 import { loadCustomSets } from '../../lib/setPersonali.js'
 import ScegliChip from './ScegliChip.jsx'
+import ConfermaModale from '../ConfermaModale.jsx'
 import { IconaSet } from './iconeChip.jsx'
 
 // ── PresetSelect ───────────────────────────────────────────────────────────
@@ -93,8 +94,15 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
 
   // Deriva il valore selected dal confronto slot corrente vs preset
   const selected = useMemo(() => {
-    // 1. Controlla se l'utente ha selezionato manualmente qualcosa
-    if (manualSelected[currentSlug] !== undefined) return manualSelected[currentSlug]
+    // 1. La scelta fatta a mano vale finché lo slot le corrisponde ancora:
+    //    cambiata la natura, il chip non continua a dire il set di prima.
+    const scelta = manualSelected[currentSlug]
+    const set = scelta?.startsWith('custom:')
+      ? customPresets.find(p => `custom:${p.id}` === scelta)
+      : metaPresets.find(p => chiaveMeta(p) === scelta)
+    // Ciò che il set non dice (abilità, strumento) non lo smentisce.
+    if (set && currentSlot && scegliCorrispondente(
+      [{ ...set, item: set.item ?? null, ability: set.ability || currentSlot.ability }], currentSlot)) return scelta
     if (!currentSlot || !currentSlug) return '__blank__'
     // 2. Controlla meta preset
     const metaMatch = scegliCorrispondente(metaPresets, currentSlot)
@@ -133,7 +141,17 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
     )
   }
 
+  // «Set vuoto» cancella mosse, SP, natura e strumento: con qualcosa dentro chiede.
+  const [daSvuotare, setDaSvuotare] = useState(false)
+  const pieno = () => !!(currentSlot?.item || currentSlot?.nature ||
+    currentSlot?.moves?.some(Boolean) || currentSlot?.sps?.some(Boolean))
+
   function handleChange(value) {
+    if (value === '__blank__' && pieno()) { setDaSvuotare(true); return }
+    applica(value)
+  }
+
+  function applica(value) {
     setSelected(value)
 
     if (value === '__blank__') {
@@ -163,12 +181,12 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
 
   const etichettaMeta = (p) => regScelta === TUTTE ? `${p.label} · ${p.reg}` : p.label
   const voci = [
-    { chiave: '__blank__', etichetta: t('ui.blank_set') },
-    ...metaPresets.map(p => ({ chiave: chiaveMeta(p), etichetta: etichettaMeta(p) })),
+    { chiave: '__blank__', etichetta: t('ui.blank_set'), letterale: true },
+    ...metaPresets.map(p => ({ chiave: chiaveMeta(p), etichetta: etichettaMeta(p), letterale: true })),
     // La reg si mostra solo quando non si sta filtrando su una sola: altrimenti
     // sarebbe la stessa sigla ripetuta su ogni riga.
     ...(customPresets.length > 0
-      ? [{ intestazione: '★ Custom' }, ...customPresets.map(p => ({ chiave: `custom:${p.id}`, etichetta: `★ ${p.label}` }))]
+      ? [{ intestazione: `★ ${t('ui.custom_sets_header')}` }, ...customPresets.map(p => ({ chiave: `custom:${p.id}`, etichetta: `★ ${p.label}`, letterale: true }))]
       : []),
   ]
   // Il testo del chip viene dal valore scelto, non dall'elenco: se la voce non
@@ -176,7 +194,9 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
   const scelta = voci.find(v => v.chiave === selected) ?? voci[0]
 
   return (
+    <>
     <ScegliChip
+      tagMasc
       icona={<IconaSet />}
       nome={t('aria.preset')}
       larghezza={320}
@@ -186,5 +206,15 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
       onScegli={handleChange}
       apertoIniziale={apertoIniziale}
     />
+    {daSvuotare && (
+      <ConfermaModale
+        titolo={t('ui.blank_set_confirm_title')}
+        testo={t('ui.blank_set_confirm_body')}
+        azione={t('ui.blank_set_action')}
+        onAnnulla={() => setDaSvuotare(false)}
+        onConferma={() => { setDaSvuotare(false); applica('__blank__') }}
+      />
+    )}
+    </>
   )
 }

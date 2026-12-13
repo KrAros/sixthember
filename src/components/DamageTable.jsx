@@ -212,9 +212,9 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
         title={[nomeMossa, ko.stato !== 'no' && etichettaKO(t, ko)].filter(Boolean).join(' — ') || undefined}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(ri, ci, dir) } }}
         aria-label={d
-          ? `${dir === 't1' ? attacker?.key : defender?.key} uses ${d.move}, ${d.result.minPct}–${d.result.maxPct}% damage`
+          ? t('aria.cell', { nome: nomeCompleto((dir === 't1' ? attacker : defender)?.key), mossa: nomeMossa, min: d.result.minPct, max: d.result.maxPct })
             + (ko.stato !== 'no' ? `, ${etichettaKO(t, ko)}` : '')
-          : `${dir === 't1' ? '▶' : '◀'} no move`}
+          : `${dir === 't1' ? '▶' : '◀'} ${t('aria.no_move')}`}
         // La metà riempie la sua metà di cella (griglia a due righe uguali nel <td>):
         // tinta senza buchi e confine fra le due alla stessa altezza su tutta la riga.
         // Sotto i 760 px di matrice va su due righe da 14 px, numero sopra e simboli

@@ -162,6 +162,11 @@ export function PokemonSearch({ value, onChange }) {
           ✕
         </button>
       )}
+      {open && query.length >= 2 && filtered.length === 0 && (
+        <div role="status" className="absolute z-50 w-full top-full bg-gray-800 border border-gray-600 rounded mt-1 px-2 py-1 text-sm text-gray-400">
+          {t('ui.search_no_results')}
+        </div>
+      )}
       {aperta && (
         <div id={id} role="listbox" aria-label={t("ui.search_pokemon")} className="absolute z-50 w-full top-full bg-gray-800 border border-gray-600 rounded mt-1 max-h-48 overflow-y-auto">
           {filtered.map((p, i) => (

@@ -124,10 +124,10 @@ describe('DuplicateModal — la squadra è piena', () => {
 
   it('offre un pulsante per ogni altro slot, e nessuno per quello di partenza', () => {
     const { html } = renderizza(2)
-    // Il nome mostrato è la specie capitalizzata via CSS: nel markup c'è il testo.
-    for (const specie of ['pikachu', 'garchomp', 'rillaboom', 'whimsicott', 'amoonguss'])
+    // Nome intero, non lo slug spezzato («Flutter», B7 di EEE).
+    for (const specie of ['Pikachu', 'Garchomp', 'Rillaboom', 'Whimsicott', 'Amoonguss'])
       expect(html).toContain(`>${specie}</span>`)
-    expect(html).not.toContain('>incineroar</span>')
+    expect(html).not.toContain('>Incineroar</span>')
     expect((html.match(/<button /g) || []).length).toBe(5 + 1) // 5 slot + Annulla
   })
 
