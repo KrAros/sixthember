@@ -91,7 +91,7 @@ beforeAll(async () => {
   renderToString = (await import('react-dom/server')).renderToString
   await import('../i18n.js')
   DamageTable = (await import('../components/DamageTable.jsx')).default
-})
+}, 30_000) // guardia contro un blocco, non una misura di velocità: sotto carico arriva a 5 s
 
 describe('matrice — costo per render', () => {
   it('una griglia 6×6 piena costa due passate per cella, non quattro', () => {
