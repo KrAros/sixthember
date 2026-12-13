@@ -274,14 +274,34 @@ function findAbilityKey(name) {
 // ─── Parser ───────────────────────────────────────────────────────────────────
 
 /**
+ * Rimette la riga vuota dove manca: un nuovo Pokémon comincia da una riga con
+ * « @ », oppure, dopo le mosse, da una riga che è il nome di una specie (una
+ * nota qualunque non deve aprirne uno). Senza, le mosse di tutti finivano sul
+ * primo, in silenzio.
+ */
+function separaPokemon(testo) {
+  let mosse = false
+  let dentro = false
+  return testo.split('\n').map(riga => {
+    const r = riga.trim()
+    if (!r) { mosse = dentro = false; return r }
+    const nuovo = dentro && !r.startsWith('-') &&
+      (r.includes(' @ ') || (mosse && !!findPokemonKey(r)))
+    if (nuovo) mosse = false
+    if (r.startsWith('-')) mosse = true
+    dentro = true
+    return nuovo ? `\n${r}` : r
+  }).join('\n')
+}
+
+/**
  * Parsa una paste Showdown completa (fino a 6 Pokémon separati da righe vuote).
  * Restituisce { pokemon: slot[], warnings: string[] }.
  * I slot hanno la stessa forma di emptyPokemon() nello store.
  */
 export function parseShowdownPaste(paste) {
-  const blocks = paste
-    .replace(/\r\n/g, '\n')
-    .split(/\n{2,}/)
+  const blocks = separaPokemon(paste.replace(/\r\n/g, '\n'))
+    .split(/\n\s*\n/)
     .map(b => b.trim())
     .filter(Boolean)
     .slice(0, 6)

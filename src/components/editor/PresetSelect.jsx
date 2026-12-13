@@ -28,6 +28,7 @@ import useCalcStore from '../../store/useCalcStore'
 import { PRESETS_BY_SLUG } from '../../data/metaPresets'
 import { scegliCorrispondente } from '../../lib/scegliPreset.js'
 import { findMoveKey } from '../../utils/showdownIO.js'
+import { abilitaPerSpecie } from '../../lib/abilitaSpecie.js'
 import useReg, { TUTTE } from '../../store/useReg.js'
 import { loadCustomSets } from '../../lib/setPersonali.js'
 import ScegliChip from './ScegliChip.jsx'
@@ -121,9 +122,10 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
       setNature(team, index, preset.nature.toLowerCase())
     } else {
       // Custom preset: il Pokémon rimane lo stesso
-      if (preset.nature) setNature(team, index, preset.nature)
+      setNature(team, index, preset.nature ?? null)
     }
-    if (preset.item)    setItem(team, index, preset.item)
+    // Un set senza strumento (o natura) li toglie: non restano quelli di prima.
+    setItem(team, index, preset.item ?? null)
     if (preset.ability) setAbility(team, index, preset.ability)
     setSPs(team, index, preset.sps || [0,0,0,0,0,0])
     ;(preset.moves || [null,null,null,null]).forEach((m, mi) =>
@@ -138,7 +140,7 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
       if (currentSlug) setPokemon(team, index, currentSlug)
       setNature(team, index, null)
       setItem(team, index, null)
-      setAbility(team, index, null)
+      setAbility(team, index, abilitaPerSpecie(currentSlug, null))
       setSPs(team, index, [0,0,0,0,0,0])
       ;[0,1,2,3].forEach(mi => setMove(team, index, mi, null))
       return

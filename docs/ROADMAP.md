@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 12/12/2026, alla chiusura di CCC (**ultima sessione chiusa: CCC, 12/12/2026**).
+Ultimo aggiornamento: 13/12/2026, alla chiusura di EEE (**ultima sessione chiusa: EEE, 13/12/2026**).
 
 ## Prossima sessione
 
@@ -27,6 +27,7 @@ Mega di KK non hanno ancora una Megapietra che le attivi.
 
 ## Decisioni aperte di Simone
 
+- **Link condiviso (A6)**: la prima modifica dopo averlo aperto sovrascrive le squadre salvate. Chiedere conferma prima di caricarlo (consigliato) o lasciare così? (piano, sezione EEE)
 - Logo grande dell'anteprima generato con Gemini: condizioni d'uso non verificate (piano, sezione QQ)
 - «Solo KO» e Focalnastro/Robustezza a PS pieni (piano, sezione QQ)
 Non sono lavoro per Claude: sono scelte che sbloccano lavoro. Una decisione si
@@ -40,9 +41,9 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
-- Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; aree 44 px sovrapposte sul tocco, mai provate su un telefono; italiano, «Solo nomi» e set personalizzati da ispezionare
+- Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; aree 44 px sovrapposte sul tocco, mai provate su un telefono
 - Statistiche delle cinque Mega di M-C da ricontrollare contro il gioco (KK): fonte unica, pokemondb
-- Flussi utente a mano (nella tabella «Prima del lancio pubblico» era «la prima cosa in lista»)
+- Difetti medi e minori dei flussi utente (M2, M4-M8, B1-B9) e due casi d'import (piano, sezione EEE)
 - Chat 7: PWA — piano in `docs/superpowers/plans/2026-12-12-pwa.md`, quattro decisioni di Simone prima del codice
 - Tre test sensibili al carico della macchina (S): misurare quanto oscillano prima di scegliere una soglia
 - Intestazione SPDX di `scripts/ncp/prelude.js` (K)
@@ -59,7 +60,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **CCC**, 12/12/2026 — minor del rework, ricerca da tastiera, piano PWA (piano, sezione CCC).
+- Ultima chiusa: **EEE**, 13/12/2026 — flussi utente percorsi a mano, corretti i difetti su numeri sbagliati e squadra persa (piano, sezione EEE).
+- Prima: **CCC**, 12/12/2026 — minor del rework, ricerca da tastiera, piano PWA (piano, sezione CCC).
 - Prima: **BBB**, 12/12/2026 — testi di immunità e mossa che fallisce nel dettaglio (piano, sezione BBB).
 - Prima: **ZZ**, 12/12/2026 — Slow Start e stadi di Velocità (piano, sezione ZZ).
 - Prima: **YY**, 12/12/2026 — tre difetti minori del telefono: «Fallisce», bollino ①②, pastiglie 5+5 (piano, sezione YY).

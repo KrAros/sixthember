@@ -8,6 +8,7 @@ import { parseShowdownPaste, teamToShowdown, findMoveKey } from '../../utils/sho
 import pokemonData from '../../data/pokemon.json'
 import { PRESETS_BY_SLUG } from '../../data/metaPresets'
 import { salvaSquadra } from '../../lib/libreriaTeam.js'
+import { abilitaPerSpecie } from '../../lib/abilitaSpecie.js'
 import IconaAzione from './IconaAzione.jsx'
 import ConfermaModale from '../ConfermaModale.jsx'
 import { ICONE, AZIONE_CON_TESTO, bottoneAnnulla, bottonePrincipale } from './barraAzioni.js'
@@ -66,6 +67,8 @@ export default function AzioniTeam({ team }) {
   const [pasteText, setPasteText]   = useState('')
   const [warnings, setWarnings]     = useState([])
   const [daSvuotare, setDaSvuotare] = useState(false)
+  // Import in attesa di conferma: la squadra che c'è verrebbe sostituita.
+  const [daImportare, setDaImportare] = useState(null)
   // Tab dentro il pannello import: 'showdown' | 'names'
   const [importTab, setImportTab]   = useState('showdown')
   const [namesText, setNamesText]   = useState('')
@@ -126,9 +129,17 @@ export default function AzioniTeam({ team }) {
     setWarnings(w)
     if (pokemon.length === 0) return
     const slots = Array(6).fill(null).map((_, i) => pokemon[i] || null)
-    setTeam(team, slots)
-    mostraAvviso(t('ui.team_imported', { count: pokemon.length, n }))
-    setAperto(false)
+    sostituisci(slots, () => {
+      mostraAvviso(t('ui.team_imported', { count: pokemon.length, n }))
+      setAperto(false)
+    })
+  }
+
+  // Con la squadra vuota si carica subito, altrimenti si chiede prima.
+  function sostituisci(slots, poi) {
+    const applica = () => { setTeam(team, slots); poi?.() }
+    if (squadra.some(s => s?.key)) setDaImportare(() => applica)
+    else applica()
   }
 
   // ── Import da nomi ───────────────────────────────────────────────────────
@@ -163,13 +174,14 @@ export default function AzioniTeam({ team }) {
         }
         results.push({ name, status: 'preset', label: p.label, total: presets.length })
       } else {
-        slots[i] = buildEmptySlot(slug)
+        slots[i] = { ...buildEmptySlot(slug), ability: abilitaPerSpecie(slug, null) }
         results.push({ name, status: 'stat', label: slug })
       }
     })
 
     setNamesResults(results)
-    setTeam(team, slots)
+    // Nessun nome trovato: non si svuota la squadra per sei errori di battitura.
+    if (slots.some(Boolean)) sostituisci(slots)
   }
 
   // ── Export / Svuota ──────────────────────────────────────────────────────
@@ -273,6 +285,16 @@ export default function AzioniTeam({ team }) {
           azione={t('ui.clear_confirm_action', { n })}
           onAnnulla={() => setDaSvuotare(false)}
           onConferma={() => { setDaSvuotare(false); handleReset() }}
+        />
+      )}
+
+      {daImportare && (
+        <ConfermaModale
+          titolo={t('ui.import_overwrite_title', { n })}
+          testo={t('ui.import_overwrite_body')}
+          azione={t('ui.import_overwrite_action')}
+          onAnnulla={() => { setDaImportare(null); setNamesResults([]) }}
+          onConferma={() => { setDaImportare(null); daImportare() }}
         />
       )}
 

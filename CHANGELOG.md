@@ -16,6 +16,14 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Squadre e set
+- Importare sopra una squadra che ha già dei Pokémon chiede conferma; con soli nomi sbagliati la squadra resta com'è
+- Un paste con la riga di separazione mancante o sporca non mette più le mosse di tutti sul primo Pokémon
+- La ✕ accanto alla ricerca chiede conferma prima di cancellare il Pokémon, e si usa anche da tastiera
+- Un set personale senza strumento o natura li toglie, invece di lasciare quelli di prima
+- «Solo nomi» e «Set vuoto» lasciano al Pokémon la sua abilità (Rotom-Wash tiene Levitazione)
+- L'avviso del link condiviso rotto non dice più che i team sono stati svuotati
+
 ### Tastiera e nomi
 - La ricerca del Pokémon si usa da tastiera: frecce per scorrere, Invio per scegliere, Esc per chiudere
 - Sul telefono i modificatori di squadra dicono «Tocca», non «Passa su»
