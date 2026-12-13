@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 13/12/2026, alla chiusura di EEE (**ultima sessione chiusa: EEE, 13/12/2026**).
+Ultimo aggiornamento: 13/12/2026, alla chiusura di FFF (**ultima sessione chiusa: FFF, 13/12/2026**).
 
 ## Prossima sessione
 
@@ -27,7 +27,6 @@ Mega di KK non hanno ancora una Megapietra che le attivi.
 
 ## Decisioni aperte di Simone
 
-- **Link condiviso (A6)**: la prima modifica dopo averlo aperto sovrascrive le squadre salvate. Chiedere conferma prima di caricarlo (consigliato) o lasciare così? (piano, sezione EEE)
 - Logo grande dell'anteprima generato con Gemini: condizioni d'uso non verificate (piano, sezione QQ)
 - «Solo KO» e Focalnastro/Robustezza a PS pieni (piano, sezione QQ)
 Non sono lavoro per Claude: sono scelte che sbloccano lavoro. Una decisione si
@@ -60,7 +59,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **EEE**, 13/12/2026 — flussi utente percorsi a mano, corretti i difetti su numeri sbagliati e squadra persa (piano, sezione EEE).
+- Ultima chiusa: **FFF**, 13/12/2026 — il link condiviso chiede conferma prima di sostituire le squadre salvate (piano, sezione FFF).
+- Prima: **EEE**, 13/12/2026 — flussi utente percorsi a mano, corretti i difetti su numeri sbagliati e squadra persa (piano, sezione EEE).
 - Prima: **CCC**, 12/12/2026 — minor del rework, ricerca da tastiera, piano PWA (piano, sezione CCC).
 - Prima: **BBB**, 12/12/2026 — testi di immunità e mossa che fallisce nel dettaglio (piano, sezione BBB).
 - Prima: **ZZ**, 12/12/2026 — Slow Start e stadi di Velocità (piano, sezione ZZ).

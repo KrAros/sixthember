@@ -17,6 +17,7 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 ## Non ancora rilasciato
 
 ### Squadre e set
+- Aprendo un link condiviso con squadre già salvate, l'app chiede conferma prima di sostituirle
 - Importare sopra una squadra che ha già dei Pokémon chiede conferma; con soli nomi sbagliati la squadra resta com'è
 - Un paste con la riga di separazione mancante o sporca non mette più le mosse di tutti sul primo Pokémon
 - La ✕ accanto alla ricerca chiede conferma prima di cancellare il Pokémon, e si usa anche da tastiera

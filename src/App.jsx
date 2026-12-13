@@ -15,6 +15,7 @@ import ControlBar from './components/ControlBar'
 import AzioniCondivise from './components/AzioniCondivise'
 import RegSelect from './components/RegSelect'
 import DebugPanel from './components/DebugPanel'
+import ConfermaModale from './components/ConfermaModale'
 import { IS_DEBUG } from './lib/debugBus'
 import { modoDettaglio, chiedeVistaPiena, lasciaVistaPiena } from './lib/dettaglio'
 import { selezioneOrfana } from './lib/selezioneVoce'
@@ -57,6 +58,9 @@ function App() {
   const vuota = useCalcStore(s => !s.team1.some(p => p?.key) && !s.team2.some(p => p?.key))
   const shareError      = useCalcStore(s => s.shareError)
   const clearShareError = useCalcStore(s => s.clearShareError)
+  const linkInAttesa    = useCalcStore(s => s.linkInAttesa)
+  const apriLink        = useCalcStore(s => s.apriLink)
+  const rifiutaLink     = useCalcStore(s => s.rifiutaLink)
   const setTeam1Focus = useCalcStore(s => s.setTeam1Focus)
   const setTeam2Focus = useCalcStore(s => s.setTeam2Focus)
 
@@ -133,7 +137,8 @@ function App() {
               Largo 420 come nel mockup; sotto i 1241 px si stringe, o la matrice perde i nomi delle mosse. */}
           <div className={modo === 'colonna' ? 'grid grid-cols-[minmax(0,1fr)_clamp(360px,calc(100vw-821px),420px)] gap-4 items-start' : undefined}>
             <ErrorBoundary>
-              <DamageTable onCellSelect={handleCellSelect} chiusure={chiusure} selezionaRef={selezionaCella} />
+              {/* Col link in attesa non si monta: leggerebbe `#c=` sulle squadre sbagliate (e lo cancellerebbe). */}
+              {!linkInAttesa && <DamageTable onCellSelect={handleCellSelect} chiusure={chiusure} selezionaRef={selezionaCella} />}
             </ErrorBoundary>
             {modo === 'colonna' && (
               <aside aria-label={t('ui.detail_title')} className={`mb-4 min-w-0 ${vuota ? 'self-stretch' : ''}`}>
@@ -148,6 +153,16 @@ function App() {
           </div>
 
           {/* ControlBar */}
+          {linkInAttesa && (
+            <ConfermaModale
+              titolo={t('ui.share_confirm_title')}
+              testo={t('ui.share_confirm_body')}
+              azione={t('ui.share_confirm_action')}
+              onAnnulla={rifiutaLink}
+              onConferma={apriLink}
+            />
+          )}
+
           {shareError && (
             <div
               role="alert"
