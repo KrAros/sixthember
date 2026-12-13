@@ -19,6 +19,7 @@ import { normalizeAbilityKey } from '../data/abilityEffects.js'
 import { NATURES }   from '../data/natures.js'
 import { EV_PER_SP, MAX_SP_PER_STAT, MAX_SP_TOTAL } from '../lib/rules.js'
 import { abilitaPerSpecie } from '../lib/abilitaSpecie.js'
+import i18n from '../i18n.js'
 
 /**
  * ─── SP ⇄ EV ───────────────────────────────────────────────────────────────
@@ -219,7 +220,7 @@ function risolviChiaveSpecie(norm) {
  * Il marcatore di genere ricade qui da solo: `Basculegion (M)` si unisce in
  * `basculegion-m`, che è una chiave vera.
  */
-function findPokemonKey(name) {
+export function findPokemonKey(name) {
   const diretto = risolviChiaveSpecie(normalizzaNome(name))
   if (diretto) return diretto
 
@@ -229,8 +230,17 @@ function findPokemonKey(name) {
     return risolviChiaveSpecie(normalizzaNome(fuori + '-' + dentro))
         ?? risolviChiaveSpecie(normalizzaNome(dentro))
         ?? risolviChiaveSpecie(normalizzaNome(fuori))
+        ?? senzaGenere(name)
   }
   return null
+}
+
+// «Bruno (Garchomp) (M)»: soprannome, specie e genere insieme.
+function senzaGenere(name) {
+  const m = name.match(/^(.*\S)\s*\(([MF])\)\s*$/)
+  if (!m) return null
+  const specie = m[1].match(/\(([^()]+)\)\s*$/)?.[1] ?? m[1]
+  return risolviChiaveSpecie(normalizzaNome(`${specie}-${m[2]}`)) ?? findPokemonKey(m[1])
 }
 
 /**
@@ -300,7 +310,8 @@ function separaPokemon(testo) {
  * I slot hanno la stessa forma di emptyPokemon() nello store.
  */
 export function parseShowdownPaste(paste) {
-  const blocks = separaPokemon(paste.replace(/\r\n/g, '\n'))
+  // Le intestazioni «=== [formato] nome ===» del teambuilder non sono Pokémon.
+  const blocks = separaPokemon(paste.replace(/\r\n/g, '\n').replace(/^\s*===.*===\s*$/gm, ''))
     .split(/\n\s*\n/)
     .map(b => b.trim())
     .filter(Boolean)
@@ -308,6 +319,8 @@ export function parseShowdownPaste(paste) {
 
   const warnings = []
   const pokemon  = []
+  const avvisa = (idx, chiave, nome) =>
+    warnings.push(`Slot ${idx + 1}: ${i18n.t(`ui.import_warn_${chiave}`, { nome })}`)
 
   for (const [blockIdx, block] of blocks.entries()) {
     const lines = block.split('\n').map(l => l.trim()).filter(Boolean)
@@ -321,7 +334,7 @@ export function parseShowdownPaste(paste) {
       const [pokePart, itemPart] = lines[0].split(' @ ')
       pokeRawName = pokePart.trim()
       itemKey = findItemKey(itemPart.trim())
-      if (!itemKey) warnings.push(`Slot ${blockIdx + 1}: item "${itemPart.trim()}" not found.`)
+      if (!itemKey) avvisa(blockIdx, 'item', itemPart.trim())
     }
 
     // Le parentesi le scioglie `findPokemonKey`: possono essere un nickname
@@ -330,7 +343,7 @@ export function parseShowdownPaste(paste) {
     // si faceva prima, impediva alla regola di vedere il caso.
     const pokemonKey = findPokemonKey(pokeRawName)
     if (!pokemonKey) {
-      warnings.push(`Slot ${blockIdx + 1}: Pokémon "${pokeRawName}" not found, skipped.`)
+      avvisa(blockIdx, 'pokemon', pokeRawName)
       continue
     }
 
@@ -346,7 +359,7 @@ export function parseShowdownPaste(paste) {
       if (line.startsWith('Ability:')) {
         const raw = line.replace('Ability:', '').trim()
         abilityKey = findAbilityKey(raw)
-        if (!abilityKey) warnings.push(`Slot ${blockIdx + 1}: abilità "${raw}" non trovata.`)
+        if (!abilityKey) avvisa(blockIdx, 'ability', raw)
 
       } else if (line.startsWith('SPs:')) {
         /**
@@ -418,14 +431,18 @@ export function parseShowdownPaste(paste) {
       } else if (line.endsWith(' Nature')) {
         const n = line.replace(' Nature', '').trim().toLowerCase()
         if (NATURES.includes(n)) nature = n
-        else warnings.push(`Slot ${blockIdx + 1}: nature "${n}" not recognized.`)
+        else avvisa(blockIdx, 'nature', n)
 
       } else if (line.startsWith('- ') && moveIdx < 4) {
         const raw     = line.slice(2).trim()
         const moveKey = findMoveKey(raw)
         if (moveKey) moves[moveIdx] = moveKey
-        else warnings.push(`Slot ${blockIdx + 1}: mossa "${raw}" non trovata.`)
+        else avvisa(blockIdx, 'move', raw)
         moveIdx++
+
+      } else if (/nature/i.test(line) && !line.startsWith('-')) {
+        // «Brave Naturee»: scritta male, prima spariva senza dire niente.
+        avvisa(blockIdx, 'nature', line)
       }
       // IVs, Level, Shiny, Tera Type → ignorati (Champions format)
     }

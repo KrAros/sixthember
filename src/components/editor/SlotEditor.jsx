@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { useState, lazy, Suspense } from 'react'
+import { useState, useRef, lazy, Suspense } from 'react'
 import { STAT_NAMES } from '../../utils/statCalc'
 import pokemonData from '../../data/pokemon.json'
 import movesData   from '../../data/moves.json'
@@ -142,13 +142,26 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const boostFields = [null,'atkBoost','defBoost','spAtkBoost','spDefBoost','speBoost']
 
   const handleSp = (i, val) => {
-    const newVal = Math.min(MAX_SP_PER_STAT, Math.max(0, val))
+    let newVal = Math.min(MAX_SP_PER_STAT, Math.max(0, val))
     const newSPs = [...sps]
-    const diff   = newVal - sps[i]
-    if (diff > remaining) return
+    // Oltre il residuo si ferma al massimo e lo dice; scendere si può sempre.
+    if (newVal > sps[i] && newVal - sps[i] > remaining) {
+      newVal = sps[i] + Math.max(0, remaining)
+      mostraAvviso(t('editor.sp_max_reached', { max: MAX_SP_TOTAL }))
+    }
     newSPs[i] = newVal
     setSPs(team, index, newSPs)
   }
+
+  // I pannelli Importa/Duplica sono dello slot su cui si sono aperti.
+  const [slotPannelli, setSlotPannelli] = useState(index)
+  if (slotPannelli !== index) {
+    setSlotPannelli(index)
+    setShowImport(false)
+    setShowDuplicate(false)
+  }
+
+  const barra = useRef(null)
 
   const handlePokemonChange = (key) => {
     // La ✕ della ricerca cancella tutto lo slot: stessa conferma di «Elimina».
@@ -224,7 +237,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           nello stesso ordine dell'intestazione del team. Conta la larghezza
           dell'editor, non della finestra.
           Duplica/Esporta/Elimina restano disabilitati se lo slot è vuoto. */}
-      <div role="toolbar" aria-label={t('editor.actions')} className="@container mb-1 flex items-center justify-end gap-1 text-xs">
+      <div ref={barra} role="toolbar" aria-label={t('editor.actions')} className="@container mb-1 flex items-center justify-end gap-1 text-xs">
         {[
           // Set personali: visibile solo se c'è un Pokémon nello slot. Icona della finestra che apre.
           data && { k: 'set', nome: t('editor.manage_custom_sets'), breve: t('editor.manage_custom_sets'), onClick: () => setShowCustomModal(true), colore: 'text-amber-300', d: ICONE.appunti },
@@ -237,6 +250,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           <span key={b.k} className="group relative">
             <button
               type="button"
+              data-azione={b.k}
               // Importa ed Esporta stanno anche in testa all'editor: il nome dice di quale team.
               aria-label={b.k === 'imp' || b.k === 'exp' ? `${b.nome} (Team ${team === 'team1' ? 1 : 2})` : b.nome}
               onClick={b.vuoto ? undefined : b.onClick}
@@ -268,7 +282,11 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           testo={t('editor.delete_body')}
           azione={t('editor.delete_named', { name: nomeCompleto(pokemon.key) })}
           onAnnulla={() => setConfermaElimina(false)}
-          onConferma={() => { setConfermaElimina(false); setPokemon(team, index, ''); setAbility(team, index, '') }}
+          onConferma={() => {
+            setConfermaElimina(false); setPokemon(team, index, ''); setAbility(team, index, '')
+            // «Elimina» si spegne e il focus finirebbe sul body: va su «Importa».
+            requestAnimationFrame(() => barra.current?.querySelector('[data-azione="imp"]')?.focus())
+          }}
         />
       )}
 

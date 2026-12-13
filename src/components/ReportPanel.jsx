@@ -177,7 +177,7 @@ function esitoKO(result, def, field, t) {
     if (!bacca && eot === 0) return { text: `${voci.map(v => etichettaVoce(v, t)).join(` ${t('eot.and')} `)} ${t('eot.neutralize')}`, hkoSuffix: null }
 
     if (best.guaranteed) {
-      return { text: `${t('eot.guaranteed')} ${label} ${t('eot.after')} ${condStr}`, hits: best.hits, hkoSuffix: label, guaranteed: true, coda: condStr }
+      return { text: `${t('eot.guaranteed_ko', { ko: label })} ${t('eot.after')} ${condStr}`, hits: best.hits, hkoSuffix: label, guaranteed: true, coda: condStr }
     }
     return { text: `${best.pct}% ${t('eot.chance_to')} ${label} ${t('eot.after')} ${condStr}`, hits: best.hits, hkoSuffix: label, pct: best.pct, coda: condStr }
   })()
@@ -338,7 +338,7 @@ function Valori({ valori, soglia, ko, min, max }) {
       </div>
       <div className="mt-2 flex justify-between gap-2 text-xs text-gray-400">
         <span>{t('report.min')} {min}</span>
-        <span className="text-center">{t('report.ko_threshold')}: ≥ {soglia} HP</span>
+        <span className="text-center">{t('report.ko_threshold')}: ≥ {soglia} {t('ui.siglaPuntiSalute')}</span>
         <span>{t('report.max')} {max}</span>
       </div>
       </>}
@@ -540,7 +540,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
       <div id="damage-breakdown-card">
         <h3 className="mb-1 text-sm/[1.4] font-semibold text-gray-100">{t('report.turn_breakdown')}</h3>
         <div>
-          <Riga etichetta={`${t('report.start')} · ${nomeDif}`} valore={`${ferito ? `${psIniziali} / ${defHP}` : defHP} HP`}>
+          <Riga etichetta={`${t('report.start')} · ${nomeDif}`} valore={`${ferito ? `${psIniziali} / ${defHP}` : defHP} ${t('ui.siglaPuntiSalute')}`}>
             {/* Da quanti punti salute parte il turno: «111 HP» da solo non dice che
                 manca qualcosa. Scelta di Simone fra tre: la barra mostra il VUOTO,
                 col colore della barra dell'editor (`colorePS`). A vita piena non c'è. */}
@@ -556,12 +556,12 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           {rigaPS(hpAfterMove, 'dopo-mossa')}
           {!isOHKO && <>
             {baccaScatta && <>
-              <Riga etichetta={t('report.sitrus_berry')} valore={`+${sitrusHeal} HP`} cls="text-green-400" />
+              <Riga etichetta={t('report.sitrus_berry')} valore={`+${sitrusHeal} ${t('ui.siglaPuntiSalute')}`} cls="text-green-400" />
               {rigaPS(hpAfterSitrus, 'dopo-sitrus')}
             </>}
             {passi.map(({ voce, range }) => (
               <Fragment key={`passo-${voce.chiave}`}>
-                <Riga etichetta={nomeVoce(voce, t)} valore={`${voce.hp >= 0 ? '+' : '−'}${Math.abs(voce.hp)} HP`}
+                <Riga etichetta={nomeVoce(voce, t)} valore={`${voce.hp >= 0 ? '+' : '−'}${Math.abs(voce.hp)} ${t('ui.siglaPuntiSalute')}`}
                   cls={voce.hp >= 0 ? 'text-green-400' : 'text-red-400'} />
                 {rigaPS(range, `dopo-${voce.chiave}`)}
               </Fragment>
@@ -734,7 +734,7 @@ export function CumulativePanel({ entries }) {
   // SALUTE CHE HA, non contro il 100% del massimo. Colori del mockup: rosso il
   // KO certo, ambra il probabile, terziario il «niente KO».
   const verdetto = !cumulative ? null :
-    cumulative.prob >= 1 ? { text: '✓ ' + t('eot.guaranteed') + ' KO', cls: 'text-red-400' } :
+    cumulative.prob >= 1 ? { text: '✓ ' + t('eot.guaranteed_ko', { ko: 'KO' }), cls: 'text-red-400' } :
     cumulative.koOf16 > 0    ? { text: `⚡ ${t('report.likely_ko')} (${cumulative.koOf16}/16)`, cls: 'text-amber-400' } :
                                { text: '✗ ' + t('report.no_ko'), cls: 'text-gray-400' }
   // Se è la bacca a cambiare l'esito lo si dice: «Nessun KO» con 115% sembra un errore.
@@ -760,7 +760,7 @@ export function CumulativePanel({ entries }) {
         {psMax > 0 && psOra < psMax && (
           <div className="mx-auto mt-1.5 w-28">
             <div className="text-[12px] font-medium text-gray-100 whitespace-nowrap">
-              {psOra} / {psMax} HP
+              {psOra} / {psMax} {t('ui.siglaPuntiSalute')}
             </div>
             <div className="mt-1 h-1.5 rounded-full bg-gray-800 overflow-hidden"
                  title={`${Math.round(psOra / psMax * 100)}%`}>
@@ -777,7 +777,7 @@ export function CumulativePanel({ entries }) {
           <div className="text-[12px] text-gray-400">{t("report.combined_damage")}</div>
           <div className="whitespace-nowrap text-[28px]/[1.2] font-medium text-gray-100">{cumulative.minPct} – {cumulative.maxPct}%</div>
           <div className="text-[12px] text-gray-400">
-            {cumulative.minSum} – {cumulative.maxSum} HP / {cumulative.defHP} HP
+            {cumulative.minSum} – {cumulative.maxSum} {t('ui.siglaPuntiSalute')} / {cumulative.defHP} {t('ui.siglaPuntiSalute')}
           </div>
           <div className={`mt-1 text-sm font-semibold ${badge.cls}`}>{badge.text}</div>
         </div>

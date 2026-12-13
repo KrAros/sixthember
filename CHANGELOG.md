@@ -16,6 +16,15 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Italiano, import e rifiniture
+- In italiano: avvisi d'import, nomi accessibili della matrice, «PS» al posto di «HP», «KO garantito», menu dei set
+- Import: riconosce «Soprannome (Specie) (M)», salta le intestazioni `===` del teambuilder, «Solo nomi» capisce «Mega X», «Alolan X», `;` e `|`; una natura scritta male viene segnalata
+- SP oltre il totale: il valore si ferma al massimo e lo dice
+- «Set vuoto» chiede conferma; il chip del set non resta sul nome vecchio se cambi il set a mano
+- Nomi doppi di set e squadre rifiutati; nomi lunghi non sbordano
+- Ricerca senza risultati con messaggio; il focus non si perde dopo «Elimina» e «Svuota»; «Duplica» si chiude con Esc; cambiando slot il pannello d'import si chiude
+- Le mosse troncate si leggono intere passando il puntatore
+
 ### Squadre e set
 - Aprendo un link condiviso con squadre già salvate, l'app chiede conferma prima di sostituirle
 - Importare sopra una squadra che ha già dei Pokémon chiede conferma; con soli nomi sbagliati la squadra resta com'è

@@ -86,7 +86,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
               <span className="min-w-0">
                 <span className="flex min-h-6 flex-wrap items-center gap-x-2">
                   {o.icona && <span className="[&>svg]:block">{o.icona}</span>}
-                  <span className="relative top-[0.11em] font-medium capitalize">{o.etichetta}</span>
+                  <span className={`relative top-[0.11em] min-w-0 wrap-anywhere font-medium ${o.letterale ? '' : 'capitalize'}`}>{o.etichetta}</span>
                   {o.effetto && <span className="text-xs font-normal">{o.effetto}</span>}
                   {/* Il nome accessibile resta quello della voce: aria-selected dice già «selezionata». */}
                   {sel(o) && <span aria-hidden="true" className="inline-block rounded-md border border-brace/40 px-2 text-xs leading-[1.4] font-medium text-brace"><span className="relative top-[0.1em]">{t(tagMasc ? 'editor.selected_m' : 'editor.selected')}</span></span>}

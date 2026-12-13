@@ -65,8 +65,11 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
   function handleSave() {
     const trimmed = saveName.trim()
     if (!trimmed) { setSaveError(t('ui.custom_set_name_empty')); return }
-    setSaveError('')
     const all = loadCustomSets()
+    if (all[slug]?.some(s => s.label.toLowerCase() === trimmed.toLowerCase())) {
+      setSaveError(t('ui.custom_set_name_taken')); return
+    }
+    setSaveError('')
     const entry = {
       id: Date.now().toString(),
       label: trimmed,
@@ -141,7 +144,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
 
             <label htmlFor="nome-set" className="block text-xs text-gray-400">{t('ui.custom_set_label')}</label>
             <input
-              id="nome-set" data-autofocus ref={campoNome}
+              id="nome-set" data-autofocus ref={campoNome} maxLength={40}
               className="w-full h-9 max-[721px]:h-11 bg-gray-800 text-gray-200 text-xs rounded-lg px-2 border border-gray-600 focus:border-brace placeholder-gray-400"
               placeholder={t('ui.custom_set_name')}
               value={saveName}
