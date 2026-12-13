@@ -95,7 +95,8 @@ export function PokemonSearch({ value, onChange }) {
     ? ordinaPerRoster(ALL_POKEMON.filter(p => cercaSpecie(p, query))).slice(0, 20)
     : []
 
-  const hasValue = focused ? query.length > 0 : !!value
+  // Col focus nel campo la ✕ resta: smontata, Tab la saltava.
+  const hasValue = !!value || (focused && query.length > 0)
   const aperta = open && filtered.length > 0
 
   // La lista è alta max-h-48: la voce attiva va tenuta in vista.
@@ -147,7 +148,9 @@ export function PokemonSearch({ value, onChange }) {
         <button
           type="button"
           aria-label={t('aria.clear_pokemon')}
-          onMouseDown={handleClear}
+          // `onClick` vale anche per Invio e Spazio; il mousedown tiene il focus dov'è.
+          onMouseDown={e => e.preventDefault()}
+          onClick={handleClear}
           // Sul telefono esce dal campo: riquadro suo da 44×44 (mockup).
           /* 24×24 è il minimo di WCAG 2.5.8: il bersaglio misurava 10×16 e
              stava a distanza ZERO dal campo di testo, quindi col pollice si

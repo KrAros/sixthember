@@ -151,6 +151,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   }
 
   const handlePokemonChange = (key) => {
+    // La ✕ della ricerca cancella tutto lo slot: stessa conferma di «Elimina».
+    if (!key) { if (data) setConfermaElimina(true); return }
     setPokemon(team, index, key)
     const targetData = pokemonData[key]
     if (targetData?.abilities?.length > 0) {
