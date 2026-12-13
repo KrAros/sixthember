@@ -70,7 +70,7 @@ beforeAll(async () => {
   const App = (await import('../App.jsx')).default
   html = renderToStaticMarkup(React.createElement(App))
   esito = nomiAccessibili(html)
-})
+}, 30_000) // guardia contro un blocco, non una misura di velocità: sotto carico arriva a 5 s
 
 describe('editor pieno — la semina', () => {
   /** Senza questo controllo il file misurerebbe la stessa pagina vuota di

@@ -343,29 +343,39 @@ describe('tetto dei colpi alzato da 6 a 9', () => {
 
 // ── Prestazioni ───────────────────────────────────────────────────────────────
 
-describe('prestazioni', () => {
-  it('nove colpi costano meno di 5 ms', () => {
-    const rolls = rollsFinti(40, 47)
-    koChanceCumulative(rolls, 400, 5, MAX_HITS)      // giro a vuoto per il JIT
-
+// Il migliore di 20 campioni: il carico della macchina ne rallenta alcuni, un
+// codice più lento li rallenta tutti. Con un campione solo, a macchina occupata,
+// misurati 13,6 ms sui nove colpi e 22 sul ReportPanel; col minimo 0,47 e 3,0.
+function tempoMigliore(f) {
+  let minimo = Infinity
+  for (let i = 0; i < 20; i++) {
     const inizio = performance.now()
-    koChanceCumulative(rolls, 400, 5, MAX_HITS)
-    const durata = performance.now() - inizio
+    f()
+    minimo = Math.min(minimo, performance.now() - inizio)
+  }
+  return minimo
+}
 
-    // Riferimento misurato: ~0,11 ms. La soglia a 5 ms lascia margine alle
+describe('prestazioni', () => {
+  it('nove colpi costano meno di 2 ms', () => {
+    const rolls = rollsFinti(40, 47)
+    const durata = tempoMigliore(() => koChanceCumulative(rolls, 400, 5, MAX_HITS))
+
+    // Riferimento misurato: ~0,15 ms (0,4 con copertura o sotto carico). La soglia a 2 ms lascia margine alle
     // macchine lente della CI senza smettere di intercettare una regressione
     // di ordine di grandezza (la vecchia ricorsione, qui, costava 4.400 ms).
-    expect(durata).toBeLessThan(5)
+    expect(durata).toBeLessThan(2)
   })
 
-  it('lo scenario del ReportPanel (4 mosse, NHKO + stringa Smogon) sta sotto i 20 ms', () => {
+  it('lo scenario del ReportPanel (4 mosse, NHKO + stringa Smogon) sta sotto gli 8 ms', () => {
     const rolls = rollsFinti(38, 45)
-    const inizio = performance.now()
-    for (let mossa = 0; mossa < 4; mossa++) {
-      findBestNHKO(rolls, 350, 3)                    // badge NHKO
-      findBestNHKO(rolls, 350, 3, { minHits: 2 })    // suffisso stringa Smogon
-    }
-    expect(performance.now() - inizio).toBeLessThan(20)
+    const durata = tempoMigliore(() => {
+      for (let mossa = 0; mossa < 4; mossa++) {
+        findBestNHKO(rolls, 350, 3)                  // badge NHKO
+        findBestNHKO(rolls, 350, 3, { minHits: 2 })  // suffisso stringa Smogon
+      }
+    })
+    expect(durata).toBeLessThan(8)
   })
 })
 

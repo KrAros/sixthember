@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 13/12/2026, alla chiusura di FFF (**ultima sessione chiusa: FFF, 13/12/2026**).
+Ultimo aggiornamento: 13/12/2026, alla chiusura di DDD (**ultima sessione chiusa: DDD, 13/12/2026**).
 
 ## Prossima sessione
 
@@ -44,7 +44,6 @@ Un rimando per voce; il dettaglio sta nel piano.
 - Statistiche delle cinque Mega di M-C da ricontrollare contro il gioco (KK): fonte unica, pokemondb
 - Difetti medi e minori dei flussi utente (M2, M4-M8, B1-B9) e due casi d'import (piano, sezione EEE)
 - Chat 7: PWA — piano in `docs/superpowers/plans/2026-12-12-pwa.md`, quattro decisioni di Simone prima del codice
-- Tre test sensibili al carico della macchina (S): misurare quanto oscillano prima di scegliere una soglia
 - Intestazione SPDX di `scripts/ncp/prelude.js` (K)
 - Chunk `dati` (321 kB, 77 gzip): `pokemon.json` differito varrebbe ~42 kB gzip, ma serve uno stato di caricamento (decisione e mockup); `latin-ext`
 - Campo `target` in `moves.json` (§1.11), pesi (40 divergenze), 19 specie non mappabili su NCP
@@ -59,7 +58,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **FFF**, 13/12/2026 — il link condiviso chiede conferma prima di sostituire le squadre salvate (piano, sezione FFF).
+- Ultima chiusa: **DDD**, 13/12/2026 — test sensibili al carico: minimo di 20 campioni e soglie più strette (piano, sezione DDD).
+- Prima: **FFF**, 13/12/2026 — il link condiviso chiede conferma prima di sostituire le squadre salvate (piano, sezione FFF).
 - Prima: **EEE**, 13/12/2026 — flussi utente percorsi a mano, corretti i difetti su numeri sbagliati e squadra persa (piano, sezione EEE).
 - Prima: **CCC**, 12/12/2026 — minor del rework, ricerca da tastiera, piano PWA (piano, sezione CCC).
 - Prima: **BBB**, 12/12/2026 — testi di immunità e mossa che fallisce nel dettaglio (piano, sezione BBB).
