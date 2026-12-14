@@ -26,6 +26,9 @@ const [pokemon, items, moves] = ['pokemon.json', 'items.json', 'moves.json'].map
 const specie = new Set(dati('regChampionsSpecie.json').specie[REG])
 const { NATURES } = await import('../src/data/natures.js')
 const { ITEM_EFFECTS } = await import('../src/data/itemEffects.js')
+// L'abilità predefinita di ogni specie in NCP: la usa il suo calcolatore quando il set non ne ha.
+const { caricaNCP } = await import('./ncp/contesto.mjs')
+const dexNCP = caricaNCP().pokedex
 
 async function testo(url) {
   const r = await fetch(url)
@@ -73,7 +76,7 @@ for (const [nome, sets] of Object.entries(setdex)) {
   for (const [label, s] of Object.entries(sets)) {
     let k = chiaveSpecie(nome)
     const item = s.item ? (strumenti.get(id(s.item)) ?? null) : ''
-    let ability = s.ability ? slug(s.ability) : (pokemon[k]?.abilities[0] ?? '')
+    let ability = slug(s.ability || dexNCP[nome]?.ab || pokemon[k]?.abilities[0] || '')
     // NCP mette i set Mega sotto la forma base, con la pietra: da noi stanno
     // sulla forma Mega, con la sua abilità.
     const mega = item && ITEM_EFFECTS[item]?.megaStone
