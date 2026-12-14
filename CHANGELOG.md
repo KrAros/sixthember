@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Fine turno nel KO
+- Magma Storm e le altre mosse che intrappolano contano il loro danno di fine turno (1/8 dei PS, 1/6 con Legatutto)
+- Veleno, sabbia, Baccacedro e il resto del fine turno contano anche quando il colpo può già uccidere da solo; matrice, dettaglio, cumulativo e calc copiato dicono lo stesso
+- Con le mosse multi-colpo il dettaglio non dice più 0% dove la matrice dava un KO possibile
+
 ## 0.10.0 — 14 dicembre 2026
 
 ### Esportazione nel formato comune

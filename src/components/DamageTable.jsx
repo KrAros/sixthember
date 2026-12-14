@@ -10,7 +10,6 @@ import { spriteUrl, fallbackSpriteUrl, itemIconUrl } from '../utils/sprite'
 import { costruisciMatrice } from '../lib/matrice'
 import { ordineCumulativo, chiaveVoce } from '../lib/ordineCumulativo'
 import { creaVoce, prossimaSelezione, selezioneDaIndirizzo, scriviIndirizzo } from '../lib/selezioneVoce'
-import { verdettoKO } from '../lib/damage'
 import IconaAzione from './editor/IconaAzione.jsx'
 import { psMassimi, psCorrenti, colorePS } from '../lib/psSlot'
 import useFieldState from '../hooks/useFieldState'
@@ -110,6 +109,8 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
     immune1: firstImmuneT1,
     immune2: firstImmuneT2,
     primo,
+    ko1: koT1,
+    ko2: koT2,
   } = cella
 
   // ─── IL VERDETTO, CALCOLATO UNA VOLTA PER MEZZA CELLA ──────────────────
@@ -118,8 +119,6 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
   // 40–105% e una che ne fa 100–120% avevano lo stesso colore. E adesso che i
   // punti salute esistono, il confronto con una percentuale del MASSIMO
   // risponde proprio alla domanda sbagliata.
-  const koT1 = d1 ? verdettoKO(d1.result) : { stato: 'no', probabilita: 0 }
-  const koT2 = d2 ? verdettoKO(d2.result) : { stato: 'no', probabilita: 0 }
 
   // «Solo KO»: solo i KO garantiti (`certo`, anche il tiro peggiore basta).
   const koFilterDimT1 = showKoOnly && koT1.stato !== 'certo'

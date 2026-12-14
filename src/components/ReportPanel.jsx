@@ -10,7 +10,7 @@ import { IS_DEBUG } from '../lib/debugBus'
 import useCalcStore from '../store/useCalcStore'
 import { buildSmogonString, buildSmogonCumulativo } from '../utils/smogonString'
 import { ordineCumulativo, chiaveVoce } from '../lib/ordineCumulativo'
-import { calcEOT, findBestNHKO, findBestNHKOSitrus, koCombinato, contraccolpoDaMostrare, verdettoKO } from '../lib/damage'
+import { calcEOT, findBestNHKO, findBestNHKOSitrus, koCombinato, contraccolpoDaMostrare, verdettoTurno, divisoreTrappola } from '../lib/damage'
 import { formatPokeName } from '../utils/nomiPokemon'
 import { MAX_HITS } from '../lib/rules'
 import { colorePS } from '../lib/psSlot'
@@ -84,6 +84,7 @@ const VOCI_DI_STATO = {
 function nomeVoce(voce, t) {
   if (voce.chiave === 'sand')      return t('report.sandstorm')
   if (voce.chiave === 'leftovers') return t('report.leftovers')
+  if (voce.chiave === 'trap')      return t('report.trap')
   if (VOCI_DI_STATO[voce.chiave])  return t(VOCI_DI_STATO[voce.chiave].breve)
   // `abilities.*` e' la fonte unica dei nomi: scriverne una copia in `report.*`
   // e' esattamente il difetto che `traduzioni.test.js` esiste per impedire.
@@ -94,6 +95,7 @@ function nomeVoce(voce, t) {
 function etichettaVoce(voce, t) {
   if (voce.chiave === 'sand')      return t('eot.sandstorm_damage')
   if (voce.chiave === 'leftovers') return t('eot.leftovers_recovery')
+  if (voce.chiave === 'trap')      return t('eot.trap_damage')
   if (VOCI_DI_STATO[voce.chiave])  return t(VOCI_DI_STATO[voce.chiave].esteso)
   const nome = t(`abilities.${voce.chiave}`, { defaultValue: voce.chiave })
   return voce.hp >= 0
@@ -125,7 +127,7 @@ function CopyCalcButton({ smogon }) {
  * da MoveCard (S4, Task 6) senza cambiarne una riga di calcolo, perché la
  * fascia dicesse lo stesso verdetto del riquadro e non una seconda copia.
  */
-function esitoKO(result, def, field, t) {
+function esitoKO(atk, def, move, result, field, t) {
   const rolls  = result.rolls
   const colpi  = result.colpi ?? 1
   const rollsFiglio = result.rollsFiglio ?? null
@@ -145,7 +147,7 @@ function esitoKO(result, def, field, t) {
   const defTypes = pokemonData[def.key]?.type || []
   // `eot` è il delta del turno UNO (la catena disegna un turno); `eotAlTurno` la
   // successione: chi conta i turni al KO deve sapere che al terzo l'iride toglie 34 e non 11.
-  const { voci, eotNet: eot, eotAlTurno } = calcEOT(def, defHP, field.weather, defTypes)
+  const { voci, eotNet: eot, eotAlTurno } = calcEOT(def, defHP, field.weather, defTypes, divisoreTrappola(move, atk.item))
 
   const endOfTurnInfo = (() => {
     if (result.minPct >= 100) return null
@@ -186,12 +188,15 @@ function esitoKO(result, def, field, t) {
   // ─── «UCCIDE?» SI CHIEDE AI PUNTI SALUTE, NON ALLA PERCENTUALE ───────────
   // Erano `minPct >= 100` e `maxPct >= 100`, il 100% del MASSIMO: su un
   // bersaglio a metà vita il riquadro del verdetto restava vuoto.
-  const isOHKO = result.minDmg >= psIniziali
-  const hasOHKOChance = !isOHKO && result.maxDmg >= psIniziali
-  // % chance OHKO reale
-  const ohkoPct = Math.round(rolls.filter(r => r >= psIniziali).length / rolls.length * 1000) / 10
+  // Quando il colpo può uccidere da solo, il verdetto è quello del turno intero (lo
+  // stesso della cella). Sotto, parla `endOfTurnInfo` con la sua coda «dopo il veleno».
+  const uccideColpo = result.minDmg >= psIniziali
+  const ko = result.maxDmg >= psIniziali ? verdettoTurno(result, { atk, def, move, weather: field.weather }) : null
+  const isOHKO = ko?.stato === 'certo'
+  const hasOHKOChance = ko?.stato === 'possibile'
+  const ohkoPct = Math.round((ko?.probabilita ?? 0) * 1000) / 10
 
-  return { defHP, psIniziali, voci, eotAlTurno, endOfTurnInfo, isOHKO, hasOHKOChance, ohkoPct }
+  return { defHP, psIniziali, voci, eotAlTurno, endOfTurnInfo, uccideColpo, isOHKO, hasOHKOChance, ohkoPct }
 }
 
 /** Numero, frase e colore del riquadro KO. Una frase sola per i quattro casi
@@ -205,7 +210,9 @@ function riquadroKO({ isOHKO, hasOHKOChance, ohkoPct, endOfTurnInfo }, t) {
       ? t(endOfTurnInfo.guaranteed ? 'eot.hko_garantito' : 'eot.hko_possibile', { n: endOfTurnInfo.hits })
       : endOfTurnInfo.text
     const coda = endOfTurnInfo.hits && endOfTurnInfo.coda ? ` ${t('eot.after')} ${endOfTurnInfo.coda}` : ''
-    return { valore: endOfTurnInfo.pct ? `${endOfTurnInfo.pct}%` : '100%', testo: frase + coda, frase, cls: 'text-yellow-300' }
+    return { valore: endOfTurnInfo.pct ? `${endOfTurnInfo.pct}%` : '100%', testo: frase + coda, frase,
+      // Al primo turno gli stessi colori del colpo diretto, come la cella.
+      cls: endOfTurnInfo.hits !== 1 ? 'text-yellow-300' : endOfTurnInfo.guaranteed ? 'text-red-400' : 'text-orange-400' }
   }
   return { valore: '—', testo: t('report.no_ko_in_n', { turni: MAX_HITS }), cls: 'text-gray-400' }
 }
@@ -358,14 +365,14 @@ const tipoMossa = (move, result) => TYPE_NAMES[result.effectiveMoveType
   ?? ((move === 'weather ball' && result.weatherBallType != null) ? result.weatherBallType : movesData[move]?.type)] || 'Normal'
 
 /** Una mossa dell'attaccante: nome, percentuale, tipo (dal colore del bordo). La usano il singolo e il cumulativo. */
-function MossaCard({ move, result, attiva, onClick }) {
+function MossaCard({ move, result, certo, attiva, onClick }) {
   const { t } = useTranslation()
   const mData = movesData[move]
   const nomeTipo = tipoMossa(move, result)
   const isStatus = mData?.category === 2
   // Come nella matrice: rosso il KO certo, arancio da metà vita in su.
   const colore = isStatus ? 'text-gray-400'
-    : verdettoKO(result).stato === 'certo' ? 'text-red-400'
+    : certo ? 'text-red-400'
     : result.maxPct >= 50 ? 'text-orange-400' : 'text-gray-400'
   return (
     <button type="button" onClick={onClick} aria-pressed={attiva} style={{ borderLeftColor: coloreTipo(nomeTipo) }}
@@ -416,8 +423,8 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
   const rolls  = result.rolls
   // `defHP` (il massimo) e `psIniziali` (i correnti), il fine turno e il verdetto:
   // tutto in `esitoKO`, che la fascia su telefono legge uguale.
-  const esito = esitoKO(result, def, field, t)
-  const { defHP, psIniziali, voci, isOHKO, hasOHKOChance } = esito
+  const esito = esitoKO(atk, def, move, result, field, t)
+  const { defHP, psIniziali, voci, uccideColpo, isOHKO, hasOHKOChance } = esito
   // La Baccarancia conta solo se il Pokémon al colpo peggiore sopravvive, e
   // «sopravvive» si misura sui punti salute che ha, non sul massimo.
   const hasSitrus = def.item === 'sitrus berry' && result.minDmg < psIniziali
@@ -535,7 +542,8 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
       {computedMoves && computedMoves.length > 0 && (
         <div className="grid grid-cols-2 gap-2">
           {computedMoves.map(({ move: mv, result: res }) => (
-            <MossaCard key={mv} move={mv} result={res} attiva={mv === activeMoveKey} onClick={() => onMoveSelect(mv)} />
+            <MossaCard key={mv} move={mv} result={res} attiva={mv === activeMoveKey} onClick={() => onMoveSelect(mv)}
+              certo={verdettoTurno(res, { atk, def, move: mv, weather: field.weather }).stato === 'certo'} />
           ))}
         </div>
       )}
@@ -558,7 +566,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           </Riga>
           <Riga etichetta={t('report.damage')} valore={`${result.minDmg}–${result.maxDmg}`} />
           {rigaPS(hpAfterMove, 'dopo-mossa')}
-          {!isOHKO && <>
+          {!uccideColpo && <>
             {baccaScatta && <>
               <Riga etichetta={t('report.sitrus_berry')} valore={`+${sitrusHeal} ${t('ui.siglaPuntiSalute')}`} cls="text-green-400" />
               {rigaPS(hpAfterSitrus, 'dopo-sitrus')}
@@ -717,7 +725,11 @@ export function CumulativePanel({ entries }) {
     const psIniziali = r1.defPS ?? defHP
     // Con la Baccacedro l'ordine cambia l'esito; a parità di velocità vale la media dei due.
     const bacca = def.item === 'sitrus berry'
-    const opz = { ps: psIniziali, max: defHP, bacca }
+    // Il fine turno è del difensore, una volta sola; la trappola di una delle due mosse basta.
+    const divisori = [primo, secondo].map(l => divisoreTrappola(l.active.move, l.entry.atk.item)).filter(Boolean)
+    const trappola = divisori.length ? Math.min(...divisori) : 0
+    const { eotNet } = calcEOT(def, defHP, campo.weather, pokemonData[def.key]?.type || [], trappola)
+    const opz = { ps: psIniziali, max: defHP, bacca, eotNet }
     const prob = ordine === null
       ? (koCombinato([r1, r2], opz) + koCombinato([r2, r1], opz)) / 2
       : koCombinato([r1, r2], opz)
@@ -802,7 +814,8 @@ export function CumulativePanel({ entries }) {
             </div>
             <div className="grid grid-cols-2 gap-2">
               {moves.map(({ move: mv, result: res }) => (
-                <MossaCard key={mv} move={mv} result={res} attiva={mv === active?.move} onClick={() => scegli(chiaveVoce(entry), mv)} />
+                <MossaCard key={mv} move={mv} result={res} attiva={mv === active?.move} onClick={() => scegli(chiaveVoce(entry), mv)}
+                  certo={verdettoTurno(res, { atk: entry.atk, def, move: mv, weather: buildField(campo, entry.dir).weather }).stato === 'certo'} />
               ))}
             </div>
           </div>
@@ -866,9 +879,9 @@ export function FasciaDettaglio({ selection, onApri, rif }) {
   const { t } = useTranslation()
   const [voce, seconda] = useVociVive(selection)
   const { field, fallite, defaultMove } = useMosseCalcolate(voce)
-  const ko = defaultMove && verdettoKO(defaultMove.result)
+  const ko = defaultMove && verdettoTurno(defaultMove.result, { atk: voce.atk, def: voce.def, move: defaultMove.move, weather: field.weather })
   // Senza KO in un colpo, l'esito del riquadro (mockup: «Garantito 2HKO», «2HKO Possibile 37%»).
-  const riquadro = defaultMove && ko.stato === 'no' ? riquadroKO(esitoKO(defaultMove.result, voce.def, field, t), t) : null
+  const riquadro = defaultMove && ko.stato === 'no' ? riquadroKO(esitoKO(voce.atk, voce.def, defaultMove.move, defaultMove.result, field, t), t) : null
   return (
     <button ref={rif} type="button" onClick={onApri} aria-haspopup="dialog"
       className="fixed inset-x-0 bottom-0 z-30 grid w-full min-h-11 gap-1 rounded-t-2xl border-t border-line2 bg-gray-900 px-4 pt-2.5 pb-3.5 text-left">

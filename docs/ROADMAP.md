@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 14/12/2026, alla chiusura di MMM (**ultima sessione chiusa: MMM, 14/12/2026**).
+Ultimo aggiornamento: 14/12/2026, alla chiusura di PPP (**ultima sessione chiusa: PPP, 14/12/2026**).
 
 ## Prossima sessione
 
@@ -34,10 +34,16 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 - **GitHub**: descrizione, homepage e topics del repository.
 - **Rework S1**: accettare 21 come nuova base di «testo tagliato» a 360 px (nomi troncati apposta) o far ignorare al banco i troncamenti con `title`? Le righe a 360 px restano alte 82–114 px (mockup 61): va bene, o serve un mockup più compatto? Tipo, bordo e HKO nella cella non c'erano mai: li vuoi?
 
+## Decise (14/12/2026)
+
+- Nomi delle mosse tagliati: per ora restano così.
+- Niente set pronti per M-C: stagione superata.
+
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
+- Griglia dei tiri senza fine turno nella soglia; Salt Cure a fine turno (piano, sezione PPP)
 - Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; aree 44 px sovrapposte sul tocco, mai provate su un telefono
-- Margine del bundle a 1,00 kB (piano, «Aperto», KKK)
+- Margine del bundle a 0,72 kB (piano, «Aperto», KKK)
 - Funzioni nuove di NCP non portate e «stick»/«Gambo» (piano, «Aperto», KKK)
 - Learnset per specie e set dalle statistiche d'uso di M-D (piano, «Aperto», KKK)
 - Resti dei difetti EEE: gergo inglese in IT (decisione) (piano, sezione GGG)
@@ -64,7 +70,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **MMM**, 14/12/2026 — mosse dell’editor di nuovo su una riga, III annullata (piano, sezione MMM).
+- Ultima chiusa: **PPP**, 14/12/2026 — il fine turno, trappole comprese, nel KO ovunque (piano, sezione PPP).
+- Prima: **MMM**, 14/12/2026 — mosse dell’editor di nuovo su una riga, III annullata (piano, sezione MMM).
 - Prima: **KKK**, 14/12/2026 — dati di M-D, set NCP e riferimento aggiornato (piano, sezione KKK).
 - Prima: **JJJ**, 14/12/2026 — cerchio del dettaglio a due colori (piano, sezione JJJ).
 - Prima: **III**, 14/12/2026 — nomi delle mosse interi nell'editor (piano, sezione III).

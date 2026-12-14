@@ -17,7 +17,7 @@
  */
 
 import movesData from '../data/moves.json'
-import { calcEOT, findBestNHKO, findBestNHKOSitrus } from '../lib/damage'
+import { calcEOT, findBestNHKO, findBestNHKOSitrus, divisoreTrappola } from '../lib/damage'
 
 // ── Stringhe end-of-turn e Sitrus Berry (usate da ReportPanel) ───────────────
 import pokemonData from '../data/pokemon.json'
@@ -248,14 +248,13 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
   // una volta (vedi la nota qui sotto sui due cicli).
   const colpi2 = result.colpi ?? 1
   const rollsFiglio2 = result.rollsFiglio ?? null
-  const { voci, eotNet, eotAlTurno } = calcEOT(def, defHP2, field.weather, defTypes2)
+  const { voci, eotNet, eotAlTurno } = calcEOT(def, defHP2, field.weather, defTypes2, divisoreTrappola(move, atk.item))
 
   // Prima qui c'erano due cicli quasi identici che rifacevano a mano il lavoro
   // di findBestNHKO (§2.6): due implementazioni della stessa cosa, libere di
   // divergere. Ora la fonte è una sola, e con la DP costa 0,1 ms invece di 270.
   //
-  // minHits: 2 — la stringa parte dal 2HKO, come faceva il ciclo precedente.
-  // L'eventuale chance di OHKO è già mostrata a parte nel ReportPanel.
+  // La stringa parte dall'OHKO: il fine turno (o una trappola) può chiuderlo al primo.
   let eotSuffix = ''
   if (result.minDmg < psIniziali2) {
     // ─── LE ETICHETTE DEL FINE TURNO, IN INGLESE E A MANO ──────────────────
@@ -278,6 +277,7 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
     const condStr2 = voci.map((v) => {
       if (v.chiave === 'sand')      return 'sandstorm damage'
       if (v.chiave === 'leftovers') return 'Leftovers recovery'
+      if (v.chiave === 'trap')      return 'trap damage'
       if (DA_STATO[v.chiave])       return DA_STATO[v.chiave]
       // `_tc` con i trattini gia' tolti: «ice-body» → «Ice Body», che e' come
       // Smogon scrive queste voci. (La riga 131 usa `_tc` sui trattini e
@@ -296,14 +296,15 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
     // `eotAlTurno` e non `eotNet`: il conteggio dei turni deve vedere l'iride
     // crescere. La riga sopra usa `eotNet` — il turno uno — perche' li' la
     // domanda e' un'altra: «le voci si annullano?».
-    const conta = { minHits: 2, colpiPerTurno: colpi2, rollsFiglio: rollsFiglio2 }
+    const conta = { colpiPerTurno: colpi2, rollsFiglio: rollsFiglio2 }
     const best = bacca
       ? findBestNHKOSitrus(rolls2, defHP2, { ...conta, psIniziali: psIniziali2, eotNet: eotAlTurno })
       : findBestNHKO(rolls2, psIniziali2, eotAlTurno, conta)
     if (best) {
+      const ko = best.hits === 1 ? 'OHKO' : `${best.hits}HKO`
       eotSuffix = best.guaranteed
-        ? ` -- guaranteed ${best.hits}HKO${afterStr}`
-        : ` -- ${best.pct}% chance to ${best.hits}HKO${afterStr}`
+        ? ` -- guaranteed ${ko}${afterStr}`
+        : ` -- ${best.pct}% chance to ${ko}${afterStr}`
     } else if (afterStr) {
       eotSuffix = ` --${afterStr}`
     }

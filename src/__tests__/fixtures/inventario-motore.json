@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-14T07:53:31.374Z",
+    "generatedAt": "2026-12-14T08:51:30.686Z",
     "superficie": [
       "src/calcEngine.js",
       "src/lib",
@@ -430,7 +430,7 @@
         "chiave": "magic guard",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 69,
+          "riga": 70,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -462,7 +462,7 @@
         "chiave": "overcoat",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 69,
+          "riga": 70,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -574,7 +574,7 @@
         "chiave": "sand force",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 69,
+          "riga": 70,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -582,7 +582,7 @@
         "chiave": "sand rush",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 69,
+          "riga": 70,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -598,7 +598,7 @@
         "chiave": "sand veil",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 69,
+          "riga": 70,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -880,7 +880,7 @@
         "chiave": "leftovers",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 265,
+          "riga": 280,
           "testo": "const leftoversHP = (def.item || '').toLowerCase() === 'leftovers'"
         }
       },
@@ -911,9 +911,9 @@
       {
         "chiave": "binding band",
         "prova": {
-          "file": "src/lib/rules.js",
-          "riga": 1804,
-          "testo": "'berry juice', 'binding band', 'eject button', 'float stone', 'light clay',"
+          "file": "src/lib/damage.js",
+          "riga": 233,
+          "testo": "return strumentoAttaccante === 'binding band' ? 6 : 8"
         }
       },
       {
@@ -1288,7 +1288,7 @@
         "chiave": "sitrus berry",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 268,
+          "riga": 283,
           "testo": "const sitrusBerryHP = (def.item || '').toLowerCase() === 'sitrus berry'"
         }
       },
@@ -1344,7 +1344,7 @@
         "chiave": "safety goggles",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 82,
+          "riga": 83,
           "testo": "item.toLowerCase() === 'safety goggles'"
         }
       },
