@@ -78,6 +78,13 @@ it('la matrice dice lo stesso del pannello', () => {
   expect(cella.ko1.stato).toBe('certo')
 })
 
+it('la griglia dei tiri segna i KO dovuti al fine turno', () => {
+  // 150 PS, veleno e trappola −36: uccide ogni tiro da 114 in su, cioè tutti.
+  const segnati = c => pannello(c, 'magma storm').match(/bg-red-400\/10 text-red-400/g)?.length ?? 0
+  expect(segnati(caso('magma storm', { dif: { status: 'poisoned' } }))).toBe(16)
+  expect(segnati(caso('magma storm', { dif: { ability: 'magic-guard' } }))).toBe(0)
+})
+
 it('il cumulativo conta il fine turno', () => {
   const due = [{ rolls: [40], maxDmg: 40 }, { rolls: [50], maxDmg: 50 }]
   expect(koCombinato(due, { ps: 100, max: 100 })).toBe(0)
