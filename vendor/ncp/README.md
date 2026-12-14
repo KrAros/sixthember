@@ -13,7 +13,7 @@ una sola riga di questo codice. C'è un test che lo verifica
 |---|---|
 | Progetto | NCP VGC Damage Calculator |
 | Repository | https://github.com/nerd-of-now/NCP-VGC-Damage-Calculator |
-| Commit fissato | `7919130` — "End of turn additions" |
+| Commit fissato | `53bf3b2` — "Minor fixes" (12/12/2026) |
 | Licenza | MIT (vedi `LICENSE` in questa cartella) |
 | Copyright | 2013-2021 Honko, Tapin, Firestorm, Jake White (squirrelboyVGC), nerd-of-now, and other contributors |
 

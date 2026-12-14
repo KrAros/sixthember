@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 14/12/2026, alla chiusura di JJJ (**ultima sessione chiusa: JJJ, 14/12/2026**).
+Ultimo aggiornamento: 14/12/2026, alla chiusura di KKK (**ultima sessione chiusa: KKK, 14/12/2026**).
 
 ## Prossima sessione
 
@@ -20,10 +20,6 @@ Ultimo aggiornamento: 14/12/2026, alla chiusura di JJJ (**ultima sessione chiusa
 **Pannello slot, resta:** precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha). Il resto è in VV (piano).
 
 **Flussi di L: fatti (WW).** Restano solo i residui in `docs/piano-risanamento.md`, sezione WW (lingua del browser da decidere, prove Chrome fuori dalla CI).
-
-**Prima, se Simone li ha pronti:** strumenti e moveset di M-C (Megapietre, semi
-dei campi, Elmo Roccioso, Palloncino, mosse di Archaludon e Politoed). Le cinque
-Mega di KK non hanno ancora una Megapietra che le attivi.
 
 ## Decisioni aperte di Simone
 
@@ -41,7 +37,9 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
 - Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; aree 44 px sovrapposte sul tocco, mai provate su un telefono
-- Statistiche delle cinque Mega di M-C da ricontrollare contro il gioco (KK): fonte unica, pokemondb
+- Margine del bundle a 1,00 kB (piano, «Aperto», KKK)
+- Funzioni nuove di NCP non portate e «stick»/«Gambo» (piano, «Aperto», KKK)
+- Learnset per specie e set dalle statistiche d'uso di M-D (piano, «Aperto», KKK)
 - Resti dei difetti EEE: gergo inglese in IT (decisione) (piano, sezione GGG)
 - Chat 7: PWA — piano in `docs/superpowers/plans/2026-12-12-pwa.md`, quattro decisioni di Simone prima del codice
 - Intestazione SPDX di `scripts/ncp/prelude.js` (K)
@@ -59,7 +57,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **JJJ**, 14/12/2026 — cerchio del dettaglio a due colori (piano, sezione JJJ).
+- Ultima chiusa: **KKK**, 14/12/2026 — dati di M-D, set NCP e riferimento aggiornato (piano, sezione KKK).
+- Prima: **JJJ**, 14/12/2026 — cerchio del dettaglio a due colori (piano, sezione JJJ).
 - Prima: **III**, 14/12/2026 — nomi delle mosse interi nell'editor (piano, sezione III).
 - Prima: **HHH**, 14/12/2026 — ritocchi estetici dopo GGG: plurale, avvisi e toast, virgolette e ★ (piano, sezione HHH).
 - Prima: **GGG**, 13/12/2026 — difetti medi e minori dei flussi utente: testi italiani, import, SP, set, focus (piano, sezione GGG).

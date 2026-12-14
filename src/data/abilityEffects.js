@@ -826,7 +826,7 @@ export const ABILITY_EFFECTS = {
   //
   // Guts       x1,5 all'attacco fisico, con QUALUNQUE stato   (`:1941`)
   // Flare Boost x1,5 alla potenza speciale, se bruciato        (`:1670`)
-  // Toxic Boost x1,5 alla potenza fisica, se avvelenato        (`:1671`)
+  // Toxic Boost x2 alla potenza fisica, se avvelenato (Champions)
   // Marvel Scale x1,5 alla Difesa di chi subisce, con qualunque stato (`:2103`)
   //
   // ─── PERCHE' NIENTE LEVETTA ─────────────────────────────────────────────
@@ -1027,6 +1027,9 @@ export const ABILITY_EFFECTS = {
   'intrepid-sword':   { boostIngresso: 'at'
     },
   'dauntless-shield': { boostIngresso: 'df'
+    },
+  // Mega Tatsugiri: +1 Att. Speciale all'ingresso (Showdown, NCP, Serebii).
+  'special-order':    { boostIngresso: 'sa'
     },
 
   // Download: +1 Attacco o +1 Att. Speciale a seconda di quale difesa

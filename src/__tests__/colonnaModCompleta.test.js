@@ -140,8 +140,8 @@ const CASI = [
     { key: 'garchomp', ability: 'guts', status: 'burned' }, STAT_ATT, 'su'],
   ['Agguato — ×2 quando l\'interruttore è acceso (punto g)',
     { key: 'garchomp', ability: 'stakeout', abilityFlags: { interruttore: true } }, STAT_ATT, 'su'],
-  ['Più — ×1.5 con l\'alleato che ha Meno (punto d)',
-    { key: 'garchomp', ability: 'plus', abilityFlags: { interruttore: true } }, STAT_ATT, 'su'],
+  ['Più — ×1.5 sull\'Attacco Speciale, con l\'alleato che ha Meno',
+    { key: 'ampharos', ability: 'plus', abilityFlags: { interruttore: true } }, STAT_SPA, 'su'],
   ['Squame Miracolo — ×1.5 sulla Difesa con qualunque stato (punto c)',
     { key: 'milotic', ability: 'marvel-scale', status: 'burned' }, STAT_DEF, 'su'],
 

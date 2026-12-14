@@ -86,19 +86,17 @@ describe('le due entrano nel calcolo', () => {
 
 describe('Gyro Ball è una formula continua col tetto', () => {
   it('25 × (Velocità del bersaglio / la propria), troncata', () => {
-    expect(potenzaGyroBall(100, 100)).toBe(25)
-    expect(potenzaGyroBall(100, 200)).toBe(50)
-    expect(potenzaGyroBall(50, 200)).toBe(100)
+    expect(potenzaGyroBall(100, 100)).toBe(26)
+    expect(potenzaGyroBall(100, 200)).toBe(51)
+    expect(potenzaGyroBall(50, 200)).toBe(101)
     // Il troncamento, non l'arrotondamento: 25 × 119/100 = 29,75 → 29.
-    expect(potenzaGyroBall(100, 119)).toBe(29)
+    expect(potenzaGyroBall(100, 119)).toBe(30)
   })
 
   it('col tetto a 150 e senza pavimento a 1', () => {
     expect(potenzaGyroBall(10, 1000)).toBe(150)
-    // Il riferimento NON ha il minimo di 1 che il gioco ha: contro un
-    // bersaglio abbastanza lento la potenza è 0. Trascritto, non corretto —
-    // il giorno che si vuole il minimo è un'aggiudicazione da registrare.
-    expect(potenzaGyroBall(300, 10)).toBe(0)
+    // Il +1 della formula del gioco: anche contro un bersaglio lentissimo resta 1.
+    expect(potenzaGyroBall(300, 10)).toBe(1)
   })
 
   it('e ogni punto di Velocità sposta il numero', () => {

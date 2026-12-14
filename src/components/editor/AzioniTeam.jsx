@@ -7,6 +7,7 @@ import useCalcStore from '../../store/useCalcStore'
 import { parseShowdownPaste, teamToShowdown, findMoveKey, findPokemonKey } from '../../utils/showdownIO'
 import { nomeCompleto } from '../../utils/nomiPokemon'
 import { PRESETS_BY_SLUG } from '../../data/metaPresets'
+import useReg from '../../store/useReg.js'
 import { salvaSquadra } from '../../lib/libreriaTeam.js'
 import { abilitaPerSpecie } from '../../lib/abilitaSpecie.js'
 import IconaAzione from './IconaAzione.jsx'
@@ -146,7 +147,10 @@ export default function AzioniTeam({ team }) {
         results.push({ name, status: 'notfound', label: '' })
         return
       }
-      const presets = PRESETS_BY_SLUG[slug]
+      // Prima i set della reg scelta; se la specie non ne ha, quelli che ci sono.
+      const tutti = PRESETS_BY_SLUG[slug]
+      const dellaReg = tutti?.filter(p => p.reg === useReg.getState().reg)
+      const presets = dellaReg?.length ? dellaReg : tutti
       if (presets && presets.length > 0) {
         const p = presets[0]
         slots[i] = {

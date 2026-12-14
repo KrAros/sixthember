@@ -1218,5 +1218,53 @@
   },
   "clear amulet": {
     "name": "Clear Amulet"
+  },
+  "absolite z": {
+    "name": "Absolite Z",
+    "num": 2638
+  },
+  "garchompite z": {
+    "name": "Garchompite Z",
+    "num": 2640
+  },
+  "lucarionite z": {
+    "name": "Lucarionite Z",
+    "num": 2641
+  },
+  "golisopite": {
+    "name": "Golisopite",
+    "num": 2645
+  },
+  "baxcalibrite": {
+    "name": "Baxcalibrite",
+    "num": 2648
+  },
+  "heatranite": {
+    "name": "Heatranite",
+    "num": 2567
+  },
+  "tatsugirinite": {
+    "name": "Tatsugirinite",
+    "num": 2649
+  },
+  "electric seed": {
+    "name": "Electric Seed",
+    "num": 881
+  },
+  "grassy seed": {
+    "name": "Grassy Seed",
+    "num": 884
+  },
+  "terrain extender": {
+    "name": "Terrain Extender",
+    "num": 879
+  },
+  "leek": {
+    "name": "Leek",
+    "num": 259
+  },
+  "mirror herb": {
+    "name": "Mirror Herb",
+    "num": 1883
   }
 }

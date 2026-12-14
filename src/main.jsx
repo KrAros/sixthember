@@ -7,6 +7,7 @@ import './fonts.css'
 import './index.css'
 import i18n, { caricaLingua, linguaSalvata } from './i18n.js'
 import App from './App.jsx'
+import { caricaSet } from './store/useReg.js'
 
 /**
  * ─── PERCHÉ SI ASPETTA LA LINGUA PRIMA DI RENDERIZZARE ─────────────────────
@@ -48,6 +49,7 @@ async function avvia() {
       <App />
     </StrictMode>,
   )
+  caricaSet()
 }
 
 avvia()

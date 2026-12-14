@@ -81,8 +81,8 @@ describe('le due liste del riferimento', () => {
       [...righe.slice(da - 1, a).join(' ').matchAll(/'([^']+)'|"([^"]+)"/g)]
         .map(m => norm(m[1] || m[2])))
 
-    expect(ABILITA_NON_COPIABILI).toEqual(estrai(387, 389))
-    expect(ABILITA_NON_SPEGNIBILI).toEqual(estrai(403, 404))
+    expect(ABILITA_NON_COPIABILI).toEqual(estrai(390, 392))
+    expect(ABILITA_NON_SPEGNIBILI).toEqual(estrai(406, 407))
   })
 
   it('non coincidono, e la differenza e\' quella misurata', () => {

@@ -134,6 +134,11 @@ describe('Unseen Fist e Piercing Drill passano, per un quarto', () => {
       expect(calcola(att(specie, chiave), mossa, false).rolls)
         .toEqual(calcola(att(specie, null), mossa, false).rolls)
     })
+
+    it(`${nome}: passa solo il contatto, il quarto non tocca le altre`, () => {
+      expect(calcola(att(specie, chiave), 'earthquake', true).rolls)
+        .toEqual(calcola(att(specie, chiave), 'earthquake', false).rolls)
+    })
   }
 })
 

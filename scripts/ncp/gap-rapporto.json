@@ -1,21 +1,21 @@
 {
   "meta": {
-    "generatedAt": "2026-11-19T13:11:13.383Z",
+    "generatedAt": "2026-12-14T07:54:32.622Z",
     "ncpCommit": "7919130",
     "ingresso": "CALCULATE_ALL_MOVES_SV",
     "funzioniRaggiunte": 78,
     "funzioniConsiderate": 55,
-    "abilitaSelezionabili": 313,
-    "abilitaSenzaEffetto": 160,
+    "abilitaSelezionabili": 314,
+    "abilitaSenzaEffetto": 159,
     "abilitaNelGap": 1,
-    "strumentiSelezionabili": 320,
-    "strumentiSenzaEffetto": 162,
+    "strumentiSelezionabili": 332,
+    "strumentiSenzaEffetto": 163,
     "strumentiNelGap": 27,
-    "mosseAPotenzaZero": 303,
-    "mosseOffensiveNelRiferimento": 541,
+    "mosseAPotenzaZero": 306,
+    "mosseOffensiveNelRiferimento": 543,
     "mosseOffensiveAPotenzaZero": 35,
     "mosseNelGap": 4,
-    "mosseSenzaOracolo": 9,
+    "mosseSenzaOracolo": 7,
     "badgeToltiDallaSecondaFonte": 6,
     "note": "Voci che il riferimento NCP calcola nel danno e il nostro motore no. Alimenta il badge «non calcolata». Rigenerare con `npm run gap:gen` dopo ogni sessione che aggiunge effetti."
   },
@@ -28,7 +28,7 @@
         "prova": {
           "funzione": "calcBPMods",
           "file": "damage_MASTER.js",
-          "riga": 1585
+          "riga": 1593
         }
       }
     ],
@@ -40,7 +40,7 @@
         "prova": {
           "funzione": "checkMoveTypeChange",
           "file": "damage_MASTER.js",
-          "riga": 746
+          "riga": 753
         }
       },
       {
@@ -50,7 +50,7 @@
         "prova": {
           "funzione": "checkMoveTypeChange",
           "file": "damage_MASTER.js",
-          "riga": 743
+          "riga": 750
         }
       },
       {
@@ -60,7 +60,7 @@
         "prova": {
           "funzione": "checkMoveTypeChange",
           "file": "damage_MASTER.js",
-          "riga": 744
+          "riga": 751
         }
       },
       {
@@ -70,7 +70,7 @@
         "prova": {
           "funzione": "checkMoveTypeChange",
           "file": "damage_MASTER.js",
-          "riga": 745
+          "riga": 752
         }
       },
       {
@@ -80,7 +80,7 @@
         "prova": {
           "funzione": "calcAtMods",
           "file": "damage_MASTER.js",
-          "riga": 1994
+          "riga": 2021
         }
       },
       {
@@ -90,7 +90,7 @@
         "prova": {
           "funzione": "calcDefMods",
           "file": "damage_MASTER.js",
-          "riga": 2125
+          "riga": 2152
         }
       },
       {
@@ -100,7 +100,7 @@
         "prova": {
           "funzione": "calcAtMods",
           "file": "damage_MASTER.js",
-          "riga": 1993
+          "riga": 2020
         }
       },
       {
@@ -110,7 +110,7 @@
         "prova": {
           "funzione": "basePowerFunc",
           "file": "damage_MASTER.js",
-          "riga": 1400
+          "riga": 1408
         }
       },
       {
@@ -120,7 +120,7 @@
         "prova": {
           "funzione": "checkKlutz",
           "file": "damage_MASTER.js",
-          "riga": 451
+          "riga": 454
         }
       },
       {
@@ -130,7 +130,7 @@
         "prova": {
           "funzione": "checkKlutz",
           "file": "damage_MASTER.js",
-          "riga": 449
+          "riga": 452
         }
       },
       {
@@ -140,7 +140,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 737
+          "riga": 743
         }
       },
       {
@@ -150,7 +150,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 738
+          "riga": 744
         }
       },
       {
@@ -160,7 +160,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 739
+          "riga": 745
         }
       },
       {
@@ -170,7 +170,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 740
+          "riga": 746
         }
       },
       {
@@ -180,7 +180,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 741
+          "riga": 747
         }
       },
       {
@@ -190,7 +190,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 742
+          "riga": 748
         }
       },
       {
@@ -200,7 +200,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 743
+          "riga": 749
         }
       },
       {
@@ -210,7 +210,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 744
+          "riga": 750
         }
       },
       {
@@ -220,7 +220,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 745
+          "riga": 751
         }
       },
       {
@@ -230,7 +230,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 746
+          "riga": 752
         }
       },
       {
@@ -240,7 +240,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 747
+          "riga": 753
         }
       },
       {
@@ -250,7 +250,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 748
+          "riga": 754
         }
       },
       {
@@ -260,7 +260,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 749
+          "riga": 755
         }
       },
       {
@@ -270,7 +270,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 750
+          "riga": 756
         }
       },
       {
@@ -280,7 +280,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 751
+          "riga": 757
         }
       },
       {
@@ -290,7 +290,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 752
+          "riga": 758
         }
       },
       {
@@ -300,7 +300,7 @@
         "prova": {
           "funzione": "getMemoryType",
           "file": "item_data.js",
-          "riga": 753
+          "riga": 759
         }
       }
     ],
@@ -329,13 +329,11 @@
     "mosseSenzaOracolo": [
       "bide",
       "confide",
-      "floreal healing",
       "magnitude",
       "play nice",
       "present",
       "psywave",
-      "spit up",
-      "strenght sap"
+      "spit up"
     ]
   },
   "esclusioni": {

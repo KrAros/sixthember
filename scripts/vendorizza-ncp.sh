@@ -20,7 +20,7 @@
 set -euo pipefail
 
 REPO="https://github.com/nerd-of-now/NCP-VGC-Damage-Calculator.git"
-COMMIT="7919130"
+COMMIT="53bf3b2"
 
 RADICE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESTINAZIONE="$RADICE/vendor/ncp"

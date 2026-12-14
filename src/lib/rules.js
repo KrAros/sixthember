@@ -4,6 +4,7 @@
 import { TYPES } from '../data/typeChart.js'
 import { pokeRound } from './modifiers.js'
 import { ABILITY_EFFECTS, normalizeAbilityKey } from '../data/abilityEffects.js'
+import { ITEM_EFFECTS } from '../data/itemEffects.js'
 
 /**
  * src/lib/rules.js
@@ -1127,7 +1128,7 @@ export function haPotenzaDaVelocita(mossa) {
  */
 export function potenzaGyroBall(speAttaccante, speDifensore) {
   if (speAttaccante <= 0) return 150
-  return Math.min(150, Math.floor(25 * speDifensore / speAttaccante))
+  return Math.min(150, Math.floor(25 * speDifensore / speAttaccante) + 1)
 }
 
 /**
@@ -1785,8 +1786,8 @@ export function potenzaLancio(chiaveStrumento) {
   if (s === 'iron ball' || s === 'big nugget') return 130
   if (s === 'hard stone' || s === 'room service') return 100
   if (s.includes('plate') || ['deep sea tooth', 'deepseatooth', 'thick club', 'grip claw'].includes(s)) return 90
-  // L'Evolcondensa, e vince QUI. La riga dei 40 piu' sotto non la raggiunge mai.
-  if (s === 'eviolite' || ['assault vest', 'weakness policy', 'blunder policy',
+  // Le due sfere il riferimento le conta fra le Megapietre.
+  if (ITEM_EFFECTS[s]?.megaStone || ['red orb', 'blue orb', 'assault vest', 'weakness policy', 'blunder policy',
     'heavy-duty boots', 'quick claw', 'razor claw', 'safety goggles'].includes(s)) return 80
   if (['poison barb', 'dragon fang', 'power anklet', 'power band', 'power belt',
     'power bracer', 'power lens', 'power weight', 'burn drive', 'chill drive',
@@ -1794,8 +1795,6 @@ export function potenzaLancio(chiaveStrumento) {
   if (['adamant orb', 'lustrous orb', 'macho brace', 'leek', 'rocky helmet',
     'utility umbrella', 'terrain extender', 'damp rock', 'heat rock'].includes(s)) return 60
   if (s.includes('memory') || ['sharp beak', 'eject pack'].includes(s)) return 50
-  // `eviolite` e' scritta qui nel riferimento e non ci si arriva mai. Resta,
-  // perche' toglierla nasconderebbe che il riferimento la nomina due volte.
   if (['eviolite', 'icy rock', 'lucky punch'].includes(s)) return 40
   if (['black belt', 'black sludge', 'black glasses', 'blackglasses', 'charcoal',
     'deep sea scale', 'deepseascale',
@@ -1805,7 +1804,7 @@ export function potenzaLancio(chiaveStrumento) {
     'berry juice', 'binding band', 'eject button', 'float stone', 'light clay',
     'luminous moss', 'metronome', 'protective pads', 'shell bell', 'throat spray',
     'covert cloak', 'loaded dice', 'ability shield', 'booster energy',
-    'clear amulet', 'punching glove', 'big nugget'].includes(s)) return 30
+    'clear amulet', 'mirror herb', 'punching glove', 'big nugget'].includes(s)) return 30
   return 10
 }
 
@@ -1822,31 +1821,22 @@ export function potenzaLancio(chiaveStrumento) {
  * riconoscere con `isStrumentoInamovibile` — lo stesso predicato di `canMega`,
  * eccezione della Floette Eterna compresa.
  *
- * ─── UNA CONDIZIONE CHE NON PUO' MAI SCATTARE, MISURATA ────────────────────
- *
- *     atItem.indexOf(" ium Z") !== -1
- *
- * Cerca uno SPAZIO prima di «ium Z», e nessun cristallo Z ce l'ha:
- * `'Normalium Z'.indexOf(' ium Z')` fa -1, mentre senza spazio farebbe 6. Nel
- * gioco i cristalli Z non si possono lanciare; nel riferimento si puo'.
- * L'oracolo lo conferma: Normalium Z fa 16 danni, Normal Gem zero.
- *
- * E' scritta con lo spazio, com'e' la', ed e' la stessa scelta dell'Evolcondensa
- * doppia: si segue l'oracolo, non la wiki. Il giorno che il riferimento
- * corregge il refuso, il caso in `lancio.test.js` diventa rosso e ce ne
- * accorgiamo.
+ * I cristalli Z (`indexOf("ium Z")`) non si lanciano. Fino a 7919130 il
+ * riferimento cercava " ium Z", con lo spazio, e la condizione non scattava
+ * mai; da 53bf3b2 il refuso e' corretto.
  *
  * @param {string} chiaveStrumento chiave minuscola, gia' passata per Klutz
  * @param {string} specie          slug di chi lancia
  * @param {boolean} difensoreBloccaBacche  As One o Unnerve dall'altra parte
  */
-export function nonSiPuoLanciare(chiaveStrumento, specie, difensoreBloccaBacche) {
+export function nonSiPuoLanciare(chiaveStrumento, specie, difensoreBloccaBacche, paradosso = false) {
   const s = String(chiaveStrumento || '')
   if (s === '') return true
   if (s.includes(' gem')) return true
-  // Trascritta con lo spazio. Non scatta mai: vedi sopra.
-  if (s.includes(' ium z')) return true
-  if (['red orb', 'blue orb', 'rusted sword', 'rusted shield'].includes(s)) return true
+  if (s.includes('ium z')) return true
+  // Le sfere dei Primi e le armi di Zacian bloccano solo chi le usa: nessuno di
+  // quelli e' in anagrafica, quindi qui non c'e' niente da scrivere.
+  if (paradosso && s === 'booster energy') return true
   if (specie === 'giratina-origin' && s === 'griseous orb') return true
   if (specie === 'arceus' && s.includes(' plate')) return true
   if (specie === 'genesect' && s.includes(' drive')) return true

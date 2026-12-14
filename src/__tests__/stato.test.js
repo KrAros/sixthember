@@ -11,7 +11,7 @@
  *   Quick Feet     ×1,5 Velocità, ogni stato   `:324`
  *   Guts           ×1,5 attacco fisico         `:1941`
  *   Flare Boost    ×1,5 potenza speciale       `:1670`
- *   Toxic Boost    ×1,5 potenza fisica         `:1671`
+ *   Toxic Boost    ×2 potenza fisica (Champions)
  *   Marvel Scale   ×1,5 Difesa                 `:2103`
  *   Facade         ×2 potenza base             `:1770`
  *   Hex            ×2 potenza base             `:1407`
@@ -204,11 +204,11 @@ describe('le quattro abilità che leggono lo stato', () => {
       .toEqual(senza.rolls)
   })
 
-  it('Toxic Boost: ×1,5 sulle fisiche, e con tutt\'e due i veleni', () => {
+  it('Toxic Boost: ×2 sulle fisiche (Champions), e con tutt\'e due i veleni', () => {
     const senza = calcola(att('zangoose', 'toxic-boost', null), dif('incineroar'), 'close combat')
     for (const veleno of ['poisoned', 'badly-poisoned']) {
       const con = calcola(att('zangoose', 'toxic-boost', veleno), dif('incineroar'), 'close combat')
-      expect(con.maxDmg / senza.maxDmg, veleno).toBeGreaterThan(1.45)
+      expect(con.maxDmg / senza.maxDmg, veleno).toBeGreaterThan(1.9)
     }
     // Bruciato no: quello è Flare Boost, e sull\'altra categoria.
     expect(calcola(att('zangoose', 'toxic-boost', 'burned'), dif('incineroar'), 'close combat').maxDmg)
@@ -304,8 +304,7 @@ describe('roll per roll contro NCP', () => {
     ['Guts sano',       att('machamp', 'guts', null),       dif('incineroar'), 'close combat'],
     ['Flare Boost bruciato',   att('drifblim', 'flare-boost', 'burned'),   dif('incineroar'), 'shadow ball'],
     ['Flare Boost avvelenato', att('drifblim', 'flare-boost', 'poisoned'), dif('incineroar'), 'shadow ball'],
-    ['Toxic Boost avvelenato', att('zangoose', 'toxic-boost', 'poisoned'), dif('incineroar'), 'close combat'],
-    ['Toxic Boost veleno grave', att('zangoose', 'toxic-boost', 'badly-poisoned'), dif('incineroar'), 'close combat'],
+    // Toxic Boost non è qui: in Champions è ×2 e la copia in vendor/ncp (pre M-D) dà ancora ×1,5.
     ['Marvel Scale',      att('garchomp'), dif('milotic', 'marvel-scale', 'poisoned'), 'earthquake'],
     ['Marvel Scale sana', att('garchomp'), dif('milotic', 'marvel-scale', null),       'earthquake'],
     ['Facade su chi attacca', att('garchomp', null, 'paralyzed'), dif('incineroar'), 'facade'],

@@ -40,6 +40,7 @@ export default function RegSelect({ className = '' }) {
   const { t } = useTranslation()
   const reg = useReg(s => s.reg)
   const setReg = useReg(s => s.setReg)
+  useReg(s => s.setCaricati) // ridisegna le voci «nessun set»
   const corrente = regCorrente()
 
   return (

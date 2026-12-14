@@ -212,6 +212,14 @@ function checkParadoxAbilities(lato, terreno, meteo) {
 // casi in F-2: un controllo negativo fatto sullo stesso Pokémon con il flag
 // abbassato confronta due cose identiche per definizione, e passa sempre.
 
+/** `checkSeeds` del riferimento: un grado se il campo è il suo, e il seme sparisce. */
+function checkSeeds(lato, terreno) {
+  const seme = ITEM_EFFECTS[chiaveStrumento(lato)]?.seme
+  if (!seme || seme.terreno !== terreno) return
+  lato.boosts[seme.stat] = limita(lato.boosts[seme.stat] + 1)
+  lato.strumento = null
+}
+
 function checkSwordShield(lato) {
   const stat = lato.effettoAbilita?.boostIngresso
   if (!stat) return
@@ -616,6 +624,9 @@ export function preparaCoppia({ attaccante, difensore, meteo = null, terreno = n
   checkParadoxAbilities(p1, terrenoNorm, meteoCanonico)
   checkParadoxAbilities(p2, terrenoNorm, meteoCanonico)
 
+  checkSeeds(p1, terrenoNorm)
+  checkSeeds(p2, terrenoNorm)
+
   checkSwordShield(p1)
   checkSwordShield(p2)
 
@@ -695,7 +706,9 @@ export function preparaSingolo(slot, meteo = null, terreno = null) {
     },
   })
 
-  checkParadoxAbilities(lato, terreno ? String(terreno).toLowerCase() : null, normalizzaMeteo(meteo))
+  const terrenoNorm = terreno ? String(terreno).toLowerCase() : null
+  checkParadoxAbilities(lato, terrenoNorm, normalizzaMeteo(meteo))
+  checkSeeds(lato, terrenoNorm)
   setHighestStat(lato)
   // `checkBoostSuKO` NON viene chiamata qui: gli stadi di Velocità di chi ha
   // un avversario davanti li dà `preparaCoppia`, che la chiama.

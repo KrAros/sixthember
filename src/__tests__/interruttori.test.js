@@ -100,32 +100,11 @@ describe('Plus e Minus: ×1.5 se l\'alleato ha l\'altra', () => {
     })
   }
 
-  /**
-   * ─── IL RIFERIMENTO LE APPLICA ANCHE AL FISICO, E IL GIOCO NO ────────────
-   *
-   * Questo test diceva il contrario, ed era io che avevo ASSUNTO la regola del
-   * gioco invece di trascriverla: nei giochi Plus e Minus alzano solo
-   * l'Attacco Speciale.
-   *
-   * Il riferimento no. Nella stessa riga (`damage_MASTER.js:1941-1955`) Guts e
-   * Gorilla Tactics portano `move.category === "Physical"`, e Plus/Minus non
-   * portano NIENTE:
-   *
-   *     || (["Plus", "Minus"].indexOf(attacker.ability) !== -1 && attacker.abilityOn)
-   *
-   * `atMods` moltiplica la statistica con cui si attacca, qualunque sia —
-   * quindi su una mossa fisica alza l'Attacco.
-   *
-   * La regola del progetto è trascrivere, non correggere: il caso è passato
-   * all'oracolo qui sotto, che dà ragione al riferimento. Se un giorno si
-   * decidesse di divergere, il posto dove scriverlo è questo, e la divergenza
-   * andrebbe registrata come le quattro di Parental Bond.
-   */
-  it('il riferimento le applica anche al fisico — trascritto, non corretto', () => {
-    const acceso = calcola(att('ampharos', 'plus', ACCESO), 'iron tail')
-    const spento = calcola(att('ampharos', 'plus'), 'iron tail')
-    expect(acceso.maxDmg, 'qui il motore ha «corretto» il riferimento')
-      .toBeGreaterThan(spento.maxDmg)
+  // Il riferimento le applicava anche al fisico; da 53bf3b2 chiede la mossa
+  // speciale, come il gioco. Il caso fisico resta fra quelli passati all'oracolo.
+  it('sulle mosse fisiche non fanno niente', () => {
+    expect(calcola(att('ampharos', 'plus', ACCESO), 'iron tail').rolls)
+      .toEqual(calcola(att('ampharos', 'plus'), 'iron tail').rolls)
   })
 })
 

@@ -171,8 +171,10 @@ describe('sprite — le forme non condividono più l\'icona della base', () => {
     //              la Mega normale gia' presente a f01.
     //   38 in AAA  HOME ora ha le cinque forme di Galar e il Fiore Eterno:
     //              le sei passano a `home`, stessi indici, riguardate a occhio.
+    //   40 in KKK  le Mega di M-D: Heatran (f01) e Tatsugiri (f03, fissata in
+    //              `ordine-forme.mjs`), solo su pokemon-zone, guardate a occhio.
     const daZone = Object.entries(formeSprite.fonte).filter(([, f]) => f === 'zone')
-    expect(daZone.length, 'forme recuperate dal ripiego').toBe(38)
+    expect(daZone.length, 'forme recuperate dal ripiego').toBe(40)
     for (const k of ['absol-mega-z', 'garchomp-mega-z', 'lucario-mega-z']) {
       expect(formeSprite.forme[k], `${k} e' la seconda forma Mega`).toBe('f02')
       expect(formeSprite.fonte[k]).toBe('zone')

@@ -36,7 +36,7 @@
  */
 
 import { describe, it, expect } from 'vitest'
-import { META_PRESETS, PRESETS_BY_SLUG } from '../data/metaPresets.js'
+import { META_PRESETS, caricaPresetNcp, PRESETS_BY_SLUG } from '../data/metaPresets.js'
 import { REG } from '../lib/reg.js'
 import { specieDiReg } from '../lib/regSpecie.js'
 import pokemonData from '../data/pokemon.json' with { type: 'json' }
@@ -62,7 +62,17 @@ const idReg = new Set(REG.map(r => r.id))
  */
 const normalizzaMossa = findMoveKey
 
+// I set di NCP si caricano a parte nell'app: qui si caricano prima, così ogni
+// controllo qui sotto vale anche per loro.
+await caricaPresetNcp()
+
 describe('set del meta', () => {
+  it('quelli di NCP sono arrivati, con la reg in corso', () => {
+    expect(META_PRESETS.filter(p => p.reg === 'M-D').length).toBeGreaterThan(300)
+    // La fonte li tiene sotto la forma base: da noi stanno sulla Mega.
+    for (const s of ['tatsugiri-mega', 'absol-mega-z']) expect(PRESETS_BY_SLUG[s], s).toBeDefined()
+  })
+
   it('ce ne sono, e ognuno ha i campi che servono', () => {
     // Controllo negativo: senza, ogni test sotto passerebbe su un elenco vuoto.
     expect(META_PRESETS.length).toBeGreaterThan(0)

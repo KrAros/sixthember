@@ -160,7 +160,8 @@ export default defineConfig({
           // comunque, perché l'id porta la query in coda. Il guscio finisce
           // nel chunk d'ingresso (3,1 kB) e il catalogo diventa un chunk
           // pigro suo, che è esattamente quello che si voleva.
-          if (id.includes('/src/data/')) return 'dati'
+          // `presetNcp.json` è caricato a richiesta: nominarlo qui lo renderebbe eager.
+          if (id.includes('/src/data/') && !id.includes('presetNcp')) return 'dati'
           if (id.includes('node_modules')) return 'vendor'
         },
       },

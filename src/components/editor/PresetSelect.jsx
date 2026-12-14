@@ -75,12 +75,14 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
 
 
   const regScelta = useReg(s => s.reg)
+  const setCaricati = useReg(s => s.setCaricati)
 
   // Meta preset per questo slug, filtrati per la reg scelta.
   const metaPresets = useMemo(() => {
     const tutti = (currentSlug && PRESETS_BY_SLUG[currentSlug]) || []
     return regScelta === TUTTE ? tutti : tutti.filter(p => p.reg === regScelta)
-  }, [currentSlug, regScelta])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentSlug, regScelta, setCaricati])
 
   // useMemo rilega customPresets ogni volta che slug o externalRev cambia.
   // externalRev è incrementato da SlotEditor dopo ogni apertura/chiusura del

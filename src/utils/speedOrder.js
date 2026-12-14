@@ -215,8 +215,7 @@ export function calcEffectiveSpe(pokemon, weather, tailwind = false, terrain = n
     altriMod *= 2
   }
 
-  // Punto e — Slow Start: dimezza. Il riferimento (`damage_MASTER.js:327`) lo
-  // fa sempre; noi solo con la levetta, come per l'Attacco.
+  // Punto e — Slow Start: dimezza, con la levetta, come per l'Attacco.
   if (ABILITY_EFFECTS[normalizeAbilityKey(pokemon.ability)]?.slowStart
       && pokemon.abilityFlags?.interruttore === true) altriMod *= 0.5
 

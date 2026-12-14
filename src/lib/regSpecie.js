@@ -27,7 +27,6 @@ import { regDiStagione } from './reg.js'
 
 /** Le condizioni della trascrizione, e le divergenze con la sonda del roster. */
 export const CONDIZIONI = registro.condizioni
-export const DIVERGENZE = registro.divergenze_con_la_sonda
 
 /** Le specie utilizzabili in una reg. */
 export function specieDiReg(idReg) {
