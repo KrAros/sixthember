@@ -419,6 +419,11 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
   }, [atk, def, move, field])
 
   const smogon = buildSmogonString(atk, def, move, result, field)
+  // La bacca ha ridotto il danno? Lo dice il motore: lo stesso colpo con uno strumento
+  // neutro (non «nessuno»: Privazione e Poltergeist guardano se c'è) fa di più.
+  const baccaRiduce = def.item?.endsWith(' berry') && calculateDamage({
+    attacker: buildAttackerInput(atk), defender: buildDefenderInput({ ...def, item: 'leftovers' }), move, field,
+  }).maxDmg > result.maxDmg
   // I roll sono di UN colpo (vedi il contratto in cima a `calculateDamage`).
   const rolls  = result.rolls
   // `defHP` (il massimo) e `psIniziali` (i correnti), il fine turno e il verdetto:
@@ -564,7 +569,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
               </div>
             )}
           </Riga>
-          <Riga etichetta={t('report.damage')} valore={`${result.minDmg}–${result.maxDmg}`} />
+          <Riga etichetta={baccaRiduce ? t('report.damage_reduced', { nome: t(`items.${def.item}`) }) : t('report.damage')} valore={`${result.minDmg}–${result.maxDmg}`} />
           {rigaPS(hpAfterMove, 'dopo-mossa')}
           {!uccideColpo && <>
             {baccaScatta && <>

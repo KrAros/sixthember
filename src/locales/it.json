@@ -156,6 +156,7 @@
     "selected_matchup": "Matchup selezionato",
     "selected_move": "Mossa selezionata",
     "damage": "Danno",
+    "damage_reduced": "Danno (ridotto da {{nome}})",
     "result": "Risultato",
     "hp_lost": "PS persi nel turno",
     "damage_rolls": "Roll Danno",
