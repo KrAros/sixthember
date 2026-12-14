@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 // Letti sia dal menù dei set (eager) sia dalla modale (lazy): stanno qui per non far dipendere l'una dall'altra.

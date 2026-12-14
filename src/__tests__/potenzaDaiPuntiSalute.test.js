@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 /**
@@ -18,7 +18,7 @@
  *
  * Eruption, Water Spout e Dragon Energy hanno `power: 150` nei dati: il motore
  * quel 150 lo usava sempre e mostrava un numero senza avvisi. È l'assunzione
- * che `CONTRIBUTING.md` dichiara da sessioni — «il Pokémon è integro» — e
+ * che `docs/regole-di-verifica.md` dichiara da sessioni — «il Pokémon è integro» — e
  * finché i punti salute non c'erano era vera per costruzione: nessun caso
  * poteva contraddirla.
  *

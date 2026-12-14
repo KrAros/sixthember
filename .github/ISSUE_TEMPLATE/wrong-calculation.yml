@@ -1,0 +1,24 @@
+name: Wrong calculation
+description: A damage number or KO chance looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: Attacker, defender and move
+      description: Showdown export of both Pokémon (or a share link) and the move used.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Field
+      description: Weather, terrain, screens, boosts.
+  - type: input
+    attributes:
+      label: Expected result, and where it comes from
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Result shown by The Sixth Ember
+    validations:
+      required: true

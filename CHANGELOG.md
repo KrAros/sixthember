@@ -1,5 +1,5 @@
 <!--
-SPDX-License-Identifier: AGPL-3.0-or-later
+SPDX-License-Identifier: LicenseRef-Proprietary
 Copyright (C) 2026 KrAros
 
 Questo file racconta COSA è cambiato per chi usa l'app. Il perché di ogni
@@ -15,6 +15,10 @@ Fino alla **1.0.0** l'app è in beta: i numeri che produce sono verificati
 contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
+
+### Licenza e documenti
+- Il codice non è più open source: «tutti i diritti riservati» (le versioni fino alla 0.10.0 restano AGPL)
+- README in inglese e in italiano; moduli per segnalare errori e proporre idee
 
 ### Apertura più veloce
 - Sulle connessioni lente la pagina compare circa mezzo secondo prima, in italiano e in inglese

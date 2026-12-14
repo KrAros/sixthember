@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 /** Le schede degli slot mostrano il nome vero, non il pezzo prima del primo trattino. */

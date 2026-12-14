@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 // GGG: i difetti medi e minori rimasti dall'ispezione EEE (M2, M4-M8, B1-B9, import).
 import { describe, it, expect, afterEach, beforeEach, beforeAll } from 'vitest'

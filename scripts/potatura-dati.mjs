@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 /**
@@ -27,7 +27,7 @@
  * costruzione: sviluppo e test vedono i file interi, quindi il giorno in cui
  * qualcuno scrivesse `data.weight` in un componente, la suite resterebbe
  * verde e la pagina pubblicata mostrerebbe `undefined`. È esattamente la
- * cecità osservativa di CONTRIBUTING.md, spostata dal numero al campo.
+ * cecità osservativa di docs/regole-di-verifica.md, spostata dal numero al campo.
  *
  * La rete è `potaturaDati.test.js`, che rilegge `src/` cercando ognuno dei
  * campi elencati qui. Non è un test di comportamento — è un test statico, ed

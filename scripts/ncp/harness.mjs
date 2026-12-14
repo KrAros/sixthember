@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 /**
@@ -127,7 +127,7 @@ export function creaHarness() {
         // in NCP anche la POTENZA di Eruption, Water Spout, Flail, Reversal,
         // Crush Grip e Wring Out (`damage_MASTER.js:1354`, `:1360`, `:1367`,
         // `:1371`). Quelle mosse il nostro motore non le modella affatto — e'
-        // il divario delle mosse registrato in CONTRIBUTING — quindi un caso
+        // il divario delle mosse registrato in docs/regole-di-verifica.md — quindi un caso
         // che accenda `psBassi` su una di loro divergerebbe per una ragione
         // che non c'entra con l'abilita' in prova.
         // ─── E ADESSO I PUNTI SALUTE ARRIVANO ANCHE DIRETTI ──────────────

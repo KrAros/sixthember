@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 /**
@@ -104,7 +104,7 @@ export async function generaGolden() {
 
     // ── Cancello 2-bis: e' l'INGRESSO GIUSTO per questo caso? ─────────────
     //
-    // `CONTRIBUTING.md` lo dichiara da tempo: «un caso con Intimidate
+    // `docs/regole-di-verifica.md` lo dichiara da tempo: «un caso con Intimidate
     // confrontato con `GET_DAMAGE_SV` diverge PER COSTRUZIONE. Non e' un bug:
     // e' l'ingresso sbagliato.» Questo generatore pero' non lo applicava, e
     // quei casi finivano nel fixture marcati `divergente` — cioe' registrati

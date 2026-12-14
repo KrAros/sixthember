@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 /**
  * scripts/gen-effetti-mosse.mjs <moves.json di Showdown> <data/mods/champions/moves.ts>

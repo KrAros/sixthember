@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 // Il roster viene da Pokémon Showdown (mod champions), non più dalla sonda.
 import { describe, it, expect } from 'vitest'

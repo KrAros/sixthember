@@ -1,0 +1,11 @@
+name: Idea or problem
+description: Suggest a feature, or report something that does not work
+body:
+  - type: textarea
+    attributes:
+      label: What would you like, or what happened?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Device and browser

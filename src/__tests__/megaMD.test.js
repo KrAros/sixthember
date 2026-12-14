@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 // Le Mega di M-C e M-D entrate da Showdown (mod champions) e NCP, dicembre 2026.
 import { describe, it, expect } from 'vitest'

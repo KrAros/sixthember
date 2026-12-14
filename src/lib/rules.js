@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 import { TYPES } from '../data/typeChart.js'
@@ -1006,7 +1006,7 @@ export function potenzaDaStadiDifensore(boosts) {
  *
  * Eruption, Water Spout e Dragon Energy hanno `power: 150` nei nostri dati: il
  * motore quel 150 lo usava sempre e mostrava un numero senza avvisi. E'
- * l'assunzione che `CONTRIBUTING.md` dichiara da sessioni — «il Pokemon e'
+ * l'assunzione che `docs/regole-di-verifica.md` dichiara da sessioni — «il Pokemon e'
  * integro» — e finche' i punti salute non c'erano era vera per costruzione.
  *
  * Adesso i punti salute ci sono, e quella riga puo' finalmente sbagliare. Un

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 // Si apre solo con un clic su «Set personali»: sta in un file a parte per restare fuori dal primo scaricamento.

@@ -1,33 +1,24 @@
-# Contribuire a The Sixth Ember
+# Regole di verifica
 
-Grazie. Questo file dice come, e soprattutto **come si verifica** ciò che si
-propone — che qui è la parte che conta.
-
-La lingua del progetto è l'italiano: commenti, messaggi di commit e discussioni.
-Le PR in inglese si accettano lo stesso, nessuno viene rimandato indietro per
-questo.
-
-Contribuendo accetti che il tuo lavoro sia distribuito sotto
-**AGPL-3.0-or-later**, come il resto del progetto.
+Come si verifica una modifica in The Sixth Ember. Documento di lavoro interno:
+il progetto non accetta contributi di codice (vedi [LICENSE](../LICENSE)).
 
 ---
 
-## Da dove iniziare
+## Dove sta il lavoro
 
-Tre lavori utili che non richiedono di toccare il motore:
-
-**Preset del meta.** Stanno in [`src/data/metaPresets.js`](src/data/metaPresets.js)
+**Preset del meta.** Stanno in [`src/data/metaPresets.js`](../src/data/metaPresets.js)
 — oggi sono 20. Un preset è un oggetto con `slug`, `label`, `nature`, `item`,
 `ability`, `sps` (sei numeri, non EV) e `moves`. Se ne aggiungi uno, **scrivi
-nella PR da dove viene il set**: il file dichiara la propria fonte in testa, e
+nel commit da dove viene il set**: il file dichiara la propria fonte in testa, e
 quella riga deve restare vera.
 
-**Traduzioni.** [`src/locales/en.json`](src/locales/en.json) e
-[`it.json`](src/locales/it.json), 1972 chiavi foglia ciascuno — oggi allineati.
+**Traduzioni.** [`src/locales/en.json`](../src/locales/en.json) e
+[`it.json`](../src/locales/it.json), 1972 chiavi foglia ciascuno — oggi allineati.
 Se aggiungi una chiave a uno, aggiungila a entrambi.
 
 **Cosa resta aperto, tutto in un posto.**
-[`docs/lavoro-aperto.md`](docs/lavoro-aperto.md) elenca il lavoro che resta —
+[`docs/lavoro-aperto.md`](lavoro-aperto.md) elenca il lavoro che resta —
 diviso fra ciò che ha un oracolo, ciò che aspetta una decisione e ciò che
 aspetta un dato — e dice per ognuno **perché** non è stato fatto. È presidiato
 da `lavoroAperto.test.js`: una voce che viene fatta rende rosso quel file, così
@@ -37,9 +28,9 @@ di ingresso più battuti.
 **Le abilità col badge.** 1 abilità — `rivalry`, che aspetta un dato sul sesso
 che oggi manca a 986 specie su 1225 — e 27 strumenti che il riferimento calcola
 e noi no; l'elenco generato è in
-[`src/data/gapNoti.json`](src/data/gapNoti.json). Ognuna è una PR piccola e
+[`src/data/gapNoti.json`](../src/data/gapNoti.json). Ognuna è una modifica piccola e
 isolata: implementi l'effetto, e il caso golden corrispondente diventa verde.
-È il contributo più prezioso, ed è quello con le regole più severe qui sotto.
+È il lavoro più prezioso, ed è quello con le regole più severe qui sotto.
 
 **Le mosse col badge — un lavoro aperto, cominciato.**
 `gapNoti.json` ha tre liste: `abilita`, `strumenti` e — da questa sessione —
@@ -159,7 +150,7 @@ comodo di far mentire il badge.
 
 ---
 
-## Prima di aprire una PR
+## Prima di unire un ramo
 
 ```bash
 npm run test:run        # deve essere verde
@@ -176,7 +167,7 @@ e va scritta come tale.
 
 `snapshot:diff` a zero **non è una formalità**. Se si muove, il tuo cambiamento
 ha spostato numeri del motore: può essere giusto, ma allora ogni caso mosso va
-spiegato nella PR, uno per uno. Un caso mosso che non si sa attribuire è un
+spiegato nel commit, uno per uno. Un caso mosso che non si sa attribuire è un
 errore, non un progresso.
 
 ---
@@ -187,7 +178,7 @@ Nascono da dodici sessioni di risanamento e da una lista di errori realmente
 commessi. Quasi ogni regola qui sotto è il fossile di una svista costata una
 sessione: non sono principi astratti, sono cicatrici.
 
-**Criteri misurati, mai dedotti.** Se scrivi un numero in una PR — «questo copre
+**Criteri misurati, mai dedotti.** Se scrivi un numero in un commit — «questo copre
 64 abilità», «il bundle cala di 30 kB» — dev'essere stato **letto** da
 un'esecuzione, non calcolato a mente. È l'errore più frequente nella storia di
 questo repo.

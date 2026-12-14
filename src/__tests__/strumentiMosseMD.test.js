@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 // Strumenti e mosse di M-D (Showdown mod champions; NCP e Serebii dove dicono).
 import { describe, it, expect } from 'vitest'

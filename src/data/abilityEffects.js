@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 import { TYPES } from './typeChart.js'
@@ -789,7 +789,7 @@ export const ABILITY_EFFECTS = {
   // Perche' i punti salute non stanno nel nostro modello, e metterceli e'
   // un'altra cosa — un campo nell'interfaccia, nello store, nel link, e la
   // riapertura di tutto quello che il riferimento scala sui PS (Eruption,
-  // Flail, Endeavor: vedi il divario delle mosse in CONTRIBUTING).
+  // Flail, Endeavor: vedi il divario delle mosse in docs/regole-di-verifica.md).
   //
   // Simone ha scelto la levetta: l'utente dichiara «l'abilita' e' attiva», che
   // e' l'informazione che serve al danno. E' la stessa levetta di Plus, Minus,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 /**
@@ -9,7 +9,7 @@
  * ─── LA PROVENIENZA STA SU OGNI SET, NON IN TESTA AL FILE ──────────────────
  *
  * Qui c'era una riga sola che dichiarava la fonte di tutti e venti, e
- * CONTRIBUTING.md ne fa una promessa: «il file dichiara la propria fonte in
+ * docs/regole-di-verifica.md ne fa una promessa: «il file dichiara la propria fonte in
  * testa, e quella riga deve restare vera». Restava vera finché i set venivano
  * tutti dallo stesso posto e dallo stesso periodo — cioè fino al primo set di
  * un altro periodo, che l'avrebbe resa falsa senza che niente diventasse

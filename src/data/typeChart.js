@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 // ID dei Tipi (0-17)
@@ -128,7 +128,7 @@ export function getEffectiveness(moveType, defTypes, opzioni = {}) {
   //
   // Nel riferimento chiede anche `defender.curHP === defender.maxHP`. I punti
   // salute non stanno nel nostro modello e assumiamo sempre pieni: e' la
-  // stessa assunzione sotto Eruption a potenza 150, registrata in CONTRIBUTING.
+  // stessa assunzione sotto Eruption a potenza 150, registrata in docs/regole-di-verifica.md.
   // Quando i punti salute entreranno, questa condizione diventa vera solo a
   // vita piena e va aggiunta qui.
   if (teraShell && multiplier > 0.5) return 0.5
