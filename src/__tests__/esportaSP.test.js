@@ -49,10 +49,10 @@ const rileggi = (testo) => parseShowdownPaste(testo).pokemon[0].sps
 describe('l\'export scrive SP', () => {
   it('il caso segnalato: 32/11/23 esce come 32/11/23', () => {
     const testo = teamToShowdown([slot([32, 0, 11, 23, 0, 0])])
-    expect(testo).toContain('SPs: 32 HP / 11 Def / 23 SpA')
+    expect(testo).toContain('EVs: 32 HP / 11 Def / 23 SpA')
     // E il difetto in negativo: i numeri in EV non devono più comparire.
     expect(testo, 'esporta ancora in EV').not.toContain('252')
-    expect(testo).not.toContain('EVs:')
+    expect(testo).not.toContain('SPs:')
   })
 
   it('non scrive le statistiche a zero', () => {
@@ -109,5 +109,12 @@ describe('i paste veri di Showdown continuano a entrare', () => {
     // Un valore che come EV supera il tetto SP distingue davvero i due rami.
     expect(rileggi(righe('EVs:').replace('32 HP', '200 HP'))[0], '200 EV = 25 SP').toBe(25)
     expect(rileggi(righe('SPs:').replace('32 HP', '200 HP'))[0], '200 SP si taglia al tetto').toBe(32)
+  })
+})
+
+describe('il formato chiesto da Simone', () => {
+  it('riga per riga', () => {
+    const testo = teamToShowdown([{ ...slot([31, 0, 20, 0, 9, 6]), key: 'heatran', item: 'leftovers', ability: 'flash-fire', nature: 'modest', moves: ['magma storm', 'earth power', 'substitute', 'protect'] }])
+    expect(testo).toBe('Heatran @ Leftovers\nAbility: Flash Fire\nEVs: 31 HP / 20 Def / 9 SpD / 6 Spe\nModest Nature\n- Magma Storm\n- Earth Power\n- Substitute\n- Protect')
   })
 })

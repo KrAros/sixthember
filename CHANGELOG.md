@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Esportazione nel formato comune
+- Set e squadre esportati scrivono i punti sotto `EVs:` (prima `SPs:`), coi numeri di Champions; i vecchi testi con `SPs:` si importano ancora
+
 ### KO col danno di fine turno
 - Il dettaglio diceva «Nessun KO» quando il KO al primo turno arriva solo col veleno o un altro danno di fine turno
 

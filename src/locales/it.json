@@ -58,7 +58,7 @@
     "battle_conditions": "Condizioni di battaglia",
     "cancel": "Annulla",
     "copied": "Copiato",
-    "import_paste_single": "Incolla qui il blocco Showdown di un singolo Pokémon...\n\nEsempio:\nGardevoir @ Choice Specs\nAbility: Trace\nSPs: 4 HP / 32 SpA / 30 Spe\nAdamant Nature\n- Moonblast\n- Psychic\n- Shadow Ball\n- Trick Room",
+    "import_paste_single": "Incolla qui il blocco Showdown di un singolo Pokémon...\n\nEsempio:\nGardevoir @ Choice Specs\nAbility: Trace\nEVs: 4 HP / 32 SpA / 30 Spe\nAdamant Nature\n- Moonblast\n- Psychic\n- Shadow Ball\n- Trick Room",
     "goes_first": "Va per primo",
     "cumulative_short": "✦ 2× stessa colonna = cumulativo",
     "cumulative_active": "Danno cumulativo attivo: vedi dettaglio",
