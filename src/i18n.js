@@ -54,6 +54,7 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import guscioEn from './locales/en.json?guscio'
+import { linguaSalvata } from './linguaSalvata.js'
 
 /** I cataloghi che NON sono nel bundle e come si vanno a prendere. */
 const A_RICHIESTA = {
@@ -105,13 +106,6 @@ export async function caricaLingua(lingua) {
 }
 
 /** La lingua scelta l'ultima volta, o l'inglese. */
-export function linguaSalvata() {
-  try {
-    return localStorage.getItem('lang') || 'en'
-  } catch {
-    // Storage bloccato (incognito con restrizioni): si parte in inglese.
-    return 'en'
-  }
-}
+export { linguaSalvata }
 
 export default i18n
