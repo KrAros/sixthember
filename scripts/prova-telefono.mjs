@@ -46,7 +46,7 @@ const INGLESE = soloInglese(leggi('en'), leggi('it'))
 
 const porta = await new Promise((ok) => { const s = createServer().listen(0, () => { const { port } = s.address(); s.close(() => ok(port)) }) })
 const server = spawn(join(radice, 'node_modules/.bin/vite'), ['preview', '--port', String(porta), '--strictPort'], { cwd: radice, stdio: 'ignore' })
-const URL_APP = `http://localhost:${porta}/vgc-overwhelm/`
+const URL_APP = `http://localhost:${porta}/`
 const esiti = []
 
 async function percorso(browser, larghezza) {

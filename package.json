@@ -8,12 +8,12 @@
   "author": "KrAros",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/KrAros/vgc-overwhelm.git"
+    "url": "git+https://github.com/KrAros/sixthember.git"
   },
   "bugs": {
-    "url": "https://github.com/KrAros/vgc-overwhelm/issues"
+    "url": "https://github.com/KrAros/sixthember/issues"
   },
-  "homepage": "https://github.com/KrAros/vgc-overwhelm#readme",
+  "homepage": "https://github.com/KrAros/sixthember#readme",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },

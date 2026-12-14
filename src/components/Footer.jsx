@@ -75,7 +75,7 @@ export default function Footer() {
         </span>
         {'\u00a0· '}
         <a
-          href="https://github.com/KrAros/vgc-overwhelm"
+          href="https://github.com/KrAros/sixthember"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 align-bottom hover:text-gray-100 transition-colors"

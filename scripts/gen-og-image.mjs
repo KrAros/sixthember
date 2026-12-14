@@ -36,7 +36,7 @@ import puppeteer from 'puppeteer-core'
 
 const RADICE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PORTA = 4190
-const URL = `http://localhost:${PORTA}/vgc-overwhelm/`
+const URL = `http://localhost:${PORTA}/`
 const USCITA = path.join(RADICE, 'public/og-image.png')
 
 /** Con `false` l'immagine esce senza lo scorcio dell'app. Vedi sopra. */
@@ -113,7 +113,7 @@ await conAnteprima(async () => {
 
     await p.evaluate(({ logo, sfondo, woff }) => {
       document.head.innerHTML = `<style>
-        @font-face { font-family:'InterOG'; src:url('/vgc-overwhelm/assets/${woff}') format('woff2'); font-weight:100 900; }
+        @font-face { font-family:'InterOG'; src:url('/assets/${woff}') format('woff2'); font-weight:100 900; }
         *{margin:0;padding:0;box-sizing:border-box}
         body{width:1200px;height:630px;background:#0f1420;font-family:'InterOG',system-ui,sans-serif;
              overflow:hidden;position:relative;color:#fff}

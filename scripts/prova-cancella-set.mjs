@@ -35,7 +35,7 @@ try {
   browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] })
   const p = await browser.newPage()
   await p.setViewport({ width: 1280, height: 900 })
-  await p.goto(`http://localhost:${porta}/vgc-overwhelm/`, { waitUntil: 'networkidle0' })
+  await p.goto(`http://localhost:${porta}/`, { waitUntil: 'networkidle0' })
 
   const etichette = () => p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('sixth_ember_custom_sets') || '{}')).flat().map((s) => s.label))
   // L'ultimo che combacia: il «Cancel» della conferma sta dopo quello della finestra.

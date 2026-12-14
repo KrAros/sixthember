@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Nuovo indirizzo
+- Il sito sta su sixthember.com; le squadre salvate sul vecchio indirizzo vanno esportate e reimportate
+
 ### Licenza e documenti
 - Il codice non è più open source: «tutti i diritti riservati» (le versioni fino alla 0.10.0 restano AGPL)
 - README in inglese e in italiano; moduli per segnalare errori e proporre idee

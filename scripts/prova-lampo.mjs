@@ -59,7 +59,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'characterData') reg(m.target); for (const n of m.addedNodes) reg(n) } })
         .observe(document, { childList: true, subtree: true, characterData: true })
     })
-    await p.goto(`http://localhost:${porta}/vgc-overwhelm/`, { waitUntil: 'networkidle0' })
+    await p.goto(`http://localhost:${porta}/`, { waitUntil: 'networkidle0' })
     const { testi, htmlLang } = await p.evaluate(() => ({ testi: window.__testi, htmlLang: document.documentElement.lang }))
     const lampi = [...new Set(testi.filter((t) => inglese.has(t)))]
     console.log(`testi registrati: ${testi.length} · in inglese: ${lampi.length} · html lang: ${htmlLang}`)

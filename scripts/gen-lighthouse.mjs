@@ -85,9 +85,9 @@ const PARZIALE = Boolean(SOLO || PROFILO)
 const BERSAGLI = SOLO ? [SOLO] : ['deploy', 'locale']
 const PROFILI = PROFILO ? [PROFILO] : ['mobile', 'desktop']
 
-const DEPLOY = 'https://kraros.github.io/vgc-overwhelm/'
+const DEPLOY = 'https://sixthember.com/'
 const PORTA = 4173
-const LOCALE = `http://localhost:${PORTA}/vgc-overwhelm/`
+const LOCALE = `http://localhost:${PORTA}/`
 
 /** Le cinque metriche che compongono il punteggio Performance.
  *  Si registrano in millisecondi (CLS è adimensionale): l'attribuzione di un

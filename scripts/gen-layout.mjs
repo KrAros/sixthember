@@ -77,7 +77,7 @@ import puppeteer from 'puppeteer-core'
 const RADICE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SCRIVI = !process.argv.includes('--report')
 const PORTA = 4173
-const URL = `http://localhost:${PORTA}/vgc-overwhelm/`
+const URL = `http://localhost:${PORTA}/`
 /**
  * Il percorso di Chrome era fisso su `/usr/bin/google-chrome`, e questo
  * rendeva lo strumento ineseguibile ovunque il browser stia altrove — dove

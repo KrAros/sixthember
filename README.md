@@ -4,7 +4,7 @@
 
 A damage calculator for **Pokémon Champions**, VGC doubles, level 50, SP system.
 
-**[Open the calculator](https://kraros.github.io/vgc-overwhelm/)**
+**[Open the calculator](https://sixthember.com/)**
 
 ![The Sixth Ember](public/og-image.png)
 
@@ -30,7 +30,7 @@ silently calculated wrong: 1 ability and 27 items are flagged as not calculated.
 ## Feedback
 
 Found a wrong number or have an idea?
-[Open an issue](https://github.com/KrAros/vgc-overwhelm/issues/new/choose).
+[Open an issue](https://github.com/KrAros/sixthember/issues/new/choose).
 Code contributions are not accepted.
 
 ## Licence
