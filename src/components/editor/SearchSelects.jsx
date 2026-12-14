@@ -274,8 +274,10 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
   }
 
   return (
-    <div className="flex items-center gap-2 h-9">
-      <div className="relative min-w-0 flex-1">
+    // Cella sotto i 352 px (nome più lungo: 136 px, chip: 212 px di contorno): il nome prende
+    // tutta la riga, potenza e tipo vanno sotto (mockup III).
+    <div className="flex items-center gap-2 h-9 @max-[22rem]:h-auto @max-[22rem]:flex-wrap @max-[22rem]:justify-end @max-[22rem]:gap-y-1">
+      <div className="relative min-w-0 flex-1 @max-[22rem]:basis-full">
         <ScegliChip
           icona={<IconaCategoria categoria={moveDetails?.category ?? 2} />}
           nome={t('editor.move_slot')}

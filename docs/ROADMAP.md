@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 14/12/2026, alla chiusura di HHH (**ultima sessione chiusa: HHH, 14/12/2026**).
+Ultimo aggiornamento: 14/12/2026, alla chiusura di III (**ultima sessione chiusa: III, 14/12/2026**).
 
 ## Prossima sessione
 
@@ -42,7 +42,7 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 Un rimando per voce; il dettaglio sta nel piano.
 - Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; aree 44 px sovrapposte sul tocco, mai provate su un telefono
 - Statistiche delle cinque Mega di M-C da ricontrollare contro il gioco (KK): fonte unica, pokemondb
-- Resti dei difetti EEE: mosse strette a 1280 (serve un mockup) e gergo inglese in IT (decisione) (piano, sezione GGG)
+- Resti dei difetti EEE: gergo inglese in IT (decisione) (piano, sezione GGG)
 - Chat 7: PWA — piano in `docs/superpowers/plans/2026-12-12-pwa.md`, quattro decisioni di Simone prima del codice
 - Intestazione SPDX di `scripts/ncp/prelude.js` (K)
 - Chunk `dati` (321 kB, 77 gzip): `pokemon.json` differito varrebbe ~42 kB gzip, ma serve uno stato di caricamento (decisione e mockup); `latin-ext`
@@ -59,7 +59,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **HHH**, 14/12/2026 — ritocchi estetici dopo GGG: plurale, avvisi e toast, virgolette e ★ (piano, sezione HHH).
+- Ultima chiusa: **III**, 14/12/2026 — nomi delle mosse interi nell'editor (piano, sezione III).
+- Prima: **HHH**, 14/12/2026 — ritocchi estetici dopo GGG: plurale, avvisi e toast, virgolette e ★ (piano, sezione HHH).
 - Prima: **GGG**, 13/12/2026 — difetti medi e minori dei flussi utente: testi italiani, import, SP, set, focus (piano, sezione GGG).
 - Prima: **DDD**, 13/12/2026 — test sensibili al carico: minimo di 20 campioni e soglie più strette (piano, sezione DDD).
 - Prima: **FFF**, 13/12/2026 — il link condiviso chiede conferma prima di sostituire le squadre salvate (piano, sezione FFF).
