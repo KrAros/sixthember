@@ -285,14 +285,17 @@ function Tipi({ tipi, allinea = 'justify-center' }) {
   )
 }
 
-/** Il Pokémon: cerchio da 72 px col bordo del primo tipo, nome, tipi. */
-function Scheda({ pkey, etichetta, children }) {
+/** Il Pokémon: cerchio da 72 px col bordo dei suoi tipi, nome, tipi. */
+export function Scheda({ pkey, etichetta, children }) {
   const tipi = pokemonData[pkey]?.type || []
+  const [c1, c2] = tipi.map(t => coloreTipo(TYPE_NAMES[t]))
+  // Due tipi: un bordo non sfuma a metà, quindi è uno sfondo che si vede solo nella cornice.
+  const bordo = c2 ? { borderColor: 'transparent', background: `linear-gradient(var(--color-gray-800),var(--color-gray-800)) padding-box,linear-gradient(90deg,${c1} 50%,${c2} 50%) border-box` } : { borderColor: c1 }
   return (
     <div className="min-w-0 text-center">
       {etichetta && <div className="mb-3 text-[12px] text-gray-400">{etichetta}</div>}
       <div className="mx-auto mb-3 flex size-18 items-center justify-center overflow-hidden rounded-full border-2 bg-gray-800"
-        style={{ borderColor: coloreTipo(TYPE_NAMES[tipi[0]]) }}>
+        style={bordo}>
         <img src={spriteUrl(pkey)} alt={pkey} className="size-16 object-contain"
           onError={e => { const fb = fallbackSpriteUrl(pkey); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display = 'none' }} />
       </div>

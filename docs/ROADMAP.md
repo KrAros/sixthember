@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 14/12/2026, alla chiusura di III (**ultima sessione chiusa: III, 14/12/2026**).
+Ultimo aggiornamento: 14/12/2026, alla chiusura di JJJ (**ultima sessione chiusa: JJJ, 14/12/2026**).
 
 ## Prossima sessione
 
@@ -59,7 +59,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **III**, 14/12/2026 — nomi delle mosse interi nell'editor (piano, sezione III).
+- Ultima chiusa: **JJJ**, 14/12/2026 — cerchio del dettaglio a due colori (piano, sezione JJJ).
+- Prima: **III**, 14/12/2026 — nomi delle mosse interi nell'editor (piano, sezione III).
 - Prima: **HHH**, 14/12/2026 — ritocchi estetici dopo GGG: plurale, avvisi e toast, virgolette e ★ (piano, sezione HHH).
 - Prima: **GGG**, 13/12/2026 — difetti medi e minori dei flussi utente: testi italiani, import, SP, set, focus (piano, sezione GGG).
 - Prima: **DDD**, 13/12/2026 — test sensibili al carico: minimo di 20 campioni e soglie più strette (piano, sezione DDD).

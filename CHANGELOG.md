@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Cerchio a due colori
+- Nel dettaglio il cerchio di un Pokémon con due tipi ha il bordo diviso a metà, uno per tipo
+
 ### Nomi delle mosse interi
 - Nell'editor i nomi delle mosse non si tagliano più: dove lo spazio è poco, potenza e tipo vanno sotto il nome
 
