@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Nomi delle mosse interi
+- Nell'editor i nomi delle mosse non si tagliano più: dove lo spazio è poco, potenza e tipo vanno sotto il nome
+
 ### Ritocchi a testi e avvisi
 - «1 Pokémon importato» al singolare
 - Gli avvisi dell'import si portano in vista sopra il messaggio verde, e un nome lunghissimo senza spazi non allarga più la pagina sul telefono
