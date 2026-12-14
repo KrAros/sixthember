@@ -16,6 +16,8 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+## 0.10.0 — 14 dicembre 2026
+
 ### Esportazione nel formato comune
 - Set e squadre esportati scrivono i punti sotto `EVs:` (prima `SPs:`), coi numeri di Champions; i vecchi testi con `SPs:` si importano ancora
 
