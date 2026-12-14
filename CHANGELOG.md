@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Ritocchi a testi e avvisi
+- «1 Pokémon importato» al singolare
+- Gli avvisi dell'import si portano in vista sopra il messaggio verde, e un nome lunghissimo senza spazi non allarga più la pagina sul telefono
+- Nel messaggio verde la virgoletta non va più a capo da sola, e nel menu dei set nemmeno la «★»
+
 ### Italiano, import e rifiniture
 - In italiano: avvisi d'import, nomi accessibili della matrice, «PS» al posto di «HP», «KO garantito», menu dei set
 - Import: riconosce «Soprannome (Specie) (M)», salta le intestazioni `===` del teambuilder, «Solo nomi» capisce «Mega X», «Alolan X», `;` e `|`; una natura scritta male viene segnalata

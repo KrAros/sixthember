@@ -186,7 +186,7 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
     // La reg si mostra solo quando non si sta filtrando su una sola: altrimenti
     // sarebbe la stessa sigla ripetuta su ogni riga.
     ...(customPresets.length > 0
-      ? [{ intestazione: `★ ${t('ui.custom_sets_header')}` }, ...customPresets.map(p => ({ chiave: `custom:${p.id}`, etichetta: `★ ${p.label}`, letterale: true }))]
+      ? [{ intestazione: `★ ${t('ui.custom_sets_header')}` }, ...customPresets.map(p => ({ chiave: `custom:${p.id}`, etichetta: `★\u00a0${p.label}`, letterale: true }))]
       : []),
   ]
   // Il testo del chip viene dal valore scelto, non dall'elenco: se la voce non
