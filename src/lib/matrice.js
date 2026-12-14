@@ -48,6 +48,7 @@
 
 import { calculateDamage } from '../calcEngine.js'
 import { buildAttackerInput, buildDefenderInput, buildField } from './battleState.js'
+import { verdettoTurno } from './damage.js'
 import { whoGoesFirst } from '../utils/speedOrder.js'
 import { LEVEL } from './rules.js'
 
@@ -133,7 +134,13 @@ export function calcolaCella(atkSlot, defSlot, level, field, fieldReversed) {
     field.weather, field.trickRoom, ventoAtk, ventoDef, field.terrain,
   ) ?? null
 
-  return { mosseT1, mosseT2, migliore1, migliore2, immune1, immune2, primo }
+  const ko = (mossa, atk, def, f) => mossa
+    ? verdettoTurno(mossa.result, { atk, def, move: mossa.move, weather: f.weather })
+    : { stato: 'no', probabilita: 0 }
+  const ko1 = ko(migliore1, atkSlot, defSlot, field)
+  const ko2 = ko(migliore2, defSlot, atkSlot, fieldReversed)
+
+  return { mosseT1, mosseT2, migliore1, migliore2, immune1, immune2, primo, ko1, ko2 }
 }
 
 /**

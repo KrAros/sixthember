@@ -34,6 +34,11 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 - **GitHub**: descrizione, homepage e topics del repository.
 - **Rework S1**: accettare 21 come nuova base di «testo tagliato» a 360 px (nomi troncati apposta) o far ignorare al banco i troncamenti con `title`? Le righe a 360 px restano alte 82–114 px (mockup 61): va bene, o serve un mockup più compatto? Tipo, bordo e HKO nella cella non c'erano mai: li vuoi?
 
+## Decise (14/12/2026)
+
+- Nomi delle mosse tagliati: per ora restano così.
+- Niente set pronti per M-C: stagione superata.
+
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
 - Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; aree 44 px sovrapposte sul tocco, mai provate su un telefono

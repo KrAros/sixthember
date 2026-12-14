@@ -193,6 +193,7 @@
     "turn_breakdown": "Analisi del turno",
     "recoil": "Contraccolpo · {{nome}}",
     "burn": "Bruciatura",
+    "trap": "Trappola",
     "poison": "Veleno",
     "toxic": "Veleno grave"
   },
@@ -253,6 +254,7 @@
   "eot": {
     "guaranteed_ko": "{{ko}} garantito",
     "leftovers_recovery": "recupero Avanzi",
+    "trap_damage": "danno da trappola",
     "sitrus_recovery": "Recupero Baccacedro",
     "guaranteed": "Garantito",
     "sandstorm_damage": "danno tempesta di sabbia",

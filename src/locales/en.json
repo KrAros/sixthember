@@ -193,6 +193,7 @@
     "turn_breakdown": "Turn breakdown",
     "recoil": "Recoil · {{nome}}",
     "burn": "Burn",
+    "trap": "Trapping",
     "poison": "Poison",
     "toxic": "Toxic"
   },
@@ -253,6 +254,7 @@
   "eot": {
     "guaranteed_ko": "Guaranteed {{ko}}",
     "leftovers_recovery": "Leftovers recovery",
+    "trap_damage": "trapping damage",
     "sitrus_recovery": "Sitrus Berry recovery",
     "guaranteed": "Guaranteed",
     "sandstorm_damage": "sandstorm damage",

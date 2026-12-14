@@ -11,6 +11,7 @@
  */
 
 import { TYPES } from '../data/typeChart'
+import pokemonData from '../data/pokemon.json'
 import {
   MAX_HITS, normalizzaMeteo, famigliaMeteo, STATI_VELENO,
   DANNO_FINE_TURNO_PER_STATO, TETTO_IRIDE,
@@ -219,6 +220,19 @@ export function vociFineTurnoDaStato(stato, abilita, defHP, turno = 1) {
   }]
 }
 
+// Le mosse che intrappolano. Il riferimento NCP non calcola il danno: la regola è
+// quella di Pokémon Showdown (`partiallytrapped`, che la mod Champions non cambia).
+const MOSSE_TRAPPOLA = new Set([
+  'bind', 'wrap', 'fire spin', 'clamp', 'whirlpool', 'sand tomb',
+  'magma storm', 'infestation', 'snap trap', 'thunder cage',
+])
+
+/** Il divisore del danno da trappola: 1/8 dei PS, 1/6 con Binding Band, 0 se non intrappola. */
+export function divisoreTrappola(move, strumentoAttaccante) {
+  if (!MOSSE_TRAPPOLA.has(move)) return 0
+  return strumentoAttaccante === 'binding band' ? 6 : 8
+}
+
 /**
  * Calcola tutti gli effetti fine turno rilevanti per un difensore.
  *
@@ -245,6 +259,7 @@ export function vociFineTurnoDaStato(stato, abilita, defHP, turno = 1) {
  * @param {number} defHP    — HP massimi del difensore (da result.defHP)
  * @param {string} weather  — meteo attivo (slug lowercase)
  * @param {number[]} defTypes — tipi del difensore (indici numerici)
+ * @param {number} [trappola=0] — da `divisoreTrappola`: la mossa che lo tiene intrappolato
  * @returns {{
  *   isSand: boolean,
  *   sandImmune: boolean,
@@ -255,7 +270,7 @@ export function vociFineTurnoDaStato(stato, abilita, defHP, turno = 1) {
  *   eotNet: number,
  * }}
  */
-export function calcEOT(def, defHP, weather, defTypes = []) {
+export function calcEOT(def, defHP, weather, defTypes = [], trappola = 0) {
   // Un solo nome per un solo meteo. Prima qui c'era `w === 'sand' || w ===
   // 'sandstorm'`, cioè la terza delle quattro liste di sinonimi sparse per il
   // progetto — e ognuna ne conosceva un pezzo diverso.
@@ -280,6 +295,12 @@ export function calcEOT(def, defHP, weather, defTypes = []) {
   if (leftoversHP > 0) voci.push({ chiave: 'leftovers', hp: leftoversHP, abilita: false })
   voci.push(...daStato)
   voci.push(...daAbilita.filter(v => v.tipo === 'stato'))
+
+  // shortcut: la trappola vale a ogni turno; nel gioco dura 4–5 turni e poi il colpo
+  // successivo la rimette, quindi oltre il quarto turno il conto può avere un passo in più.
+  if (trappola > 0 && !ABILITY_EFFECTS[normalizeAbilityKey(def.ability || '')]?.annullaDannoDaStato) {
+    voci.push({ chiave: 'trap', hp: -Math.floor(defHP / trappola), abilita: false })
+  }
 
   const eotNet = voci.reduce((somma, v) => somma + v.hp, 0)
 
@@ -747,9 +768,12 @@ export function findBestNHKOSitrus(rolls, defHP, { eotNet = 0, conSitrus = true,
  * @param {object|null} risultato   l'uscita di `calculateDamage`
  * @param {number} [psResidui]      i punti salute rimasti; se non dato, quelli
  *                                  del risultato, che a vita piena sono i massimi
+ * @param {object} [turno] — il fine turno di quel primo turno
+ * @param {number} [turno.eotNet=0]
+ * @param {boolean} [turno.bacca=false] — la Baccacedro cura prima del fine turno
  * @returns {{stato: 'certo'|'possibile'|'no', probabilita: number}}
  */
-export function verdettoKO(risultato, psResidui = undefined) {
+export function verdettoKO(risultato, psResidui = undefined, { eotNet = 0, bacca = false } = {}) {
   const niente = { stato: 'no', probabilita: 0 }
   if (!risultato || risultato.immune) return niente
 
@@ -759,21 +783,33 @@ export function verdettoKO(risultato, psResidui = undefined) {
   const rolls = Array.isArray(risultato.rolls) ? risultato.rolls : []
   if (rolls.length === 0) return niente
 
-  if (risultato.maxDmg < ps) return niente
-  if (risultato.minDmg >= ps) return { stato: 'certo', probabilita: 1 }
+  if (!(risultato.maxDmg > 0) || (risultato.maxDmg < ps && eotNet >= 0)) return niente
+  if (risultato.minDmg >= ps && !bacca) return { stato: 'certo', probabilita: 1 }
 
   // Il caso in mezzo, e l'unico che ha bisogno della convoluzione.
-  const [entroUnTurno] = koChanceCumulative(
-    rolls, ps, 0, 1, risultato.colpi ?? 1, risultato.rollsFiglio ?? null,
-  )
-  return { stato: 'possibile', probabilita: entroUnTurno }
+  const [p] = koChanceSitrus(rolls, risultato.defHP ?? ps, {
+    psIniziali: ps, eotNet, conSitrus: bacca, maxHits: 1,
+    colpiPerTurno: risultato.colpi ?? 1, rollsFiglio: risultato.rollsFiglio ?? null,
+  })
+  if (p >= SOGLIA_GARANTITO) return { stato: 'certo', probabilita: 1 }
+  return p > 0 ? { stato: 'possibile', probabilita: p } : niente
+}
+
+/**
+ * Il verdetto del primo turno con il suo fine turno. È la sola strada di matrice,
+ * pannello e fascia: se ne nascesse una seconda, direbbero due numeri diversi.
+ */
+export function verdettoTurno(risultato, { atk, def, move, weather }) {
+  if (!risultato || risultato.immune) return verdettoKO(risultato)
+  const { eotNet } = calcEOT(def, risultato.defHP, weather, pokemonData[def.key]?.type || [], divisoreTrappola(move, atk?.item))
+  return verdettoKO(risultato, undefined, { eotNet, bacca: def.item === 'sitrus berry' })
 }
 
 /**
  * Probabilità che più mosse, una dopo l'altra nello stesso turno, mandino KO.
  * L'ordine conta con la Baccacedro: cura fra un colpo e l'altro.
  */
-export function koCombinato(risultati, { ps, max, bacca = false }) {
+export function koCombinato(risultati, { ps, max, bacca = false, eotNet = 0 }) {
   const colpi = risultati.flatMap((r) => r.rollsFiglio ? [r.rolls, r.rollsFiglio] : new Array(r.colpi ?? 1).fill(r.rolls))
-  return koChanceSitrus(colpi[0], max, { psIniziali: ps, conSitrus: bacca, maxHits: 1, tiriDelTurno: colpi })[0]
+  return koChanceSitrus(colpi[0], max, { psIniziali: ps, conSitrus: bacca, eotNet, maxHits: 1, tiriDelTurno: colpi })[0]
 }
