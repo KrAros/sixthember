@@ -41,7 +41,7 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
-- Griglia dei tiri senza fine turno nella soglia; Salt Cure a fine turno (piano, sezione PPP)
+- Salt Cure a fine turno (piano, sezione PPP)
 - Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; aree 44 px sovrapposte sul tocco, mai provate su un telefono
 - Margine del bundle a 0,72 kB (piano, «Aperto», KKK)
 - Funzioni nuove di NCP non portate e «stick»/«Gambo» (piano, «Aperto», KKK)

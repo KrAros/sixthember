@@ -589,7 +589,8 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
       <div id="damage-rolls-card">
         <h3 className="mb-2 border-b border-line pb-1 text-sm/[1.4] font-semibold text-gray-100">{t('report.damage_rolls')}</h3>
-        <Valori valori={rolls} soglia={psIniziali} />
+        {/* Il veleno e simili abbassano il tiro che basta; con la Baccacedro cura prima, e resta sui PS. */}
+        <Valori valori={rolls} soglia={hasSitrus ? psIniziali : psIniziali + Math.min(0, esito.eotAlTurno(1))} />
       </div>
     </div>
   )
@@ -742,7 +743,7 @@ export function CumulativePanel({ entries }) {
     const koOf16 = prob <= 0 ? 0 : prob >= 1 ? 16 : Math.min(15, Math.max(1, Math.round(prob * 16)))
     // shortcut: soglia unica; se la bacca scatta solo su alcuni tiri del primo colpo
     // la griglia resta sui PS correnti, e fa fede il verdetto del riquadro.
-    const soglia = bacca && psIniziali - r1.minDmg <= Math.floor(defHP / 2) ? psIniziali + Math.floor(defHP / 4) : psIniziali
+    const soglia = bacca && psIniziali - r1.minDmg <= Math.floor(defHP / 2) ? psIniziali + Math.floor(defHP / 4) : bacca ? psIniziali : psIniziali + Math.min(0, eotNet)
     return { minPct, maxPct, defHP, psIniziali, minSum, maxSum, prob, conBacca, koOf16, soglia }
   })()
 
