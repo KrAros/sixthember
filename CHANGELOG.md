@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Conteggio delle visite
+- Il sito conta le visite in forma anonima (Cloudflare Web Analytics, senza cookie)
+
 ### Nuovo indirizzo
 - Il sito sta su sixthember.com; le squadre salvate sul vecchio indirizzo vanno esportate e reimportate
 
