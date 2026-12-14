@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### KO col danno di fine turno
+- Il dettaglio diceva «Nessun KO» quando il KO al primo turno arriva solo col veleno o un altro danno di fine turno
+
 ### Regolamento M-D: set, Pokémon, mosse e strumenti
 - 370 set pronti di M-D (dal NCP VGC Damage Calculator), ed è la reg scelta all'apertura
 - Mega Heatran e Mega Tatsugiri; le Megapietre che mancavano; Elettroseme, Erbaseme, Fissacampo, Foglia carbone e Porro; cinque mosse

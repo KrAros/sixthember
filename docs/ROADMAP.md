@@ -47,6 +47,13 @@ Un rimando per voce; il dettaglio sta nel piano.
 - Campo `target` in `moves.json` (§1.11), pesi (40 divergenze), 19 specie non mappabili su NCP
 - Clone vecchio `~/vgc-overwhelm` fermo su `main` (da sistemare)
 
+## Versioni
+Numero `X.Y.Z` (approvato da Simone il 14/12/2026). `X`: squadre salvate o link condivisi non funzionano più come prima. `Y`: funzione o regolamento nuovo. `Z`: solo correzioni.
+Si rilascia quando lo decide Simone: versione in `package.json`, «Non ancora rilasciato» del CHANGELOG diventa la sezione della versione, tag `vX.Y.Z`, release su GitHub.
+- **0.10.0**: tutto il lavoro dopo la 0.9.0
+- **1.0.0**: lancio su `sixthember.gg` (prima: icone Nintendo, prova su telefono)
+- **1.1.0**: «Novità» nell'app e PWA
+
 ## Idee (backlog)
 Una riga con data per ogni idea che Simone propone durante una sessione. Si
 scrive qui e si riprende il compito in corso, **senza implementarla**; se
