@@ -494,7 +494,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               nascondere l'informazione si paga in verticale. */}
           <div data-ancora className="grid grid-cols-1 min-[700px]:max-[1023px]:grid-cols-2 min-[1280px]:grid-cols-2 gap-2 mt-3 border-t border-gray-700/50 pt-3">
             {[0,1,2,3].map(mi => (
-              <div key={mi} data-cella-mossa className="@container flex flex-col gap-1">
+              <div key={mi} data-cella-mossa className="flex flex-col gap-1">
               <MoveSearch
                 value={pokemon?.moves[mi]}
                 placeholder={`${t('editor.move_slot')} ${mi+1}`}
