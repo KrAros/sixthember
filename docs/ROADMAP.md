@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 14/12/2026, alla chiusura di PPP (**ultima sessione chiusa: PPP, 14/12/2026**).
+Ultimo aggiornamento: 14/12/2026, alla chiusura di LLL (**ultima sessione chiusa: LLL, 14/12/2026**).
 
 ## Prossima sessione
 
@@ -50,6 +50,7 @@ Un rimando per voce; il dettaglio sta nel piano.
 - Chat 7: PWA — piano in `docs/superpowers/plans/2026-12-12-pwa.md`, quattro decisioni di Simone prima del codice
 - Intestazione SPDX di `scripts/ncp/prelude.js` (K)
 - Chunk `dati` (321 kB, 77 gzip): `pokemon.json` differito varrebbe ~42 kB gzip, ma serve uno stato di caricamento (decisione e mockup); `latin-ext`
+- Prestazioni: `pokemon.json` diviso fra roster e resto (-27 kB), catalogo di lingua fuori dal conto del bundle (piano, sezione LLL)
 - Campo `target` in `moves.json` (§1.11), pesi (40 divergenze), 19 specie non mappabili su NCP
 - Clone vecchio `~/vgc-overwhelm` fermo su `main` (da sistemare)
 

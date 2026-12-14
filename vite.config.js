@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { CAMPI_POTATI, pota } from './scripts/potatura-dati.mjs'
 import { guscio, catalogo } from './scripts/sezioni-locale.mjs'
+import { anticipaCatalogo } from './scripts/anticipa-catalogo.mjs'
 
 /**
  * ─── LA VERSIONE HA UNA FONTE SOLA ───────────────────────────────────────────
@@ -121,6 +122,7 @@ export default defineConfig({
   plugins: [
     potaturaDati(),
     taglioLocali(),
+    anticipaCatalogo(),
     react(),
     tailwindcss(),
   ],

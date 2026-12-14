@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Apertura più veloce
+- Sulle connessioni lente la pagina compare circa mezzo secondo prima, in italiano e in inglese
+
 ### Fine turno nel KO
 - Magma Storm e le altre mosse che intrappolano contano il loro danno di fine turno (1/8 dei PS, 1/6 con Legatutto)
 - Veleno, sabbia, Baccacedro e il resto del fine turno contano anche quando il colpo può già uccidere da solo; matrice, dettaglio, cumulativo e calc copiato dicono lo stesso
