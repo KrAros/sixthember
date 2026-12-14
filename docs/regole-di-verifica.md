@@ -270,8 +270,8 @@ concatenati con `&&`**: se il secondo fallisce, con `&&` si resta in silenzio
 sul branch sbagliato.
 
 ```
-git checkout modern
-git pull origin modern
+git checkout main
+git pull origin main
 git checkout -b fix/nome-del-tema
 ```
 

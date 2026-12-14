@@ -5,7 +5,7 @@
 Calcolatore di danno per **Pokémon Champions**, formato VGC doppi, livello 50,
 sistema SP.
 
-**[Apri il calcolatore](https://kraros.github.io/vgc-overwhelm/)**
+**[Apri il calcolatore](https://sixthember.com/)**
 
 ![The Sixth Ember](public/og-image.png)
 
@@ -31,7 +31,7 @@ essere calcolato male in silenzio: 1 abilità e 27 strumenti sono dichiarati non
 ## Segnalazioni
 
 Un numero sbagliato o un'idea?
-[Apri una segnalazione](https://github.com/KrAros/vgc-overwhelm/issues/new/choose).
+[Apri una segnalazione](https://github.com/KrAros/sixthember/issues/new/choose).
 Non si accettano contributi al codice.
 
 ## Licenza
