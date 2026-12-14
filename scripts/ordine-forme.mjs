@@ -87,6 +87,11 @@ export const ORDINE_CORRETTO = {
   // E per lo stesso motivo la Mega resta a f01, anche se la posizione dice
   // f02. Guardate su HOME: f01 e' la Mega, f02 e' Slowbro di Galar.
   'slowbro-mega':    'f01',
+
+  // Le prime tre posizioni di Tatsugiri sono le forme normali (Curly, Droopy,
+  // Stretchy) e noi ne abbiamo una sola: la Mega (Curly) sta in f03, solo sulla
+  // seconda fonte. Guardata a occhio, 14/12/2026.
+  'tatsugiri-mega':  'f03',
 }
 
 

@@ -344,6 +344,8 @@ var ABILITIES_CHAMPIONS_NATDEX = ABILITIES_SV.concat([
     'Spicy Spray',  //Burns attacker (assuming it's guaranteed and any attacker)
     'Eelevate',     //Levitate + Beast Boost
     'Fire Mane',    //Fire type Dragon's Maw
+    'Aura Guard',   //Fluffy without the Fire weakness
+    'Special Order',    //Pre-nerf Intrepid Sword for Special Attack
 ]);
 
 var ABILITIES_CHAMPIONS = [
@@ -395,5 +397,11 @@ var ABILITIES_CHAMPIONS = [
     'Volt Absorb', 'Wandering Spirit', 'Water Absorb',
     'Water Bubble', 'Weak Armor', 'White Smoke', 'Zero to Hero',
     //Regulation M-B additions
-    'Eelevate', 'Effect Spore', 'Electric Surge', 'Fire Mane', 'Fluffy', 'Forewarn', 'Good as Gold', 'Huge Power',
+    'Eelevate', 'Effect Spore', 'Electric Surge', 'Fire Mane', 'Fluffy', 'Forewarn', 'Good as Gold',
+    //Regulation M-C additions
+    'Run Away', 'Liquid Ooze', 'Rattled', 'Grass Pelt', 'Emergency Exit', 'Stakeout', 'Psychic Surge', 'Grassy Surge',
+    'Libero', 'Punk Rock', 'Steely Spirit', 'Seed Sower', 'Thermal Exchange', 'Guard Dog', 'Aura Guard',
+    //Regulation M-D additions
+    'Color Change', 'Water Veil', 'Download', 'Slow Start', 'Storm Drain', 'Toxic Boost', 'Water Compaction', 'Battle Bond',
+    'Transistor', "Dragon's Maw", 'Commander', 'Costar', 'Special Order',
 ];

@@ -941,3 +941,20 @@ export const PRESETS_BY_SLUG = META_PRESETS.reduce((acc, p) => {
   acc[p.slug].push(p)
   return acc
 }, {})
+
+let ncp = null
+
+/**
+ * I set del regolamento in corso (NCP, MIT: copyright e licenza nel file) pesano
+ * una dozzina di kB gzip: arrivano dopo l'avvio e si accodano a quelli qui sopra.
+ * Si rigenerano con `scripts/gen-preset-ncp.mjs`.
+ */
+export function caricaPresetNcp() {
+  ncp ??= import('./presetNcp.json').then(({ default: { presets } }) => {
+    for (const p of presets) {
+      META_PRESETS.push(p)
+      ;(PRESETS_BY_SLUG[p.slug] ??= []).push(p)
+    }
+  })
+  return ncp
+}

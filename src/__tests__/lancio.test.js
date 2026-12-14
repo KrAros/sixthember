@@ -77,10 +77,10 @@ describe('la catena, coi valori misurati contro l\'oracolo', () => {
     expect(potenzaLancio('leftovers'), 'il ripiego').toBe(10)
   })
 
-  it("l'Evolcondensa vale 80, non 40 — vince la prima delle due righe", () => {
-    // È la cosa che una tabella piatta non può esprimere: il riferimento la
-    // nomina due volte con due valori, e l'ordine decide.
-    expect(potenzaLancio('eviolite')).toBe(80)
+  it("l'Evolcondensa vale 40, le Megapietre 80, lo Specchioerba 30", () => {
+    expect(potenzaLancio('eviolite')).toBe(40)
+    expect(potenzaLancio('salamencite')).toBe(80)
+    expect(potenzaLancio('mirror herb')).toBe(30)
   })
 
   it('due regole valgono per FAMIGLIA, non per nome', () => {
@@ -131,16 +131,8 @@ describe('la guardia: quando lo strumento non si lancia', () => {
     expect(nonSiPuoLanciare('bug memory', 'silvally', false)).toBe(true)
   })
 
-  it("la condizione sui cristalli Z non può mai scattare, ed è scritta com'è", () => {
-    // `atItem.indexOf(" ium Z")` cerca uno SPAZIO prima di «ium Z», e nessun
-    // nome ce l'ha. Nel gioco i cristalli Z non si lanciano; nel riferimento
-    // sì. Si segue l'oracolo, non la wiki.
-    //
-    // Il giorno che il riferimento corregge il refuso, questo diventa rosso.
-    expect('Normalium Z'.indexOf(' ium Z'), 'lo spazio non combacia').toBe(-1)
-    expect('Normalium Z'.indexOf('ium Z'), 'senza spazio combacerebbe').toBeGreaterThan(-1)
-    expect(nonSiPuoLanciare('normalium z', 'garchomp', false), 'non è bloccato').toBe(false)
-    expect(potenzaLancio('normalium z'), 'e prende il ripiego').toBe(10)
+  it('i cristalli Z non si lanciano', () => {
+    expect(nonSiPuoLanciare('normalium z', 'garchomp', false)).toBe(true)
   })
 })
 

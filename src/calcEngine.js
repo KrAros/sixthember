@@ -801,7 +801,8 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // Neutralizing Gas — il riferimento passa `defAbility`, che e' gia' filtrata.
   const isLancio = move === 'fling'
   if (isLancio && (
-    nonSiPuoLanciare(strumentoAttaccante, atkPokemon, defAbilEffect?.impedisceBacca === true)
+    nonSiPuoLanciare(strumentoAttaccante, atkPokemon, defAbilEffect?.impedisceBacca === true,
+      Boolean(atkAbilEffect?.paradosso))
     || isStrumentoInamovibile(strumentoAttaccante, atkPokemon)
   )) {
     return { immune: true, reason: 'move', moveName: move, rolls: [], minDmg: 0, maxDmg: 0, minPct: 0, maxPct: 0, defHP: 0, effectiveness: 0 }
@@ -1681,7 +1682,7 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // ×1.5: il riferimento le mette in `or` con Guts, Overgrow e le altre. Il
   // loro `abilityOn` significa «l'alleato ha l'altra delle due».
   const puntoDConInterruttore = puntoD ||
-    (atkAbilEffect?.plusMinus && atkAbilityFlags.interruttore === true)
+    (atkAbilEffect?.plusMinus && atkAbilityFlags.interruttore === true && isSpecial)
 
   // Solar Power è l'`else if` SUCCESSIVO (`:1958`), quindi non si somma al
   // punto d — e viene prima del ×1.3 del punto e.
@@ -2106,17 +2107,19 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // leggono flag diversi, ma non possono accendersi in due (un Pokémon ha
   // un'abilità sola).
   if (atkAbilEffect?.technician && tempBP <= 60) bpMods.push(MOD.X1_5)
-  // Flare Boost e Toxic Boost stanno nello stesso `if` di Tecnico (`:1670-1671`),
-  // e sono le due che aspettavano lo stato. Leggono anche la CATEGORIA, e sono
-  // opposte: Flare Boost solo speciale, Toxic Boost solo fisico.
+  // Flare Boost sta nello stesso `if` di Tecnico (`:1670`) e legge lo stato e la
+  // categoria: solo speciale. Toxic Boost è il suo opposto, subito sotto.
   if (atkAbilEffect?.flareBoost && statoAtk === 'burned' && isSpecial) bpMods.push(MOD.X1_5)
-  if (atkAbilEffect?.toxicBoost && STATI_VELENO.has(statoAtk) && !isSpecial) bpMods.push(MOD.X1_5)
   if (atkAbilEffect?.megaLauncher && isPulse) bpMods.push(MOD.X1_5)
   if (atkAbilEffect?.strongJaw && isBite) bpMods.push(MOD.X1_5)
   // Spiritoferreo, solo la metà «ce l'ha chi attacca». Quella dell'ALLEATO è
   // `field.isSteelySpirit` al punto d.iii del riferimento: una casella di campo
   // che non abbiamo, come per Battery e Power Spot.
   if (atkAbilEffect?.steelySpirit && moveType === TYPES.STEEL) bpMods.push(MOD.X1_5)
+
+  // g.i — Toxic Boost in Champions è ×2, non ×1,5 (NCP upstream 53bf3b2 gen 10,
+  // Showdown mod champions, Serebii). La copia in vendor/ncp è più vecchia.
+  if (atkAbilEffect?.toxicBoost && STATI_VELENO.has(statoAtk) && !isSpecial) bpMods.push(MOD.X2)
 
   // i — Dry Skin dal lato del DIFENSORE: ×1.25 sulle mosse Fuoco.
   //
@@ -2326,7 +2329,7 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // Il quarto del Protect: serve che il bersaglio si stia proteggendo E che
   // chi attacca sia uno dei due che lo bucano. Protect da solo non riduce
   // niente — nel riferimento non c'e' nessun ramo che lo faccia.
-  const bucaProtect = field.protect === true && atkAbilEffect?.bucaProtect === true
+  const bucaProtect = field.protect === true && atkAbilEffect?.bucaProtect === true && isContact
 
   const finalMods = []
 

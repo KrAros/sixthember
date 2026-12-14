@@ -90,7 +90,7 @@ describe('i presupposti', () => {
     // Chiedeva che la parola `recoil` non comparisse affatto, ed e' diventata
     // rossa: il riferimento la nomina. Ma la nomina per LEGGERLA come flag di
     // Reckless — `move.hasRecoil || move.recoilHP || move.hasCrash`
-    // (`damage_MASTER.js:1604`) — cioe' sa QUALI mosse hanno il contraccolpo,
+    // (`damage_MASTER.js:1612`) — cioe' sa QUALI mosse hanno il contraccolpo,
     // e non ne calcola mai il danno.
     //
     // Il fatto che regge la decisione e' un altro, ed e' questo: `Rock Head`
@@ -110,7 +110,7 @@ describe('i presupposti', () => {
     expect(
       righeConRecoil.map(x => x.n),
       'il riferimento nomina il contraccolpo in righe nuove: rileggere questa decisione',
-    ).toEqual([1603, 1604])
+    ).toEqual([1611, 1612])
   })
 })
 

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T14:59:30.218Z",
+    "generatedAt": "2026-12-14T07:23:57.843Z",
     "fonti": {
       "home": "https://resource.pokemon-home.com/battledata/img/pokei128/",
       "zone": "https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/mdiconpersonal02/standard02/"
     },
     "metodo": "HEAD 200 su ENTRAMBE le fonti, indice = ordine in pokemon.json",
-    "specieConForma": 364,
-    "soloSecondaFonte": 38,
+    "specieConForma": 368,
+    "soloSecondaFonte": 40,
     "posizioniAssentiOvunque": 19,
     "note": "Suffisso di forma delle icone. `fonte` dice quale server ce l'ha: `home`, `zone` (solo il ripiego), o `nessuna` — e in quel caso sprite.js non mostra icona, invece di ripiegare sulla forma base che è un Pokémon diverso. Rigenerare con `npm run forme:gen`, e RIGUARDARE il foglio di contatto: l'esistenza dell'URL non prova che l'icona sia la forma giusta."
   },
@@ -161,6 +161,8 @@
     "gyarados-mega": "f01",
     "hawlucha": "f00",
     "hawlucha-mega": "f01",
+    "heatran": "f00",
+    "heatran-mega": "f01",
     "heracross": "f00",
     "heracross-mega": "f01",
     "hoopa": "f00",
@@ -333,6 +335,8 @@
     "stunfisk-galar": "f01",
     "swampert": "f00",
     "swampert-mega": "f01",
+    "tatsugiri": "f00",
+    "tatsugiri-mega": "f03",
     "tauros": "f00",
     "tauros-paldea-aqua": "f03",
     "tauros-paldea-blaze": "f02",
@@ -527,6 +531,8 @@
     "gyarados-mega": "home",
     "hawlucha": "home",
     "hawlucha-mega": "zone",
+    "heatran": "home",
+    "heatran-mega": "zone",
     "heracross": "home",
     "heracross-mega": "home",
     "hoopa": "home",
@@ -699,6 +705,8 @@
     "stunfisk-galar": "home",
     "swampert": "home",
     "swampert-mega": "home",
+    "tatsugiri": "home",
+    "tatsugiri-mega": "zone",
     "tauros": "home",
     "tauros-paldea-aqua": "home",
     "tauros-paldea-blaze": "home",

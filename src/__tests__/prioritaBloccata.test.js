@@ -71,7 +71,8 @@ describe('il flag `prioritaria` viene dal vendor', () => {
     // due criteri darebbero lo stesso risultato, e per cui domani potrebbero
     // non darlo.
     const inPiu = conNumero.filter(([k]) => !movesData[k].prioritaria)
-    expect(inPiu.length).toBe(17)
+    // 18 da KKK: Baneful Bunker.
+    expect(inPiu.length).toBe(18)
     expect(inPiu.filter(([, v]) => v.power > 0)).toEqual([])
   })
 

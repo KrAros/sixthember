@@ -106,11 +106,11 @@ describe('le liste di soli nomi del riferimento', () => {
 
   it.runIf(vendorPresente)('le otto compaiono davvero SOLO dentro quelle liste', () => {
     // Il presupposto della correzione, verificato invece che ricordato. Le
-    // righe 386-389 sono `cannotCopy`, le 402-407 `checkNeutralGas`.
+    // righe 389-392 sono `cannotCopy`, le 405-410 `checkNeutralGas`.
     const righe = fs.readFileSync(SORGENTE, 'utf8').split('\n')
     const fuoriDalleListe = righe
       .map((testo, i) => ({ testo, n: i + 1 }))
-      .filter(({ n }) => !(n >= 386 && n <= 389) && !(n >= 402 && n <= 407))
+      .filter(({ n }) => !(n >= 389 && n <= 392) && !(n >= 405 && n <= 410))
       .map(r => r.testo)
       .join('\n')
 

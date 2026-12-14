@@ -157,6 +157,8 @@ function stadioEffettivo(slot, statIdx, statPiuAlta, contesto) {
   let stadio = slot?.[CAMPO_STADIO[statIdx]] || 0
 
   if (eff?.boostIngresso === chiave) stadio += 1
+  const seme = ITEM_EFFECTS[String(slot?.item || '').toLowerCase()]?.seme
+  if (seme?.stat === chiave && seme.terreno === String(terreno || '').toLowerCase()) stadio += 1
   if (eff?.boostStatPiuAltaSuKO && slot?.abilityFlags?.eelevateKOActive
       && statPiuAlta === chiave) {
     stadio += 1
@@ -270,7 +272,7 @@ function moltiplicatori(slot, statIdx, contesto) {
     // le altre tre. È il confine dichiarato in cima a questo file.
     const puntoD =
       (perLeFisiche && eff?.guts && stato !== 'healthy') ||
-      (eff?.plusMinus && interruttore) ||
+      (perLeSpeciali && eff?.plusMinus && interruttore) ||
       (perLeFisiche && eff?.gorillaTactics)
     // Solar Power è l'`else if` successivo: ×1.5 sulle speciali, col sole.
     const solarPower = perLeSpeciali && eff?.solarPower && sole && !ombrello

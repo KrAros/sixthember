@@ -42,7 +42,7 @@
 
 import { create } from 'zustand'
 import { REG, regConSetPiuRecente } from '../lib/reg.js'
-import { META_PRESETS } from '../data/metaPresets.js'
+import { META_PRESETS, caricaPresetNcp } from '../data/metaPresets.js'
 
 const LS_KEY = 'sixth_ember_reg'
 
@@ -74,6 +74,8 @@ export function regIniziale() {
 
 const useReg = create((set) => ({
   reg: regIniziale(),
+  // Diventa vero quando i set caricati a parte sono arrivati: chi li mostra si ridisegna.
+  setCaricati: false,
 
   setReg: (id) => {
     if (!VALIDE.has(id)) return
@@ -85,5 +87,13 @@ const useReg = create((set) => ({
     }
   },
 }))
+
+/** Chiamata all'avvio. Se fallisce (rete), restano i set già dentro. */
+export function caricaSet() {
+  return caricaPresetNcp().then(() => {
+    for (const p of META_PRESETS) REG_CON_SET.add(p.reg)
+    useReg.setState({ setCaricati: true, reg: regIniziale() })
+  }).catch(() => {})
+}
 
 export default useReg

@@ -159,13 +159,10 @@ describe('anomalie di listino', () => {
       + 'sbagliata — non il listino a essere incompleto.',
     ).toEqual([])
 
-    // Sei pietre puntano a forme che Champions non ha ancora, perché non ha la
-    // BASE: Mewtwo, Salamence, Latias, Latios e Diancie non sono nel roster.
-    // Sono rami dormienti, non righe da togliere — e restano elencati qui uno
-    // per uno perché una SETTIMA comparsa sia una domanda, non un dettaglio.
-    const DORMIENTI = new Set([
-      'mewtwonite x', 'mewtwonite y', 'salamencite', 'latiasite', 'latiosite', 'diancite',
-    ])
+    // Pietre che puntano a forme che Champions non ha, perché non ha la BASE:
+    // Mewtwo e Diancie. Sono rami dormienti, non righe da togliere — e restano
+    // elencati uno per uno perché uno in più sia una domanda, non un dettaglio.
+    const DORMIENTI = new Set(['mewtwonite x', 'mewtwonite y', 'diancite'])
     const senzaForma = pietre
       .filter(([k, v]) => !nelRoster.has(v.megaStone) && !DORMIENTI.has(k))
       .map(([k, v]) => `${k} → ${v.megaStone}`)
@@ -187,7 +184,7 @@ describe('anomalie di listino', () => {
     // prende un ×1.5 che non gli spetta.
     for (const [pietra, v] of Object.entries(ITEM_EFFECTS)) {
       if (!v.megaStone) continue
-      const chiSiEvolve = v.daForma ?? v.megaStone.replace(/-mega(-[xy])?$/, '')
+      const chiSiEvolve = v.daForma ?? v.megaStone.replace(/-mega(-[xyz])?$/, '')
       expect(
         calculateDamage({
           attacker: ATTACCANTE,

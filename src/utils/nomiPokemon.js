@@ -89,12 +89,10 @@ export function cercaSpecie(chiave, query) {
  *
  * ─── PERCHÉ ORDINA E NON FILTRA, E NEMMENO ETICHETTA ───────────────────────
  *
- * Il registro viene da **una fonte sola**, e ha falsi negativi dimostrati:
- * `basculegion-f` risulta dentro e `basculegion-m` fuori, perché quella fonte
- * la chiama `basculegion` e basta. Sono i dieci disallineamenti di nome
- * contati durante la sonda.
+ * Il registro viene da **una fonte sola** (Pokémon Showdown, da KKK). Quella di
+ * prima aveva 82 falsi negativi, e nessuna fonte sola prova che non ce ne siano.
  *
- * Con quei falsi negativi:
+ * Con possibili falsi negativi:
  *
  *   filtrare   nasconderebbe specie che il gioco ha — il difetto peggiore di
  *              quello che stiamo correggendo

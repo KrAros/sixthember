@@ -6000,7 +6000,7 @@
 	},
 	"floreal healing": {
 		"num": "",
-		"name": "Floreal Healing",
+		"name": "Floral Healing",
 		"type": 17,
 		"category": 2,
 		"power": 0,
@@ -6277,7 +6277,7 @@
 	},
 	"strenght sap": {
 		"num": "",
-		"name": "Strenght Sap",
+		"name": "Strength Sap",
 		"type": 4,
 		"category": 2,
 		"power": 0,
@@ -7807,5 +7807,52 @@
 		},
 		"rinculo": true,
 		"accuracy": 90
+	},
+	"corrosive gas": {
+		"num": "810",
+		"name": "Corrosive Gas",
+		"type": 7,
+		"category": 2,
+		"power": 0,
+		"priority": 0,
+		"spread": true,
+		"accuracy": 100
+	},
+	"meteor assault": {
+		"num": "794",
+		"name": "Meteor Assault",
+		"type": 6,
+		"category": 0,
+		"power": 170,
+		"priority": 0,
+		"accuracy": 100
+	},
+	"snap trap": {
+		"num": "779",
+		"name": "Snap Trap",
+		"type": 16,
+		"category": 0,
+		"power": 35,
+		"priority": 0,
+		"contact": true,
+		"accuracy": 100
+	},
+	"baneful bunker": {
+		"num": "661",
+		"name": "Baneful Bunker",
+		"type": 7,
+		"category": 2,
+		"power": 0,
+		"priority": 4,
+		"accuracy": 101
+	},
+	"octolock": {
+		"num": "753",
+		"name": "Octolock",
+		"type": 6,
+		"category": 2,
+		"power": 0,
+		"priority": 0,
+		"accuracy": 100
 	}
 }

@@ -63,6 +63,8 @@ export default function Footer() {
             i file di traduzione, non il testo nei componenti. */}
         {t('ui.disclaimer')}
         {'\u00a0· '}
+        {t('ui.credits')}
+        {'\u00a0· '}
         {/* `opacity-40` abbassava il contrasto a 2,06 senza che nessuna classe di
             colore lo dicesse. Il «non ancora disponibile» lo dicono già
             l'etichetta e il cursore, che non costano contrasto. */}

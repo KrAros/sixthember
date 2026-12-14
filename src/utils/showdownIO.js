@@ -261,13 +261,18 @@ function senzaGenere(name) {
  * Esportata proprio per quello: una funzione sola, cosi' i due percorsi non
  * possono divergere di nuovo.
  */
+// Chiavi nate con un refuso: stanno nei set salvati, quindi si traducono qui.
+const ALIAS_MOSSE = {
+  'strength sap': 'strenght sap', 'floral healing': 'floreal healing', 'vise grip': 'vice grip',
+}
+
 export function findMoveKey(name) {
   if (!name) return null
   const slug = String(name).trim().toLowerCase()
   if (movesData[slug]) return slug
   const spaced = slug.replace(/-/g, ' ')
   if (movesData[spaced]) return spaced
-  return null
+  return ALIAS_MOSSE[spaced] ?? null
 }
 
 function findItemKey(name) {

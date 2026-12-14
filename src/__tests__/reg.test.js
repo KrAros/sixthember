@@ -59,6 +59,16 @@ describe('registro delle reg — coerenza interna', () => {
     expect(mb.size).toBeGreaterThan(ma.size)
   })
 
+  it('M-D è M-C più le 27 voci nuove, tutte in anagrafica', () => {
+    // Serebii (rankedbattle/regulationm-d) e Showdown, letti il 14/12/2026.
+    const mc = new Set(specieDiReg('M-C'))
+    const md = specieDiReg('M-D')
+    expect([...mc].filter(s => !md.includes(s))).toEqual([])
+    expect(md.length - mc.size).toBe(27)
+    expect(md.filter(s => !pokemonData[s])).toEqual([])
+    for (const s of ['dondozo', 'heatran-mega', 'tatsugiri-mega', 'kecleon']) expect(md).toContain(s)
+  })
+
   it('i controlli dichiarati nel file sono veri', () => {
     // IL CONTROLLO NEGATIVO DEL REGISTRO. Senza, ogni test qui sopra
     // passerebbe anche con due elenchi identici o vuoti.

@@ -174,8 +174,13 @@ traduzioni, e le abilità che oggi portano il badge «non calcolata».
 
 ## Provenienza e contenuti di terzi
 
+**Set e dati.** I set del regolamento in corso (`src/data/presetNcp.json`, con
+copyright e licenza MIT dentro il file) vengono dal [NCP VGC Damage Calculator][ncp].
+L'elenco delle specie di Champions viene da
+[Pokémon Showdown](https://github.com/smogon/pokemon-showdown) (MIT).
+
 **Il riferimento.** `vendor/ncp/` contiene nove file del
-[NCP VGC Damage Calculator][ncp], copiati byte per byte dal commit `7919130` e
+[NCP VGC Damage Calculator][ncp], copiati byte per byte dal commit `53bf3b2` e
 lasciati intatti. Sono licenziati **MIT** — copyright 2013-2021 Honko, Tapin,
 Firestorm, Jake White (squirrelboyVGC), nerd-of-now e altri contributori — e la
 licenza originale è conservata in `vendor/ncp/LICENSE`. Servono solo ai test per

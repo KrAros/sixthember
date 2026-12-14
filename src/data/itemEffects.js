@@ -420,6 +420,21 @@ export const ITEM_EFFECTS = {
   'salamencite':        { megaStone: 'salamence-mega'   },
   'metagrossite':       { megaStone: 'metagross-mega'   },
   'latiasite':          { megaStone: 'latias-mega'      },
+  // Semi di terreno: +1 Dif o Dif Sp se il campo è quello giusto, e si consumano
+  // (`checkSeeds`, damage_MASTER.js:478).
+  'electric seed':      { seme: { terreno: 'electric', stat: 'df' } },
+  'grassy seed':        { seme: { terreno: 'grassy',   stat: 'df' } },
+  'psychic seed':       { seme: { terreno: 'psychic',  stat: 'sd' } },
+  'misty seed':         { seme: { terreno: 'misty',    stat: 'sd' } },
+
+  // M-C e M-D (Showdown mod champions + NCP, dicembre 2026)
+  'absolite z':         { megaStone: 'absol-mega-z' },
+  'garchompite z':      { megaStone: 'garchomp-mega-z' },
+  'lucarionite z':      { megaStone: 'lucario-mega-z' },
+  'golisopite':         { megaStone: 'golisopod-mega' },
+  'baxcalibrite':       { megaStone: 'baxcalibur-mega' },
+  'heatranite':         { megaStone: 'heatran-mega' },
+  'tatsugirinite':      { megaStone: 'tatsugiri-mega' },
   'latiosite':          { megaStone: 'latios-mega'      },
   'lopunnite':          { megaStone: 'lopunny-mega'     },
   'galladite':          { megaStone: 'gallade-mega'     },

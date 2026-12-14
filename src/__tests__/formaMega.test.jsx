@@ -37,8 +37,9 @@ describe('cambioForma', () => {
   })
 
   it('Mega senza pietra in anagrafica: torna base e basta', () => {
-    const s = dopo(slot('lucario-mega-z'))
-    expect([s.key, s.item]).toEqual(['lucario', null])
+    // Rayquaza si megaevolve con Ascesa del Drago: l'unica senza pietra.
+    const s = dopo(slot('rayquaza-mega'))
+    expect([s.key, s.item]).toEqual(['rayquaza', null])
     expect(cambioForma(s)).toBeNull()
   })
 

@@ -72,6 +72,9 @@ function buildDescription(description) {
     if (description.isFlowerGiftAtk) {
         output += "Flower Gift ";
     }
+    if (description.isFlashFireChamps) {
+        output += "Flash Fire Boost ";
+    }
     if (description.meFirst) {
         output += "Me First ";
     }
@@ -325,7 +328,7 @@ function getFinalSpeed(pokemon, weather, tailwind, swamp, terrain) {
     {
         otherSpeedMods *= 1.5;
     } //e. Slow Start
-    else if (pokemon.ability === "Slow Start")
+    else if (pokemon.ability === "Slow Start" && pokemon.abilityOn)
     {
         otherSpeedMods *= 0.5;
     } //f. 2x Abilities
@@ -551,7 +554,7 @@ function checkSupersweetSyrup(source, target) {
             target.boosts[AT] = Math.min(6, target.boosts[AT] + 2);
         }
         else if (target.ability === "Competitive") {
-            target.boosts[AT] = Math.min(6, target.boosts[SA] + 2);
+            target.boosts[SA] = Math.min(6, target.boosts[SA] + 2);
         }
     }
 }
@@ -597,6 +600,9 @@ function checkSwordShield(pokemon) {
     }
     else if (pokemon.ability === "Dauntless Shield" && (gen !== 9 || pokemon.abilityOn)) {
         pokemon.boosts[DF] = Math.min(6, pokemon.boosts[DF] + 1);
+    }
+    else if (pokemon.ability === "Special Order") {
+        pokemon.boosts[SA] = Math.min(6, pokemon.boosts[SA] + 1);
     }
 }
 
@@ -681,7 +687,7 @@ function checkEmbodyAspect(pokemon) {
 
 //If we play VGC on a game with Ash Greninja I should just delete this function
 function checkBattleBond(pokemon) {
-    if (pokemon.ability === 'Battle Bond' && pokemon.abilityOn && gen == 9) {
+    if (pokemon.ability === 'Battle Bond' && pokemon.abilityOn && gen >= 9) {
         pokemon.boosts[AT] = Math.min(6, pokemon.boosts[AT] + 1);
         pokemon.boosts[SA] = Math.min(6, pokemon.boosts[SA] + 1);
         pokemon.boosts[SP] = Math.min(6, pokemon.boosts[SP] + 1);
@@ -733,11 +739,12 @@ function checkMoveTypeChange(move, field, attacker) {
                         : "Normal";
     }
     else if (move.name == "Terrain Pulse") {
-        move.type = field.terrain === "Electric" ? "Electric"
-            : field.terrain === "Grassy" ? "Grass"
-                : field.terrain === "Misty" ? "Fairy"
-                    : field.terrain === "Psychic" ? "Psychic"
-                        : "Normal";
+        move.type = field.terrain === "" || !pIsGrounded(attacker, field) ? "Normal"
+            : field.terrain === "Electric" ? "Electric"
+                : field.terrain === "Grassy" ? "Grass"
+                    : field.terrain === "Misty" ? "Fairy"
+                        : field.terrain === "Psychic" ? "Psychic"
+                            : "Typeless";  //last case should never happen, just there to help with debugging
     }
     else if (move.name == "Techno Blast") {
         move.type = attacker.item === "Burn Drive" ? "Fire"
@@ -830,8 +837,9 @@ function checkContactOverride(move, attacker) {
 }
 
 function setIsQuarteredByProtect(attacker, defender, field, move, description) {
-    let qualifiedQuartered = field.isProtect && (move.isZ || move.isSignatureZ || attacker.isDynamax || attacker.ability === 'Piercing Drill' || (attacker.ability === 'Unseen Fist' && gen >= 10));
-    if (qualifiedQuartered && attacker.ability === 'Piercing Drill') description.attackerAbility = attacker.ability;
+    let qualifiedAbility = (attacker.ability === 'Piercing Drill' || (attacker.ability === 'Unseen Fist' && gen >= 10)) && move.makesContact;
+    let qualifiedQuartered = field.isProtect && (move.isZ || move.isSignatureZ || attacker.isDynamax || qualifiedAbility);
+    if (qualifiedQuartered && qualifiedAbility) description.attackerAbility = attacker.ability;
     return qualifiedQuartered;
 }
 
@@ -988,7 +996,7 @@ function checkMeFirst(move, moveDescName, defender, isDynamax) {
 
 function statusMoves(move, attacker, defender, description) {
     if (move.name === "Pain Split" && attacker.item !== "Assault Vest") {
-        return { "damage": [Math.floor((defender.curHP - attacker.curHP) / 2)], "description": buildDescription(description) };
+        return { "damage": [defender.curHP - Math.floor((defender.curHP + attacker.curHP) / 2)], "description": buildDescription(description) };
     }
     else if (move.bp === 0 || move.category === "Status") {
         return { "damage": [0], "description": buildDescription(description) };
@@ -1145,7 +1153,7 @@ function immunityChecks(move, attacker, defender, field, description, defAbility
         description.defenderAbility = defAbility;
         return { "damage": [0], "description": buildDescription(description) };
     }
-    if (move.name === "Fling" && cantFlingItem(attacker.item, attacker.name, defAbility)) {
+    if (move.name === "Fling" && cantFlingItem(attacker.item, attacker.name, defAbility, attacker.ability)) {
         description.attackerItem = attacker.item;
         return { "damage": [0], "description": buildDescription(description) };
     }
@@ -1305,7 +1313,7 @@ function basePowerFunc(move, description, turnOrder, attacker, defender, field, 
         //a. Speed based
         //a.i. Gyro Ball
         case "Gyro Ball":
-            basePower = Math.min(150, Math.floor(25 * defender.stats[SP] / attacker.stats[SP]));
+            basePower = Math.min(150, Math.floor(25 * defender.stats[SP] / attacker.stats[SP]) + 1);
             description.moveBP = basePower;
             break;
         //a.ii. Electro Ball
@@ -1364,11 +1372,11 @@ function basePowerFunc(move, description, turnOrder, attacker, defender, field, 
         //c.iii. Crush Grip, Wring Out, Hard Press
         case "Crush Grip":
         case "Wring Out":
-            basePower = Math.floor(pokeRound(120 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100);
+            basePower = Math.max(1, Math.floor(pokeRound(120 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100));
             description.moveBP = basePower;
             break;
         case "Hard Press":
-            basePower = Math.floor(pokeRound(100 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100);
+            basePower = Math.max(1, Math.floor(pokeRound(100 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100));
             description.moveBP = basePower;
             break;
 
@@ -1668,11 +1676,16 @@ function calcBPMods(attacker, defender, field, move, description, ateIzeBoosted,
     //g. 1.5x Abilities (Technician, Flare Boost, Toxic Boost, Strong Jaw, Mega Launcher, Steely Spirit)
     if ((attacker.ability === "Technician" && tempBP <= 60) ||
         (attacker.ability === "Flare Boost" && attacker.status === "Burned" && move.category === "Special") ||
-        (attacker.ability === "Toxic Boost" && (attacker.status === "Poisoned" || attacker.status === "Badly Poisoned") && move.category === "Physical") ||
+        (attacker.ability === "Toxic Boost" && (attacker.status === "Poisoned" || attacker.status === "Badly Poisoned") && move.category === "Physical" && gen < 10) ||
         (attacker.ability === "Mega Launcher" && move.isPulse) ||
         (attacker.ability === "Strong Jaw" && move.isBite) ||
         (attacker.ability === "Steely Spirit" && move.type === "Steel")) {
         bpMods.push(0x1800);
+        description.attackerAbility = attacker.ability;
+    }
+    //g.i. 2x Abilities (Toxic Boost Champions)
+    if (attacker.ability === "Toxic Boost" && (attacker.status === "Poisoned" || attacker.status === "Badly Poisoned") && move.category === "Physical" && gen == 10) {
+        bpMods.push(0x2000);
         description.attackerAbility = attacker.ability;
     }
 
@@ -1871,10 +1884,19 @@ function calcAttack(move, attacker, defender, description, isCritical, defAbilit
         attack = attackSource.rawStats[attackStat];
         description.defenderAbility = defAbility;
         description.attackBoost = attackSource.boosts[attackStat];
+        if (isMidMoveAtkBoost) {
+            attacker.boosts[attackStat] -= (1 * isContrary);
+        }
     }
     else if (isMidMoveAtkBoost) {
         description.attackBoost = attacker.boosts[attackStat];
-        attack = getModifiedStat(attackSource.rawStats[attackStat], attacker.boosts[attackStat]);
+        //explore a possible better implementation
+        if (attackSource.boosts[attackStat] === 0 || (isCritical && attackSource.boosts[attackStat] < 0)) {
+            attack = attackSource.rawStats[attackStat];
+        }
+        else {
+            attack = getModifiedStat(attackSource.rawStats[attackStat], attacker.boosts[attackStat]);
+        }
         attacker.boosts[attackStat] -= (1 * isContrary);
     }
     //c. Crit
@@ -1937,6 +1959,11 @@ function calcAtMods(move, attacker, defAbility, description, field) {
         description.isFlowerGiftAtk = true;
         description.weather = field.weather;
     }
+    //d.i. Flash Fire (Champions)
+    if (gen == 10 && field.isFlashFireChamps && !(attacker.ability === "Flash Fire" && attacker.abilityOn) && move.type === "Fire") {
+        atMods.push(0x1800);
+        description.isFlashFireChamps = true;
+    }
     //d. 1.5x Offensive Abilities
     if ((attacker.ability === "Guts" && attacker.status !== "Healthy" && move.category === "Physical")
         || (attacker.ability === "Overgrow" && attacker.curHP <= attacker.maxHP / 3 && move.type === "Grass")
@@ -1948,7 +1975,7 @@ function calcAtMods(move, attacker, defAbility, description, field) {
         || (attacker.ability === "Flash Fire" && attacker.abilityOn && move.type === "Fire")
         || (attacker.ability === "Steelworker" && move.type === "Steel")
         || (attacker.ability === "Gorilla Tactics" && move.category === "Physical" && !attacker.isDynamax)
-        || (["Plus", "Minus"].indexOf(attacker.ability) !== -1 && attacker.abilityOn)
+        || (["Plus", "Minus"].indexOf(attacker.ability) !== -1 && attacker.abilityOn && move.category === "Special")
         || (attacker.ability === "Sharpness" && move.isSlice)
         || (attacker.ability === "Rocky Payload" && move.type === "Rock")
         || (attacker.ability === "Fire Mane" && move.type === "Fire")) {
@@ -1992,7 +2019,7 @@ function calcAtMods(move, attacker, defAbility, description, field) {
     //i. 2.0x Items
     if ((attacker.item === "Thick Club" && (attacker.name === "Cubone" || attacker.name === "Marowak" || attacker.name === "Marowak-Alola") && move.category === "Physical") ||
         (attacker.item === "Deep Sea Tooth" && attacker.name === "Clamperl" && move.category === "Special") ||
-        (attacker.item === "Light Ball" && (attacker.name === "Pikachu" || attacker.name === "Pikachu-Gmax"))) {
+        (attacker.item === "Light Ball" && attacker.name.includes('Pikachu'))) {
         atMods.push(0x2000);
         description.attackerItem = attacker.item;
     } //j. 1.5x Items
@@ -2153,8 +2180,9 @@ function calcBaseDamage(attacker, basePower, attack, defense) {
 //8. General Damage Mods
 function calcGeneralMods(baseDamage, move, attacker, defender, defAbility, field, description, isCritical, typeEffectiveness, isQuarteredByProtect, hitsPhysical) {
     //a. Spread Move mod
-    if (field.format !== "Singles" && move.isSpread) {
+    if (field.format !== "Singles" && move.isSpread && !field.isSingleTarget) {
         baseDamage = pokeRound(baseDamage * 0xC00 / 0x1000);
+        //description.isSingleTarget = field.isSingleTarget;
     }
     //b. Parental Bond mod
     var childMod = gen >= 7 ? 0x0400 : 0x0800;
@@ -2267,9 +2295,11 @@ function calcGeneralMods(baseDamage, move, attacker, defender, defAbility, field
             damage[i] = Math.floor(Math.floor(damage[i] * 70) / 100);
         }
         //l. Min Damage Check
-        damage[i] = Math.max(1, damage[i]);
+        if (gen <= 9) {
+            damage[i] = Math.max(1, damage[i]);
+        }
         //m. Max Damage Check
-        if (damage[i] > 65535) {
+        if (gen <= 9 && damage[i] > 65535 && !turnOffOverflow) {
             damage[i] %= 65536;
             reSortDamage = true;
         }
@@ -2361,8 +2391,8 @@ function calcFinalMods(move, attacker, defender, field, description, isCritical,
         finalMods.push(0x800);
         description.defenderAbility = defAbility;
     }
-    //h. Fluffy (contact)
-    if (defAbility === "Fluffy" && move.makesContact) {
+    //h. Fluffy (contact)/Aura Guard
+    if (["Fluffy", "Aura Guard"].includes(defAbility) && move.makesContact) {
         finalMods.push(0x800);
         description.defenderAbility = defAbility;
     }
@@ -2453,7 +2483,7 @@ function checkAddCalcQualifications(attacker, defender, move, field, hitsPhysica
         resistBerry: false,
         multiscale: false,
         weakArmor: false,
-        parentalBond: attacker.ability === "Parental Bond" && move.hits === 1 && !move.hitRange && (field.format === "Singles" || !move.isSpread),
+        parentalBond: attacker.ability === "Parental Bond" && move.hits === 1 && !move.hitRange && (field.format === "Singles" || !move.isSpread || field.isSingleTarget),
         gooey: false,
         kee: false,
         maranga: false,

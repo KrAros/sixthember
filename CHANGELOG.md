@@ -16,6 +16,19 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Regolamento M-D: set, Pokémon, mosse e strumenti
+- 370 set pronti di M-D (dal NCP VGC Damage Calculator), ed è la reg scelta all'apertura
+- Mega Heatran e Mega Tatsugiri; le Megapietre che mancavano; Elettroseme, Erbaseme, Fissacampo, Foglia carbone e Porro; cinque mosse
+- I semi dei campi ora contano: i semi Psichico e Nebbioso si sceglievano già ma non facevano niente
+- Le specie di Champions passano da 305 a 370
+
+### Numeri cambiati
+- Velenimpeto raddoppia (era ×1,5); Vortexpalla guadagna 1 di potenza; Più e Meno valgono solo sulle mosse speciali
+- Lancio: Evolcondensa 40, Megapietre 80, Foglia carbone 30; i cristalli Z non si lanciano, e nemmeno l'Energisfera con Paleoattivazione o Carica Quark
+- Contro Protezione passano, per un quarto, solo le mosse a contatto
+- Kleavor ha Affilama al posto di Cuordeciso
+- Nel piè di pagina il credito a NCP e a Pokémon Showdown
+
 ### Cerchio a due colori
 - Nel dettaglio il cerchio di un Pokémon con due tipi ha il bordo diviso a metà, uno per tipo
 

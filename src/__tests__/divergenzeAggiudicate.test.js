@@ -71,20 +71,15 @@ const lato = (pokemon, abilita, accesa = false, strumento = null) => ({
  * ─── LA DECISIONE ──────────────────────────────────────────────────────────
  *
  * Simone ha aggiudicato: seguiamo la riga giusta, cioè Competitive alza
- * l'Attacco Speciale.
+ * l'Attacco Speciale. Da 53bf3b2 il riferimento ha corretto la sua.
  */
 describe('Supersweet Syrup contro Competitive', () => {
-  it.runIf(vendorPresente)('lo scivolone del riferimento è ancora lì', () => {
-    // Se un aggiornamento del vendor lo correggesse, questa divergenza
-    // smetterebbe di essere una divergenza — e questo test lo direbbe, invece
-    // di lasciarci un registro che parla di un problema che non c'è più.
+  it.runIf(vendorPresente)('da 53bf3b2 il riferimento dice la stessa cosa: non è più una divergenza', () => {
     const src = fs.readFileSync(SORGENTE, 'utf8')
     const dentro = src.slice(src.indexOf('function checkSupersweetSyrup'))
       .slice(0, 500)
-    expect(
-      dentro,
-      'il riferimento è stato corretto: rileggere questa decisione',
-    ).toMatch(/boosts\[AT\]\s*=\s*Math\.min\(6,\s*target\.boosts\[SA\]\s*\+\s*2\)/)
+    expect(dentro, 'il riferimento è tornato allo scivolone: rileggere')
+      .toMatch(/boosts\[SA\]\s*=\s*Math\.min\(6,\s*target\.boosts\[SA\]\s*\+\s*2\)/)
   })
 
   it('noi alziamo l\'Attacco Speciale, non l\'Attacco', () => {
@@ -128,21 +123,14 @@ describe('Supersweet Syrup contro Competitive', () => {
  * ─── LA DECISIONE ──────────────────────────────────────────────────────────
  *
  * Simone ha aggiudicato di implementarla comunque, come la vuole il gioco.
+ * Da 53bf3b2 il riferimento scrive `gen >= 9`: non è più una divergenza.
  */
 describe('Battle Bond', () => {
-  it.runIf(vendorPresente)('il riferimento la chiude a gen 9, e noi giriamo a 10', () => {
+  it.runIf(vendorPresente)('da 53bf3b2 il riferimento la apre anche a gen 10', () => {
     const src = fs.readFileSync(SORGENTE, 'utf8')
     const dentro = src.slice(src.indexOf('function checkBattleBond')).slice(0, 400)
     expect(dentro, 'il cancello di generazione è cambiato: rileggere questa decisione')
-      .toMatch(/gen\s*==\s*9/)
-    // `gen` non lo decide il vendor: lo impostiamo NOI quando lo carichiamo,
-    // in `scripts/ncp/contesto.mjs`. È lì che va guardato — e la prima
-    // stesura di questo test guardava il vendor, dove quella riga non c'è mai
-    // stata: passava per il motivo sbagliato finché non è diventata rossa.
-    const contesto = fs.readFileSync(
-      path.join(RADICE, 'scripts', 'ncp', 'contesto.mjs'), 'utf8')
-    expect(contesto, 'Champions non è più gen 10: rileggere questa decisione')
-      .toMatch(/gen\s*=\s*10/)
+      .toMatch(/gen\s*>=\s*9/)
   })
 
   it('noi le diamo il +1 ad Attacco, Att. Speciale e Velocità', () => {
