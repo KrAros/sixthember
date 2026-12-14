@@ -156,7 +156,8 @@ function esitoKO(result, def, field, t) {
     const best = bacca
       ? findBestNHKOSitrus(rolls, defHP, { psIniziali, eotNet: eotAlTurno, colpiPerTurno: colpi, rollsFiglio })
       : findBestNHKO(rolls, psIniziali, eotAlTurno, { colpiPerTurno: colpi, rollsFiglio })
-    if (!best || best.hits === 1) return null
+    // Un turno solo è già detto da «hasOHKOChance», salvo che il KO venga dal fine turno.
+    if (!best || (best.hits === 1 && result.maxDmg >= psIniziali)) return null
 
     // ─── L'ETICHETTA LA COMPONE IL BADGE, NON QUESTA FUNZIONE ─────────────
     // Viaggia il NUMERO, e la frase la sceglie chi la scrive, da una stringa

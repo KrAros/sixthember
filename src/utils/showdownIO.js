@@ -403,10 +403,8 @@ export function parseShowdownPaste(paste) {
          * costruzione entro 32 per statistica e 66 in totale. Un set Showdown
          * vero ne esce quasi sempre al primo valore — 252 supera 32 da solo.
          *
-         * L'export di quest'app non passa più di qui: scrive `SPs:`, che ha
-         * un ramo suo e non ha bisogno di indovinare niente. Questo resta il
-         * percorso dei paste veri di Showdown, dove l'etichetta è `EVs:` e i
-         * numeri possono essere l'una o l'altra unità.
+         * Anche l'export di quest'app passa di qui: scrive SP sotto `EVs:`,
+         * sempre entro i due tetti, quindi il giro è esatto.
          *
          * ─── LA ZONA GRIGIA, DICHIARATA ────────────────────────────────────
          *
@@ -520,25 +518,10 @@ function slotToShowdown(slot) {
     : 'None'
 
   /**
-   * ─── SI ESPORTANO SP, NON EV ─────────────────────────────────────────────
-   *
-   * Fino a oggi qui si scriveva `EVs: ${SP_TO_EV(sp)}`, cioe' SP x 8 con il
-   * tetto di Showdown: un set da 32/11/23 usciva come 252/88/184. Numeri
-   * corretti nel loro sistema, ma illeggibili per chi gioca a Champions —
-   * l'utente aveva scritto 32 e ne rileggeva 252.
-   *
-   * Scelta di Simone: l'export e' per chi usa questo calcolatore, e in
-   * Champions l'unita' e' l'SP. L'etichetta lo dichiara, cosi' il numero non
-   * puo' essere scambiato per un EV.
-   *
-   * Il prezzo, dichiarato: un paste `SPs:` **Showdown non lo legge**. Chi
-   * vuole portare la squadra li' deve convertire. Prima valeva l'opposto —
-   * il paste era buono per Showdown e sbagliato per l'utente — e fra i due
-   * l'utente viene prima.
-   *
-   * `SP_TO_EV` sparisce con questa riga: era il suo unico chiamante. Il
-   * gemello `EV_TO_SP` resta, perche' serve ancora a leggere i paste veri di
-   * Showdown, dove gli EV sono EV.
+   * I numeri sono SP, l'etichetta è `EVs:` — il formato chiesto da Simone
+   * (14/12/2026), quello che i set di Champions usano. Chi rilegge distingue
+   * le due unità dai tetti (vedi il ramo `EVs:` del parser). `SPs:`, usato
+   * prima, si legge ancora.
    */
   const spParts = (slot.sps || [])
     .map((sp, i) => sp > 0 ? `${sp} ${STAT_NAMES_SHOWDOWN[i]}` : null)
@@ -559,7 +542,7 @@ function slotToShowdown(slot) {
   return [
     line1,
     `Ability: ${abilityDisplay}`,
-    spParts.length ? `SPs: ${spParts.join(' / ')}` : null,
+    spParts.length ? `EVs: ${spParts.join(' / ')}` : null,
     natureLine,
     ...moveLines,
   ].filter(Boolean).join('\n')

@@ -16,6 +16,12 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Esportazione nel formato comune
+- Set e squadre esportati scrivono i punti sotto `EVs:` (prima `SPs:`), coi numeri di Champions; i vecchi testi con `SPs:` si importano ancora
+
+### KO col danno di fine turno
+- Il dettaglio diceva «Nessun KO» quando il KO al primo turno arriva solo col veleno o un altro danno di fine turno
+
 ### Regolamento M-D: set, Pokémon, mosse e strumenti
 - 370 set pronti di M-D (dal NCP VGC Damage Calculator), ed è la reg scelta all'apertura
 - Mega Heatran e Mega Tatsugiri; le Megapietre che mancavano; Elettroseme, Erbaseme, Fissacampo, Foglia carbone e Porro; cinque mosse
