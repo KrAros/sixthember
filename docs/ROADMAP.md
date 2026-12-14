@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 13/12/2026, alla chiusura di GGG (**ultima sessione chiusa: GGG, 13/12/2026**).
+Ultimo aggiornamento: 14/12/2026, alla chiusura di HHH (**ultima sessione chiusa: HHH, 14/12/2026**).
 
 ## Prossima sessione
 
@@ -54,11 +54,13 @@ Una riga con data per ogni idea che Simone propone durante una sessione. Si
 scrive qui e si riprende il compito in corso, **senza implementarla**; se
 Simone dice di farla subito, prima il piano.
 - 2026-11-19 — sessione di analisi dell'aspetto grafico del sito (solo analisi: l'esito è un elenco di difetti e una direzione, più eventuali mockup per vedere cosa migliorare; nessun codice dell'app). Sigla prevista KK, dopo i flussi utente (JJ).
+- 2026-12-14 — sistema di versione che aumenta in base alle modifiche, e un «Novità» (what’s new) consultabile nell’app che riepiloga le modifiche.
 
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **GGG**, 13/12/2026 — difetti medi e minori dei flussi utente: testi italiani, import, SP, set, focus (piano, sezione GGG).
+- Ultima chiusa: **HHH**, 14/12/2026 — ritocchi estetici dopo GGG: plurale, avvisi e toast, virgolette e ★ (piano, sezione HHH).
+- Prima: **GGG**, 13/12/2026 — difetti medi e minori dei flussi utente: testi italiani, import, SP, set, focus (piano, sezione GGG).
 - Prima: **DDD**, 13/12/2026 — test sensibili al carico: minimo di 20 campioni e soglie più strette (piano, sezione DDD).
 - Prima: **FFF**, 13/12/2026 — il link condiviso chiede conferma prima di sostituire le squadre salvate (piano, sezione FFF).
 - Prima: **EEE**, 13/12/2026 — flussi utente percorsi a mano, corretti i difetti su numeri sbagliati e squadra persa (piano, sezione EEE).

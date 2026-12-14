@@ -211,7 +211,7 @@ describe('set', () => {
     rendiSet(slot('garchomp', { ability: 'rough-skin' }))
     apri()
     clic(voci().at(-1))
-    expect($('[data-valore-chip]').textContent).toBe('★ vecchio')
+    expect($('[data-valore-chip]').textContent).toBe('★\u00a0vecchio')
   })
   it('menu in italiano: «Selezionato», «★ Personali», niente Title Case', () => {
     localStorage.setItem('sixth_ember_custom_sets', JSON.stringify({ garchomp: [{ id: '1', label: 'mio set', sps: [0, 0, 0, 0, 0, 0] }] }))

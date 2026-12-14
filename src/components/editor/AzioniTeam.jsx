@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { lazy, Suspense, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useCalcStore from '../../store/useCalcStore'
 import { parseShowdownPaste, teamToShowdown, findMoveKey, findPokemonKey } from '../../utils/showdownIO'
@@ -60,6 +60,9 @@ export default function AzioniTeam({ team }) {
   const [erroreSalva, setErroreSalva] = useState('')
   const bottoneSalva = useRef(null)
   const bottoneImporta = useRef(null)
+  // Gli avvisi dell'import finiscono in vista sopra il toast (scroll-mb-20 ne è l'altezza).
+  const rifAvvisi = useRef(null)
+  useEffect(() => { if (warnings.length) rifAvvisi.current?.scrollIntoView?.({ block: 'nearest' }) }, [warnings])
   const [libreria, setLibreria]     = useState(false)
 
   const mostraAvviso = useCalcStore(s => s.mostraAvviso)
@@ -284,9 +287,9 @@ export default function AzioniTeam({ team }) {
 
       {/* Gli avvisi dell'import restano in vista anche a pannello chiuso. */}
       {warnings.length > 0 && (
-        <div role="status" className="flex flex-wrap gap-x-3 gap-y-1">
+        <div ref={rifAvvisi} role="status" className="flex scroll-mb-20 flex-wrap gap-x-3 gap-y-1">
           {warnings.map((w, i) => (
-            <span key={i} className="text-xs text-yellow-400">⚠ {w}</span>
+            <span key={i} className="min-w-0 wrap-anywhere text-xs text-yellow-400">⚠ {w}</span>
           ))}
         </div>
       )}
@@ -377,7 +380,7 @@ export default function AzioniTeam({ team }) {
                       r.status === 'stat'     ? `${r.label} — ${t('ui.import_names_result_stat')}` :
                                                 t('ui.import_names_result_notfound')
                     return (
-                      <div key={i} className="text-xs font-mono text-gray-300">
+                      <div key={i} className="wrap-anywhere text-xs font-mono text-gray-300">
                         {icon} <span className="text-gray-400">{r.name}</span>{' '}
                         <span className={
                           r.status === 'preset' ? 'text-green-400' :
