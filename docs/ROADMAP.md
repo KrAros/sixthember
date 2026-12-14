@@ -23,21 +23,22 @@ Ultimo aggiornamento: 14/12/2026, alla chiusura di LLL (**ultima sessione chiusa
 
 ## Decisioni aperte di Simone
 
-- Logo grande dell'anteprima generato con Gemini: condizioni d'uso non verificate (piano, sezione QQ)
 - «Solo KO» e Focalnastro/Robustezza a PS pieni (piano, sezione QQ)
 Non sono lavoro per Claude: sono scelte che sbloccano lavoro. Una decisione si
 scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
-- **Icone Nintendo**: unico elemento che può fermare il lancio; da risolvere prima di registrare `sixthember.gg` (`SCORCIO = false` in `gen-og-image.mjs` produce l'anteprima senza). Dettaglio: CLAUDE.md «Dove siamo».
 - **Metrica gzip** da fissare per il criterio di E (Vite o `gzip -c`: differiscono di ~5 kB).
 - **Rework S2**: nel pannello laterale 721–1180 px la seconda cella del cumulativo (verso t2) può stare sotto il pannello (98–174 px coperti): da tastiera si raggiunge, col mouse no. Va bene o serve un'altra soluzione (es. pannello più stretto, o chiudibile senza perdere la prima cella)? «Lanciafiamme» si spezza a metà parola nelle card mosse (già in `modern` a 360 px, ora visibile anche nel laterale): lo correggo in S3?
 - **Rework S3**: riga delle condizioni a 360 px in italiano: il caso più lungo («Distortozona · 1 avversario · Nebbioso · Pioggia») si tronca di 47 px (a 414 ci sta; in inglese ci sta): vuoi togliere l'etichetta «Condizioni» sotto i 400 px? Rigenerare `lighthouse:gen` (misura il sito PUBBLICATO: dopo il deploy), `og:gen` (l'anteprima fotografa la matrice, resta la questione delle icone Nintendo) e `layout:gen` (il banco conta 21 «testo tagliato» a 360 px, nomi troncati apposta): quando, e con quale base?
-- **GitHub**: descrizione, homepage e topics del repository.
+- **GitHub**: riordino preparato (14/12/2026). Restano a mano nelle impostazioni: descrizione, sito, argomenti e segnalazione privata delle vulnerabilità.
 - **Rework S1**: accettare 21 come nuova base di «testo tagliato» a 360 px (nomi troncati apposta) o far ignorare al banco i troncamenti con `title`? Le righe a 360 px restano alte 82–114 px (mockup 61): va bene, o serve un mockup più compatto? Tipo, bordo e HKO nella cella non c'erano mai: li vuoi?
 
 ## Decise (14/12/2026)
 
 - Nomi delle mosse tagliati: per ora restano così.
 - Niente set pronti per M-C: stagione superata.
+- Le icone di Pokémon e strumenti restano; il logo fatto con Gemini va bene.
+- Licenza: da AGPL a «tutti i diritti riservati»; repository pubblico, contributi di codice non accettati.
+- Dominio: `sixthember.com` al posto del `.gg`; il sito resta su GitHub Pages.
 
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
@@ -48,7 +49,6 @@ Un rimando per voce; il dettaglio sta nel piano.
 - Learnset per specie e set dalle statistiche d'uso di M-D (piano, «Aperto», KKK)
 - Resti dei difetti EEE: gergo inglese in IT (decisione) (piano, sezione GGG)
 - Chat 7: PWA — piano in `docs/superpowers/plans/2026-12-12-pwa.md`, quattro decisioni di Simone prima del codice
-- Intestazione SPDX di `scripts/ncp/prelude.js` (K)
 - Chunk `dati` (321 kB, 77 gzip): `pokemon.json` differito varrebbe ~42 kB gzip, ma serve uno stato di caricamento (decisione e mockup); `latin-ext`
 - Prestazioni: `pokemon.json` diviso fra roster e resto (-27 kB), catalogo di lingua fuori dal conto del bundle (piano, sezione LLL)
 - Campo `target` in `moves.json` (§1.11), pesi (40 divergenze), 19 specie non mappabili su NCP
@@ -58,7 +58,7 @@ Un rimando per voce; il dettaglio sta nel piano.
 Numero `X.Y.Z` (approvato da Simone il 14/12/2026). `X`: squadre salvate o link condivisi non funzionano più come prima. `Y`: funzione o regolamento nuovo. `Z`: solo correzioni.
 Si rilascia quando lo decide Simone: versione in `package.json`, «Non ancora rilasciato» del CHANGELOG diventa la sezione della versione, tag `vX.Y.Z`, release su GitHub.
 - **0.10.0**: tutto il lavoro dopo la 0.9.0 — rilasciata il 14/12/2026
-- **1.0.0**: lancio su `sixthember.gg` (prima: icone Nintendo, prova su telefono)
+- **1.0.0**: lancio su `sixthember.com` (prima: prova su telefono)
 - **1.1.0**: «Novità» nell'app e PWA
 
 ## Idee (backlog)

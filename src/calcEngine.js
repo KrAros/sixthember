@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 import pokemonData from './data/pokemon.json'
@@ -1055,7 +1055,7 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   //     perche' li' il riferimento guarda quello.
   //
   // `defender.curHP` sono i punti salute CORRENTI. Noi assumiamo la vita
-  // piena, com'e' scritto in `CONTRIBUTING.md` per Eruption e Water Spout:
+  // piena, com'e' scritto in `docs/regole-di-verifica.md` per Eruption e Water Spout:
   // quindi `defHP`.
   //
   // Sta qui e non piu' in alto perche' ha bisogno di `defHP`, e sta dopo tutte
@@ -1366,7 +1366,7 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // Eruption, Water Spout e Dragon Energy NON erano nel divario: hanno
   // `power: 150` nei dati e il motore quel 150 lo usava sempre, mostrando un
   // numero senza avvisi. E' l'assunzione «il Pokemon e' integro» che
-  // CONTRIBUTING dichiara da sessioni, e che fino a ieri era vera per
+  // docs/regole-di-verifica.md dichiara da sessioni, e che fino a ieri era vera per
   // costruzione. Adesso i punti salute ci sono e quella riga puo' sbagliare.
   let potenzaDaiPS = null
   if (haPotenzaDaiPuntiSalute(move)) {
@@ -1935,7 +1935,7 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // usare `calcEffectiveSpe` sarebbe stato «migliorare» il riferimento.
   //
   // Ma quattro righe piu' su nello STESSO file (`damage_SV.js:43-53`),
-  // dentro `CALCULATE_ALL_MOVES_SV` — che `CONTRIBUTING.md` dichiara essere
+  // dentro `CALCULATE_ALL_MOVES_SV` — che `docs/regole-di-verifica.md` dichiara essere
   // l'ingresso vero — c'e' questo, prima di ogni singolo calcolo:
   //
   //     p1.stats[SP] = getModifiedStat(p1.rawStats[SP], p1.boosts[SP]);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 /** Il cumulativo: una riga sola per «Copia», e la Baccacedro fra un colpo e l'altro. */
 import { describe, it, expect } from 'vitest'
 import { koCombinato } from '../lib/damage.js'

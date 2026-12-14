@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 import movesData from '../data/moves.json'
 import { buildField } from './battleState.js'
 import { velocitaContro } from '../utils/speedOrder.js'

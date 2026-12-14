@@ -11,7 +11,7 @@
  * suite legge il file intero — e il difetto uscirebbe solo online, come un
  * `undefined` dentro un numero.
  *
- * È la cecità osservativa di CONTRIBUTING.md applicata al bundle: la
+ * È la cecità osservativa di docs/regole-di-verifica.md applicata al bundle: la
  * differenza fra ciò che si prova e ciò che si pubblica. L'unico controllo
  * capace di fallire PRIMA del deploy è statico — leggere `src/` e cercarci i
  * campi potati — quindi è questo, non un test di comportamento.

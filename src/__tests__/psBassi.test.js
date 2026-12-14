@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 /**
@@ -18,7 +18,7 @@
  * I punti salute non stanno nel nostro modello. Metterceli non e' aggiungere
  * un campo: e' riaprire tutto quello che il riferimento scala sui PS —
  * Eruption, Water Spout, Flail, Reversal, Endeavor, Super Fang — che oggi non
- * calcoliamo affatto (il divario delle mosse, registrato in CONTRIBUTING).
+ * calcoliamo affatto (il divario delle mosse, registrato in docs/regole-di-verifica.md).
  *
  * Simone ha scelto la levetta: l'utente dichiara che l'abilita' e' attiva, che
  * e' l'informazione di cui il danno ha bisogno.

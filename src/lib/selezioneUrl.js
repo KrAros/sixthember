@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 // Indirizzo del dettaglio della matrice: `c=riga.colonna.dir[&c2=…][&v=1]` (senza `#`).

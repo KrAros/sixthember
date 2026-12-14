@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 // La tendina di ricerca del Pokémon si usa anche da tastiera: frecce, Invio, Esc.
 import { describe, it, expect, afterEach, beforeEach } from 'vitest'

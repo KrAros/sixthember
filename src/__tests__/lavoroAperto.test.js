@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
 /**
@@ -12,7 +12,7 @@
  * voci restano scritte dopo essere state fatte, e chi legge non sa più quali
  * sono vere. È già successo in questo progetto in piccolo — un verdetto di
  * `descrizioniSilenziose` che diceva «gli stati non sono modellati» quando lo
- * erano diventati, e i numeri di `CONTRIBUTING.md` fermi a due sessioni prima.
+ * erano diventati, e i numeri di `docs/regole-di-verifica.md` fermi a due sessioni prima.
  *
  * Quindi ogni voce del documento che si possa rendere falsificabile è qui, e
  * asserisce che **è ancora aperta**. Il giorno che una viene fatta questo file
@@ -70,11 +70,11 @@ function resteDaFare() {
 }
 
 describe('il documento esiste ed è raggiungibile', () => {
-  it('c\'è, e CONTRIBUTING.md ci manda', () => {
+  it('c\'è, e le regole di verifica ci mandano', () => {
     expect(fs.existsSync(DOCUMENTO)).toBe(true)
-    const contribuire = fs.readFileSync(path.join(RADICE, 'CONTRIBUTING.md'), 'utf8')
+    const contribuire = fs.readFileSync(path.join(RADICE, 'docs', 'regole-di-verifica.md'), 'utf8')
     expect(
-      contribuire.includes('docs/lavoro-aperto.md'),
+      contribuire.includes('lavoro-aperto.md'),
       'il documento c\'è ma nessuno ci arriva: rimettere il rimando',
     ).toBe(true)
   })
@@ -85,8 +85,8 @@ describe('i numeri scritti nei documenti sono quelli veri', () => {
    * ─── PERCHE' QUESTO PRESIDIO NASCE ADESSO ────────────────────────────────
    *
    * L'intestazione di questo file porta come esempio «i numeri di
-   * CONTRIBUTING.md fermi a due sessioni prima». Chiudendo la sessione degli
-   * strumenti si è guardato, e erano fermi ancora: CONTRIBUTING diceva 39
+   * docs/regole-di-verifica.md fermi a due sessioni prima». Chiudendo la sessione degli
+   * strumenti si è guardato, e erano fermi ancora: docs/regole-di-verifica.md diceva 39
    * strumenti col segnalino e README ne diceva 40 — quando `gapNoti.json` ne
    * contava 34, cioè sbagliati GIA' PRIMA che la sessione cominciasse.
    *
@@ -102,19 +102,22 @@ describe('i numeri scritti nei documenti sono quelli veri', () => {
    */
   const leggi = (nome) => fs.readFileSync(path.join(RADICE, nome), 'utf8')
 
-  it('CONTRIBUTING.md conta gli strumenti col segnalino come `gapNoti.json`', () => {
+  it('le regole di verifica contano gli strumenti col segnalino come `gapNoti.json`', () => {
     expect(
-      leggi('CONTRIBUTING.md'),
-      `CONTRIBUTING.md non dice «${gapNoti.strumenti.length} strumenti»: rigenerare il numero a mano`,
+      leggi('docs/regole-di-verifica.md'),
+      `regole-di-verifica.md non dice «${gapNoti.strumenti.length} strumenti»: rigenerare il numero a mano`,
     ).toContain(`e ${gapNoti.strumenti.length} strumenti che il riferimento calcola`)
   })
 
   it('e il README conta tutt\'e due le liste', () => {
     expect(
-      leggi('README.md'),
-      `README.md non dice «${gapNoti.abilita.length} abilità e ${gapNoti.strumenti.length} strumenti»`,
+      leggi('README.it.md'),
+      `README.it.md non dice «${gapNoti.abilita.length} abilità e ${gapNoti.strumenti.length} strumenti»`,
     ).toContain(
       `${gapNoti.abilita.length} abilità e ${gapNoti.strumenti.length} strumenti sono dichiarati non calcolati`,
+    )
+    expect(leggi('README.md')).toContain(
+      `${gapNoti.abilita.length} ability and ${gapNoti.strumenti.length} items are flagged as not calculated`,
     )
   })
 })
@@ -144,7 +147,7 @@ describe('A — le voci che aspettano una trascrizione sono ancora aperte', () =
     // Gira solo col vendor presente perché la domanda «il riferimento la
     // considera offensiva?» la può rispondere solo lui. Scrivere qui i nomi a
     // mano vorrebbe dire copiare una misura invece che rifarla — ed è
-    // esattamente il modo in cui l'elenco di CONTRIBUTING.md si era sfasato.
+    // esattamente il modo in cui l'elenco di docs/regole-di-verifica.md si era sfasato.
     expect(resteDaFare()).toHaveLength(4)
   })
 
