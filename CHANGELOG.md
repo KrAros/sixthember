@@ -19,6 +19,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 ### Apertura più veloce
 - Sulle connessioni lente la pagina compare circa mezzo secondo prima, in italiano e in inglese
 
+### Bacche che riducono il danno
+- «Analisi del turno» dice quando il danno è ridotto da una bacca: «Danno (ridotto da Baccacao)»
+
 ### Abilità dei set pronti
 - 123 set di M-D caricavano l'abilità sbagliata (Zangoose con Immunità, Garchomp con Sabbiavelo): ora usano quella predefinita del NCP VGC Damage Calculator
 

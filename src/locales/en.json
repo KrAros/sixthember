@@ -156,6 +156,7 @@
     "selected_matchup": "Selected Matchup",
     "selected_move": "Selected move",
     "damage": "Damage",
+    "damage_reduced": "Damage (reduced by {{nome}})",
     "result": "Result",
     "hp_lost": "HP lost this turn",
     "damage_rolls": "Damage Rolls",
