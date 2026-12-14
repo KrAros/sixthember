@@ -34,6 +34,10 @@ Un numero sbagliato o un'idea?
 [Apri una segnalazione](https://github.com/KrAros/sixthember/issues/new/choose).
 Non si accettano contributi al codice.
 
+## Privacy
+
+Le visite sono contate in forma anonima con Cloudflare Web Analytics, senza cookie.
+
 ## Licenza
 
 **Tutti i diritti riservati.** Il codice è visibile ma non è open source: le

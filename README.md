@@ -33,6 +33,10 @@ Found a wrong number or have an idea?
 [Open an issue](https://github.com/KrAros/sixthember/issues/new/choose).
 Code contributions are not accepted.
 
+## Privacy
+
+Visits are counted anonymously with Cloudflare Web Analytics, without cookies.
+
 ## Licence
 
 **All rights reserved.** The source is visible but not open source: see
