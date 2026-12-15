@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Segnalare un problema
+- Nel footer c'è «Segnala un problema»: scrivi cosa è successo e scegli come inviarlo (GitHub, email o Discord), senza bisogno di un account GitHub; versione, regolamento e lingua vengono aggiunti da soli
+- Puoi allegare la squadra aperta come link; la segnalazione su GitHub è pubblica, e la finestra lo dice
+- Il link Discord del footer ora funziona (prima diceva «prossimamente»)
+
 ### Conteggio delle visite
 - Il sito conta le visite in forma anonima (Cloudflare Web Analytics, senza cookie)
 
