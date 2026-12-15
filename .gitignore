@@ -52,3 +52,9 @@ docs/analisi-critica.md
 # Diverso da scripts/forme-contatto.html, che e' tracciato di proposito perche'
 # e' la prova di una verifica gia' fatta.
 scripts/forme-sonda.html
+
+# Il modo di lavorare resta sul disco di Simone, non su GitHub (decisione del 15/12/2026).
+# Il test lavoroAperto.test.js li salta se mancano.
+docs/ROADMAP.md
+docs/lavoro-aperto.md
+docs/regole-di-verifica.md
