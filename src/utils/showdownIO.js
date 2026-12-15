@@ -193,6 +193,13 @@ function risolviChiaveSpecie(norm) {
     if (pokemonData[c]) return c
   }
 
+  // «raichu y» / «charizard x»: nella chiave la mega sta in mezzo («raichu-mega-y»).
+  const ultima = parti[parti.length - 1]
+  if (parti.length >= 2 && (ultima === 'x' || ultima === 'y')) {
+    const c = [...parti.slice(0, -1), 'mega', ultima].join('-')
+    if (pokemonData[c]) return c
+  }
+
   if (parti.length >= 2 && parti.length <= 4) {
     for (const p of permutazioni(parti)) {
       const c = p.join('-')

@@ -21,7 +21,7 @@
  */
 
 import { describe, it, expect } from 'vitest'
-import { parseShowdownPaste, teamToShowdown } from '../utils/showdownIO.js'
+import { parseShowdownPaste, teamToShowdown, findPokemonKey } from '../utils/showdownIO.js'
 import { MAX_SP_PER_STAT, MAX_SP_TOTAL } from '../lib/rules.js'
 import pokemonData from '../data/pokemon.json'
 import { slotConAbilitaValida } from '../lib/abilitaSpecie.js'
@@ -471,5 +471,15 @@ describe('import Showdown — le tre forme di Floette', () => {
     // qualcosa per qualunque stringa contenente «floette».
     expect(chiave('Floette-Inventata')).toBe(null)
     expect(chiave('Zzzznonesiste')).toBe(null)
+  })
+})
+
+describe('mega X/Y scritte senza «mega»', () => {
+  it('«raichu y» e «Charizard X» trovano la mega; senza x/y non cambia nulla', () => {
+    expect(findPokemonKey('raichu y')).toBe('raichu-mega-y')
+    expect(findPokemonKey('Raichu-Mega-Y')).toBe('raichu-mega-y')
+    expect(findPokemonKey('charizard x')).toBe('charizard-mega-x')
+    expect(findPokemonKey('raichu')).toBe('raichu')
+    expect(findPokemonKey('pikachu y')).toBe(null)
   })
 })
