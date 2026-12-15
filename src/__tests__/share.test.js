@@ -15,6 +15,7 @@ import { describe, it, expect } from 'vitest'
 import { encodeTeamsToURL, decodeTeamsFromURL, emptyPokemon } from '../store/useCalcStore.js'
 import pokemonData from '../data/pokemon.json'
 import { DEFAULT_ABILITY_FLAGS } from '../data/abilityEffects.js'
+import esempio from './fixtures/link-12-pokemon.json'
 
 // ─── Generatore deterministico ─────────────────────────────────────────────
 // Niente Math.random: un test che fallisce dev'essere ripetibile.
@@ -234,7 +235,7 @@ describe('share — base64url', () => {
     const rnd = rngDeterministico(7)
     for (let i = 0; i < 30; i++) {
       const s = encodeTeamsToURL(teamCasuale(rnd), teamCasuale(rnd))
-      expect(s).not.toMatch(/[+/=]/)
+      expect(s).not.toMatch(/[+/%&# ]/)
     }
   })
 
@@ -379,5 +380,55 @@ describe('i link creati prima della correzione', () => {
     const d = decodeTeamsFromURL(encodeTeamsToURL(conAbilita('charizard', 'solar-power'), conAbilita('charizard', 'blaze')))
     expect(d.team1[0].ability).toBe('solar-power')
     expect(d.team2[0].ability).toBe('blaze')
+  })
+})
+
+// ─── 6. Formato compatto `v2.` ─────────────────────────────────────────────
+
+describe('share — formato compatto v2', () => {
+  it('encodeTeamsToURL produce il formato v2, almeno il 40% più corto del vecchio sul link vero', () => {
+    const vecchio = btoa(JSON.stringify(esempio)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+    const { team1, team2 } = decodeTeamsFromURL(vecchio)
+    const nuovo = encodeTeamsToURL(team1, team2)
+    expect(nuovo.startsWith('v2.')).toBe(true)
+    expect(nuovo.length).toBeLessThan(vecchio.length * 0.6)
+    expect(decodeTeamsFromURL(nuovo).team2).toEqual(team2)
+  })
+
+  it('attraversa una query string vera, con e senza codifica, senza cambiare', () => {
+    const rnd = rngDeterministico(21)
+    for (let i = 0; i < 20; i++) {
+      const t1 = teamCasuale(rnd), t2 = teamCasuale(rnd)
+      const link = encodeTeamsToURL(t1, t2)
+      expect(new URLSearchParams(`share=${link}`).get('share')).toBe(link)
+      expect(decodeURIComponent(encodeURIComponent(link))).toBe(link)
+      expect(link).not.toMatch(/[+%&# ]/)
+      expect(decodeTeamsFromURL(link).team1).toEqual(t1)
+    }
+  })
+
+  it('una squadra 2 uguale alla 1 torna uguale', () => {
+    const rnd = rngDeterministico(5)
+    const t = teamCasuale(rnd)
+    const d = decodeTeamsFromURL(encodeTeamsToURL(t, t))
+    expect(d.team1).toEqual(t)
+    expect(d.team2).toEqual(t)
+  })
+
+  it('un link v2 con un Pokémon inventato dà uno slot vuoto, con una natura inventata natura nulla', () => {
+    const d = decodeTeamsFromURL('v2.pokemoninventato,,,adamant~amoonguss,,,naturainventata!')
+    expect(d.team1[0].key).toBeNull()
+    expect(d.team1[1].key).toBe('amoonguss')
+    expect(d.team1[1].nature).toBeNull()
+  })
+
+  it('un link v2 troncato o storpiato non esplode', () => {
+    const rnd = rngDeterministico(8)
+    const link = encodeTeamsToURL(teamCasuale(rnd), teamCasuale(rnd))
+    for (const n of [3, 10, 40, 150, Math.floor(link.length / 2)]) {
+      const d = decodeTeamsFromURL(link.slice(0, n))
+      expect(d === null || (d.team1.length === 6 && d.team2.length === 6)).toBe(true)
+    }
+    expect(decodeTeamsFromURL('v2.')).not.toBeUndefined()
   })
 })
