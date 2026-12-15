@@ -164,8 +164,8 @@
     "email": "Write an email",
     "email_nota": "Opens your mail app: {{indirizzo}}.",
     "discord": "Copy and open Discord",
-    "discord_nota": "Copies the text, then paste it in #segnalazioni.",
-    "copiato": "Text copied: paste it in #segnalazioni",
+    "discord_nota": "Copies the text, then paste it in #report-segnalazioni.",
+    "copiato": "Text copied: paste it in #report-segnalazioni",
     "copia_a_mano": "Couldn't copy: select and copy this text",
     "tempo": "I usually reply within a few days."
   },
