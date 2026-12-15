@@ -42,6 +42,8 @@ import { caricaNCP } from '../../scripts/ncp/contesto.mjs'
 const RADICE = path.resolve(import.meta.dirname, '..', '..')
 const DOCUMENTO = path.join(RADICE, 'docs', 'lavoro-aperto.md')
 
+// I documenti di lavoro restano sul disco di Simone e non su GitHub: nella CI mancano e i controlli su di loro si saltano.
+const docsPresenti = fs.existsSync(DOCUMENTO) && fs.existsSync(path.join(RADICE, 'docs', 'regole-di-verifica.md'))
 const vendorPresente = fs.existsSync(path.join(RADICE, 'vendor', 'ncp', 'damage_SV.js'))
 
 const att = { atkPokemon: 'garchomp', atkSPs: [0, 0, 0, 0, 0, 0], atkNature: null, atkAbility: null, atkItem: null, level: 50 }
@@ -69,7 +71,7 @@ function resteDaFare() {
     .filter(m => calculateDamage({ attacker: att, defender: dif(), move: m, field: {} }) === null)
 }
 
-describe('il documento esiste ed è raggiungibile', () => {
+describe.skipIf(!docsPresenti)('il documento esiste ed è raggiungibile', () => {
   it('c\'è, e le regole di verifica ci mandano', () => {
     expect(fs.existsSync(DOCUMENTO)).toBe(true)
     const contribuire = fs.readFileSync(path.join(RADICE, 'docs', 'regole-di-verifica.md'), 'utf8')
@@ -102,7 +104,7 @@ describe('i numeri scritti nei documenti sono quelli veri', () => {
    */
   const leggi = (nome) => fs.readFileSync(path.join(RADICE, nome), 'utf8')
 
-  it('le regole di verifica contano gli strumenti col segnalino come `gapNoti.json`', () => {
+  it.skipIf(!docsPresenti)('le regole di verifica contano gli strumenti col segnalino come `gapNoti.json`', () => {
     expect(
       leggi('docs/regole-di-verifica.md'),
       `regole-di-verifica.md non dice «${gapNoti.strumenti.length} strumenti»: rigenerare il numero a mano`,
