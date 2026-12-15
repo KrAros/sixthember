@@ -164,8 +164,8 @@
     "email": "Scrivi un'email",
     "email_nota": "Apre la posta, a {{indirizzo}}.",
     "discord": "Copia e apri Discord",
-    "discord_nota": "Copia il testo, poi incollalo in #segnalazioni.",
-    "copiato": "Testo copiato: incollalo in #segnalazioni",
+    "discord_nota": "Copia il testo, poi incollalo in #report-segnalazioni.",
+    "copiato": "Testo copiato: incollalo in #report-segnalazioni",
     "copia_a_mano": "Non riesco a copiare: seleziona e copia questo testo",
     "tempo": "Rispondo di solito entro qualche giorno."
   },
