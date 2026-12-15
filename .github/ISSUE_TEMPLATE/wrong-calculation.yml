@@ -3,6 +3,7 @@ description: A damage number or KO chance looks wrong
 labels: [bug]
 body:
   - type: textarea
+    id: scenario
     attributes:
       label: Attacker, defender and move
       description: Showdown export of both Pokémon (or a share link) and the move used.

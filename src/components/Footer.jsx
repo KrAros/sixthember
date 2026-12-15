@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
+import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import ErrorBoundary from './ErrorBoundary'
+import { DISCORD_URL } from '../lib/segnalazione.js'
 const IconGitHub = () => (
   <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
     <path fillRule="evenodd" clipRule="evenodd"
@@ -33,15 +36,11 @@ const IconDiscord = () => (
   </svg>
 )
 
-const IconX = () => (
-  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254
-             2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-  </svg>
-)
+const FinestraSegnala = lazy(() => import('./FinestraSegnala.jsx'))
 
 export default function Footer() {
   const { t } = useTranslation()
+  const [aperta, setAperta] = useState(false)
   return (
     // Come il footer del mockup A-v2: una riga di testo 12 px terziario, fondo
     // trasparente, linea sottile sopra. Il contenuto resta quello di prima
@@ -65,25 +64,40 @@ export default function Footer() {
         {'\u00a0· '}
         {t('ui.credits')}
         {'\u00a0· '}
-        {/* `opacity-40` abbassava il contrasto a 2,06 senza che nessuna classe di
-            colore lo dicesse. Il «non ancora disponibile» lo dicono già
-            l'etichetta e il cursore, che non costano contrasto. */}
-        <span className="inline-flex items-center gap-2 whitespace-nowrap align-bottom cursor-not-allowed">
-          {t("report.social_coming_soon")}
-          <span className="inline-flex items-center gap-1"><IconDiscord />{t("report.share_discord")}</span>
-          <span className="inline-flex items-center gap-1"><IconX />{t("report.share_twitter")}</span>
-        </span>
+        {/* Come nel mockup `segnala.html`: la finestra è in un file a parte (`lazy`)
+            e si carica solo al primo clic, per non toccare il margine del bundle. */}
+        <button type="button" onClick={() => setAperta(true)}
+          className="underline underline-offset-2 hover:text-gray-100 transition-colors">
+          {t('segnala.titolo')}
+        </button>
+        {'\u00a0· '}
+        <a
+          href={DISCORD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 align-bottom underline underline-offset-2 hover:text-gray-100 transition-colors"
+        >
+          <IconDiscord />
+          {t("report.share_discord")}
+        </a>
         {'\u00a0· '}
         <a
           href="https://github.com/KrAros/sixthember"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 align-bottom hover:text-gray-100 transition-colors"
+          className="inline-flex items-center gap-1 align-bottom underline underline-offset-2 hover:text-gray-100 transition-colors"
         >
           <IconGitHub />
           GitHub
         </a>
       </p>
+      {aperta && (
+        <ErrorBoundary>
+        <Suspense fallback={null}>
+          <FinestraSegnala onChiudi={() => setAperta(false)} />
+        </Suspense>
+        </ErrorBoundary>
+      )}
     </footer>
   )
 }
