@@ -9,7 +9,7 @@
  *  1. Persistenza localStorage: il team viene salvato automaticamente ad ogni
  *     modifica e ricaricato all'avvio (solo team1/team2, non i flag di campo).
  *  2. Due funzioni helper esportate per URL shareable:
- *       encodeTeamsToURL(team1, team2) → stringa base64
+ *       encodeTeamsToURL(team1, team2) → stringa `v2.` (vedi lib/linkCompatto.js)
  *       decodeTeamsFromURL(encoded)    → { team1, team2 }
  *     Usate da App.jsx per leggere/scrivere il param ?share= nell'URL.
  */
@@ -17,6 +17,7 @@
 import { create } from 'zustand'
 import { slotConAbilitaValida, abilitaPerSpecie } from '../lib/abilitaSpecie.js'
 import { cambioForma } from '../lib/formaMega.js'
+import { PREFISSO, scriviCompatto, leggiCompatto } from '../lib/linkCompatto.js'
 import { DEFAULT_ABILITY_FLAGS, normalizeAbilityKey } from '../data/abilityEffects.js'
 import { NATURE_MODIFIERS } from '../data/natures.js'
 import { MAX_SP_PER_STAT, STATI, ABILITA_A_VITA_BASSA } from '../lib/rules.js'
@@ -209,13 +210,8 @@ function loadFromLocalStorage() {
  * attraversa la conversione immutato e si decodifica come prima.
  */
 
-function toBase64Url(testo) {
-  const bytes = new TextEncoder().encode(testo)
-  let binario = ''
-  for (const b of bytes) binario += String.fromCharCode(b)
-  return btoa(binario).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-}
-
+// `toBase64Url` non serve più: i link nuovi sono in formato `v2.` (src/lib/linkCompatto.js).
+// Solo `fromBase64Url` resta, per aprire i vecchi link.
 function fromBase64Url(codificato) {
   const b64 = codificato.replace(/-/g, '+').replace(/_/g, '/')
   const padding = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : ''
@@ -274,7 +270,7 @@ const mosseValide = (v) =>
  * @param {Array} team1
  * @param {Array} team2
  * @param {object} [campo] — stato di campo (vedi hooks/useFieldState)
- * @returns {string} stringa base64url adatta a `?share=`
+ * @returns {string} stringa `v2.` adatta a `?share=` (vincoli dei nuovi campi: lib/linkCompatto.js)
  */
 export function encodeTeamsToURL(team1, team2, campo = null) {
   const lato = (coppia) => (coppia?.t1 ? 1 : 0) | (coppia?.t2 ? 2 : 0)
@@ -344,7 +340,7 @@ export function encodeTeamsToURL(team1, team2, campo = null) {
     if (Object.keys(f).length) data.f = f
   }
 
-  return toBase64Url(JSON.stringify(data))
+  return scriviCompatto(data)
 }
 
 // ─── Decodifica ──────────────────────────────────────────────────────────────
@@ -356,7 +352,8 @@ export function encodeTeamsToURL(team1, team2, campo = null) {
  */
 export function decodeTeamsFromURL(encoded) {
   try {
-    const { t1, t2, f } = JSON.parse(fromBase64Url(encoded))
+    // `v2.` è il formato compatto; tutto il resto è il vecchio JSON in base64, che si apre come prima.
+    const { t1, t2, f } = encoded.startsWith(PREFISSO) ? leggiCompatto(encoded) : JSON.parse(fromBase64Url(encoded))
 
     const expand = (minSlots) =>
       Array.isArray(minSlots)

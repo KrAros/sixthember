@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Link di condivisione più corto
+- Il link «Condividi» è circa la metà di prima (12 Pokémon: da 2437 a 1055 caratteri), quindi sta anche nelle email; i link vecchi continuano ad aprirsi
+
 ### Segnalare un problema
 - Nel footer c'è «Segnala un problema»: scrivi cosa è successo e scegli come inviarlo (GitHub, email o Discord), senza bisogno di un account GitHub; versione, regolamento e lingua vengono aggiunti da soli
 - Puoi allegare la squadra aperta come link; la segnalazione su GitHub è pubblica, e la finestra lo dice
