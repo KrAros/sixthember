@@ -211,6 +211,7 @@
     "ko_threshold": "Soglia KO",
     "likely_ko": "Probabile KO",
     "turn_breakdown": "Analisi del turno",
+    "if_miss": "Se manca · {{nome}}",
     "recoil": "Contraccolpo · {{nome}}",
     "burn": "Bruciatura",
     "trap": "Trappola",
@@ -273,6 +274,7 @@
   },
   "eot": {
     "guaranteed_ko": "{{ko}} garantito",
+    "grassy_recovery": "recupero Campo Erboso",
     "leftovers_recovery": "recupero Avanzi",
     "trap_damage": "danno da trappola",
     "sitrus_recovery": "Recupero Baccacedro",

@@ -1,5 +1,41 @@
 [
   {
+    "versione": "0.12.0",
+    "data": "2026-12",
+    "voci": [
+      {
+        "it": {
+          "titolo": "Campo Erboso a fine turno",
+          "testo": "Chi tocca terra recupera PS: l'analisi del turno lo mostra e il KO ne tiene conto."
+        },
+        "en": {
+          "titolo": "Grassy Terrain at end of turn",
+          "testo": "Grounded Pokémon recover HP: the turn breakdown shows it and KO odds include it."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Contraccolpo in PS",
+          "testo": "Mazzuolegno, Ricciolata e Scontro lo mostrano; compare anche con due attaccanti."
+        },
+        "en": {
+          "titolo": "Recoil in HP",
+          "testo": "Wood Hammer, Head Charge and Struggle now show it, including with two attackers."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Se la mossa manca",
+          "testo": "Per Calcinvolo e simili vedi quanti PS perde chi attacca."
+        },
+        "en": {
+          "titolo": "If the move misses",
+          "testo": "For High Jump Kick and similar moves you see how much HP the attacker loses."
+        }
+      }
+    ]
+  },
+  {
     "versione": "0.11.0",
     "data": "2026-12",
     "voci": [

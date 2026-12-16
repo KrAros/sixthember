@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generatedAt": "2026-12-14T08:51:30.686Z",
+    "generatedAt": "2026-12-16T12:20:14.676Z",
     "superficie": [
       "src/calcEngine.js",
       "src/lib",
       "src/utils"
     ],
-    "fileEsaminati": 37,
+    "fileEsaminati": 40,
     "abilitaNelMotore": 67,
     "strumentiNelMotore": 85,
     "classificate": 16,
@@ -77,7 +77,7 @@
       "nota": "calcEngine:332 — toglie il contatto come checkContactOverride, e da lì passano Tough Claws e Fluffy: cambia il numero",
       "prova": {
         "file": "src/calcEngine.js",
-        "riga": 1435,
+        "riga": 1411,
         "testo": "atkAbilKey === 'long-reach' ||"
       }
     },
@@ -326,7 +326,7 @@
         "chiave": "flash fire",
         "prova": {
           "file": "src/calcEngine.js",
-          "riga": 857,
+          "riga": 833,
           "testo": "return { immune: true, reason: 'ability', abilityName: 'Flash Fire', rolls: [], minDmg: 0, maxDmg: 0, minPct: 0, maxPct:"
         }
       },
@@ -422,7 +422,7 @@
         "chiave": "long reach",
         "prova": {
           "file": "src/calcEngine.js",
-          "riga": 1435,
+          "riga": 1411,
           "testo": "atkAbilKey === 'long-reach' ||"
         }
       },
@@ -430,7 +430,7 @@
         "chiave": "magic guard",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 70,
+          "riga": 71,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -462,7 +462,7 @@
         "chiave": "overcoat",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 70,
+          "riga": 71,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -574,7 +574,7 @@
         "chiave": "sand force",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 70,
+          "riga": 71,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -582,7 +582,7 @@
         "chiave": "sand rush",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 70,
+          "riga": 71,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -598,7 +598,7 @@
         "chiave": "sand veil",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 70,
+          "riga": 71,
           "testo": "'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',"
         }
       },
@@ -880,7 +880,7 @@
         "chiave": "leftovers",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 280,
+          "riga": 306,
           "testo": "const leftoversHP = (def.item || '').toLowerCase() === 'leftovers'"
         }
       },
@@ -912,7 +912,7 @@
         "chiave": "binding band",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 233,
+          "riga": 259,
           "testo": "return strumentoAttaccante === 'binding band' ? 6 : 8"
         }
       },
@@ -1288,7 +1288,7 @@
         "chiave": "sitrus berry",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 283,
+          "riga": 309,
           "testo": "const sitrusBerryHP = (def.item || '').toLowerCase() === 'sitrus berry'"
         }
       },
@@ -1344,7 +1344,7 @@
         "chiave": "safety goggles",
         "prova": {
           "file": "src/lib/damage.js",
-          "riga": 83,
+          "riga": 109,
           "testo": "item.toLowerCase() === 'safety goggles'"
         }
       },

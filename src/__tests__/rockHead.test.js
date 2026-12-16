@@ -65,9 +65,9 @@ const DA_PS_MASSIMI = CON_CONTRACCOLPO.filter(k => movesData[k].recoil.type === 
 
 describe('i presupposti', () => {
   it('tredici mosse, dieci di un tipo e tre dell\'altro', () => {
-    expect(CON_CONTRACCOLPO).toHaveLength(13)
-    expect(DA_DANNO).toHaveLength(10)
-    expect(DA_PS_MASSIMI.sort()).toEqual(['chloroblast', 'mind blown', 'steel beam'])
+    expect(CON_CONTRACCOLPO).toHaveLength(16)
+    expect(DA_DANNO).toHaveLength(12)
+    expect(DA_PS_MASSIMI.sort()).toEqual(['chloroblast', 'mind blown', 'steel beam', 'struggle'])
   })
 
   it('ventitré specie hanno Rock Head', () => {

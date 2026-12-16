@@ -64,6 +64,7 @@ import {
   potenzaLancio,
   nonSiPuoLanciare,
 } from './lib/rules.js'
+import { isGrounded } from './lib/damage.js'
 import { pokeRound, chainMods, daDecimale, MOD, FIXED_POINT } from './lib/modifiers.js'
 import { DONO_NATURALE, haBaccaDaDono } from './data/naturalGift.js'
 import { calcStat, getBaseStat } from './lib/stats.js'
@@ -159,31 +160,6 @@ function isStrumentoInamovibile(itemKey, pokeKey) {
  */
 const nomeAbilita = (chiave) =>
   String(chiave || '').split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ')
-
-/**
- * `levitate` NON è più confrontato per nome.
- *
- * Il flag `levitate` di ABILITY_EFFECTS ce l'hanno due abilità: Levitate e
- * Rapidascesa (`eelevate`), che in Champions immunizza alle mosse Terra
- * esattamente allo stesso modo. Con il confronto per chiave, la seconda non
- * sarebbe stata immune — e il numero mostrato sarebbe stato un danno pieno
- * invece di zero, cioè l'errore nella direzione peggiore.
- */
-function isGrounded(pokeData, abilEffect, itemEffect) {
-  if (pokeData.type.includes(TYPES.FLYING)) return false
-  if (abilEffect?.levitate) return false
-  // Il Palloncino (`nonAncorato`). Nel riferimento è un termine della stessa
-  // congiunzione — `mon.item != "Air Balloon" && !Levitate && !Flying` — quindi
-  // l'ordine fra i tre non conta: basta che uno sia vero perché non tocchi
-  // terra. Lo strumento arriva già passato al vaglio di Klutz, che lo annulla.
-  //
-  // I DUE TERMINI CHE MANCANO, dichiarati: `field.isGravity` e `field.isIngrain`
-  // non esistono nel nostro campo, e l'Ferroball — che nel riferimento ANCORA
-  // chi lo tiene, vincendo su Volante e Levitate — non ha un campo suo. È il
-  // motivo per cui porta ancora il segnalino «non calcolata».
-  if (itemEffect?.nonAncorato) return false
-  return true
-}
 
 /**
  * La chiave dello strumento DOPO Klutz, che lo annulla.

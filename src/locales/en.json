@@ -211,6 +211,7 @@
     "ko_threshold": "KO Threshold",
     "likely_ko": "Likely KO",
     "turn_breakdown": "Turn breakdown",
+    "if_miss": "If it misses · {{nome}}",
     "recoil": "Recoil · {{nome}}",
     "burn": "Burn",
     "trap": "Trapping",
@@ -273,6 +274,7 @@
   },
   "eot": {
     "guaranteed_ko": "Guaranteed {{ko}}",
+    "grassy_recovery": "Grassy Terrain recovery",
     "leftovers_recovery": "Leftovers recovery",
     "trap_damage": "trapping damage",
     "sitrus_recovery": "Sitrus Berry recovery",
