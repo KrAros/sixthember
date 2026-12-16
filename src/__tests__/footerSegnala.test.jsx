@@ -27,6 +27,12 @@ describe('footer', () => {
     expect(h).not.toContain('cursor-not-allowed')
   })
 
+  it('il numero di versione apre «Novità»', () => {
+    const h = renderToStaticMarkup(<Footer />)
+    expect(h).toContain(`aria-label="v${__APP_VERSION__} beta — Novità"`)
+    expect(h).toContain(`>v${__APP_VERSION__} beta</button>`)
+  })
+
   it('il link a GitHub resta', () => {
     expect(renderToStaticMarkup(<Footer />)).toContain(`href="${GITHUB_REPO}"`)
   })

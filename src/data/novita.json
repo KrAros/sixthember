@@ -1,0 +1,68 @@
+[
+  {
+    "versione": "0.11.0",
+    "data": "2026-12",
+    "voci": [
+      {
+        "it": {
+          "titolo": "Segnala un problema",
+          "testo": "Dal fondo della pagina, con GitHub, email o Discord. Non serve un account GitHub."
+        },
+        "en": {
+          "titolo": "Report a problem",
+          "testo": "At the bottom of the page, via GitHub, email or Discord. No GitHub account needed."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Link di condivisione più corto",
+          "testo": "È circa la metà di prima. I link vecchi si aprono ancora."
+        },
+        "en": {
+          "titolo": "Shorter share links",
+          "testo": "About half as long as before. Old links still open."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Nuovo indirizzo: sixthember.com",
+          "testo": "Le squadre salvate sul vecchio indirizzo vanno esportate e reimportate."
+        },
+        "en": {
+          "titolo": "New address: sixthember.com",
+          "testo": "Teams saved on the old address need to be exported and imported again."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Abilità dei set pronti corrette",
+          "testo": "123 set del regolamento M-D caricavano l'abilità sbagliata."
+        },
+        "en": {
+          "titolo": "Preset abilities fixed",
+          "testo": "123 Regulation M-D sets were loading the wrong ability."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Fine turno nel calcolo del KO",
+          "testo": "Trappole, veleno, sabbia e bacche di recupero contano anche quando un colpo può già bastare."
+        },
+        "en": {
+          "titolo": "End of turn in KO odds",
+          "testo": "Trapping, poison, sandstorm and healing berries count even when one hit might already be enough."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Bacche che riducono il danno",
+          "testo": "L'analisi del turno dice quando il danno è ridotto da una bacca."
+        },
+        "en": {
+          "titolo": "Damage-reducing berries",
+          "testo": "Turn breakdown says when a berry lowers the damage."
+        }
+      }
+    ]
+  }
+]

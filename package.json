@@ -1,7 +1,7 @@
 {
   "name": "the-sixth-ember",
   "private": true,
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "description": "Calcolatore di danno per Pokémon Champions — VGC doppi, livello 50, sistema SP",
   "license": "UNLICENSED",
