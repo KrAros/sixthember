@@ -10,7 +10,7 @@ import { IS_DEBUG } from '../lib/debugBus'
 import useCalcStore from '../store/useCalcStore'
 import { buildSmogonString, buildSmogonCumulativo } from '../utils/smogonString'
 import { ordineCumulativo, chiaveVoce } from '../lib/ordineCumulativo'
-import { calcEOT, findBestNHKO, findBestNHKOSitrus, koCombinato, contraccolpoDaMostrare, verdettoTurno, divisoreTrappola } from '../lib/damage'
+import { calcEOT, findBestNHKO, findBestNHKOSitrus, koCombinato, contraccolpo, verdettoTurno, divisoreTrappola } from '../lib/damage'
 import { formatPokeName } from '../utils/nomiPokemon'
 import { MAX_HITS } from '../lib/rules'
 import { colorePS } from '../lib/psSlot'
@@ -84,6 +84,7 @@ const VOCI_DI_STATO = {
 function nomeVoce(voce, t) {
   if (voce.chiave === 'sand')      return t('report.sandstorm')
   if (voce.chiave === 'leftovers') return t('report.leftovers')
+  if (voce.chiave === 'grassy')    return t('moves.grassy terrain')
   if (voce.chiave === 'trap')      return t('report.trap')
   if (VOCI_DI_STATO[voce.chiave])  return t(VOCI_DI_STATO[voce.chiave].breve)
   // `abilities.*` e' la fonte unica dei nomi: scriverne una copia in `report.*`
@@ -95,6 +96,7 @@ function nomeVoce(voce, t) {
 function etichettaVoce(voce, t) {
   if (voce.chiave === 'sand')      return t('eot.sandstorm_damage')
   if (voce.chiave === 'leftovers') return t('eot.leftovers_recovery')
+  if (voce.chiave === 'grassy')    return t('eot.grassy_recovery')
   if (voce.chiave === 'trap')      return t('eot.trap_damage')
   if (VOCI_DI_STATO[voce.chiave])  return t(VOCI_DI_STATO[voce.chiave].esteso)
   const nome = t(`abilities.${voce.chiave}`, { defaultValue: voce.chiave })
@@ -117,6 +119,19 @@ function CopyCalcButton({ smogon }) {
       {copied ? t('ui.copied') : t('report.copy_calc')}
     </button>
   )
+}
+
+// Il contraccolpo di chi attacca, in PS; «se manca» per le mosse che fanno male solo allora.
+function RigaContraccolpo({ atk, move, result }) {
+  const { t } = useTranslation()
+  const c = contraccolpo(movesData[move], {
+    abilita: atk.ability, rolls: result.rolls, psBersaglio: result.defPS ?? result.defHP,
+    psAttaccante: calcFinalStat(pokemonData[atk.key]?.stats?.[0] ?? 0, atk.sps?.[0] ?? 0, 50, null, 0),
+  })
+  if (!c) return null
+  const fra = (a, b) => a === b ? `${a}` : `${a}–${b}`
+  return <Riga etichetta={t(c.tipo === 'mancato' ? 'report.if_miss' : 'report.recoil', { nome: formatPokeName(atk.key) })}
+    valore={`−${fra(c.min, c.max)} ${t('ui.siglaPuntiSalute')} (${fra(c.minPct, c.maxPct)}%)`} cls="text-orange-400" />
 }
 
 // ── Il verdetto del pannello ──────────────────────────────────────────────────
@@ -147,7 +162,7 @@ function esitoKO(atk, def, move, result, field, t) {
   const defTypes = pokemonData[def.key]?.type || []
   // `eot` è il delta del turno UNO (la catena disegna un turno); `eotAlTurno` la
   // successione: chi conta i turni al KO deve sapere che al terzo l'iride toglie 34 e non 11.
-  const { voci, eotNet: eot, eotAlTurno } = calcEOT(def, defHP, field.weather, defTypes, divisoreTrappola(move, atk.item))
+  const { voci, eotNet: eot, eotAlTurno } = calcEOT(def, defHP, field.weather, defTypes, divisoreTrappola(move, atk.item), field.terrain)
 
   const endOfTurnInfo = (() => {
     if (result.minPct >= 100) return null
@@ -191,7 +206,7 @@ function esitoKO(atk, def, move, result, field, t) {
   // Quando il colpo può uccidere da solo, il verdetto è quello del turno intero (lo
   // stesso della cella). Sotto, parla `endOfTurnInfo` con la sua coda «dopo il veleno».
   const uccideColpo = result.minDmg >= psIniziali
-  const ko = result.maxDmg >= psIniziali ? verdettoTurno(result, { atk, def, move, weather: field.weather }) : null
+  const ko = result.maxDmg >= psIniziali ? verdettoTurno(result, { atk, def, move, weather: field.weather, terrain: field.terrain }) : null
   const isOHKO = ko?.stato === 'certo'
   const hasOHKOChance = ko?.stato === 'possibile'
   const ohkoPct = Math.round((ko?.probabilita ?? 0) * 1000) / 10
@@ -433,34 +448,6 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
   // La Baccarancia conta solo se il Pokémon al colpo peggiore sopravvive, e
   // «sopravvive» si misura sui punti salute che ha, non sul massimo.
   const hasSitrus = def.item === 'sitrus berry' && result.minDmg < psIniziali
-  // Rock Head lo azzera sulle dieci di tipo `damage`. La decisione sta in
-  // `contraccolpoDaMostrare`, non qui, perche' cosi' e' provabile senza
-  // montare il componente.
-  const moveRecoil = contraccolpoDaMostrare(movesData[move]?.recoil, atk.ability)
-    ? movesData[move].recoil
-    : null
-  let recoilInfo = null
-  if (moveRecoil) {
-    const atkPokeData = pokemonData[atk.key]
-    const atkHPBase = atkPokeData?.stats?.[0] ?? 0
-    const atkHP = calcFinalStat(atkHPBase, atk.sps?.[0] ?? 0, 50, null, 0)
-    const [rNum, rDen] = moveRecoil.fraction
-    if (moveRecoil.type === 'damage') {
-      // Il contraccolpo è una frazione del danno INFLITTO, e non si può
-      // infliggere più dei punti salute che il bersaglio ha addosso: il taglio
-      // è sui residui, non sul massimo.
-      const minRoll = Math.min(rolls[0], psIniziali)
-      const maxRoll = Math.min(rolls[rolls.length - 1], psIniziali)
-      const minRecoilHP = Math.floor(minRoll * rNum / rDen)
-      const maxRecoilHP = Math.floor(maxRoll * rNum / rDen)
-      const minPct = Math.round(minRecoilHP * 1000 / atkHP) / 10
-      const maxPct = Math.round(maxRecoilHP * 1000 / atkHP) / 10
-      recoilInfo = `${minPct}–${maxPct}%`
-    } else {
-      recoilInfo = `${Math.floor(rNum / rDen * 1000) / 10}%`
-    }
-  }
-
   const isSpread = movesData[move]?.spread === true
   const nomeMossa = t(`moves.${move}`, { defaultValue: move.replace(/-/g, ' ') })
   const riquadro = riquadroKO(esito, t)
@@ -548,7 +535,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
         <div className="grid grid-cols-2 gap-2">
           {computedMoves.map(({ move: mv, result: res }) => (
             <MossaCard key={mv} move={mv} result={res} attiva={mv === activeMoveKey} onClick={() => onMoveSelect(mv)}
-              certo={verdettoTurno(res, { atk, def, move: mv, weather: field.weather }).stato === 'certo'} />
+              certo={verdettoTurno(res, { atk, def, move: mv, weather: field.weather, terrain: field.terrain }).stato === 'certo'} />
           ))}
         </div>
       )}
@@ -588,7 +575,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           <Riga etichetta={t(isOHKO || hasOHKOChance ? 'report.result' : 'report.hp_lost')}
             valore={isOHKO || hasOHKOChance ? `${riquadro.valore} · ${riquadro.testo}` : `${minFinalPct}–${maxFinalPct}%`}
             cls={isOHKO || hasOHKOChance ? riquadro.cls : ''} />
-          {recoilInfo && <Riga etichetta={t('report.recoil', { nome: formatPokeName(atk.key) })} valore={recoilInfo} cls="text-orange-400" />}
+          <RigaContraccolpo atk={atk} move={move} result={result} />
         </div>
       </div>
 
@@ -734,7 +721,7 @@ export function CumulativePanel({ entries }) {
     // Il fine turno è del difensore, una volta sola; la trappola di una delle due mosse basta.
     const divisori = [primo, secondo].map(l => divisoreTrappola(l.active.move, l.entry.atk.item)).filter(Boolean)
     const trappola = divisori.length ? Math.min(...divisori) : 0
-    const { eotNet } = calcEOT(def, defHP, campo.weather, pokemonData[def.key]?.type || [], trappola)
+    const { eotNet } = calcEOT(def, defHP, campo.weather, pokemonData[def.key]?.type || [], trappola, campo.terrain)
     const opz = { ps: psIniziali, max: defHP, bacca, eotNet }
     const prob = ordine === null
       ? (koCombinato([r1, r2], opz) + koCombinato([r2, r1], opz)) / 2
@@ -821,9 +808,11 @@ export function CumulativePanel({ entries }) {
             <div className="grid grid-cols-2 gap-2">
               {moves.map(({ move: mv, result: res }) => (
                 <MossaCard key={mv} move={mv} result={res} attiva={mv === active?.move} onClick={() => scegli(chiaveVoce(entry), mv)}
-                  certo={verdettoTurno(res, { atk: entry.atk, def, move: mv, weather: buildField(campo, entry.dir).weather }).stato === 'certo'} />
+                  certo={verdettoTurno(res, { atk: entry.atk, def, move: mv, weather: campo.weather, terrain: campo.terrain }).stato === 'certo'} />
               ))}
             </div>
+            {/* shortcut: ogni attaccante è tagliato sui PS di partenza, non su quelli lasciati dall'altro. */}
+            {active && <RigaContraccolpo atk={entry.atk} move={active.move} result={active.result} />}
           </div>
         )
       })}
@@ -885,7 +874,7 @@ export function FasciaDettaglio({ selection, onApri, rif }) {
   const { t } = useTranslation()
   const [voce, seconda] = useVociVive(selection)
   const { field, fallite, defaultMove } = useMosseCalcolate(voce)
-  const ko = defaultMove && verdettoTurno(defaultMove.result, { atk: voce.atk, def: voce.def, move: defaultMove.move, weather: field.weather })
+  const ko = defaultMove && verdettoTurno(defaultMove.result, { atk: voce.atk, def: voce.def, move: defaultMove.move, weather: field.weather, terrain: field.terrain })
   // Senza KO in un colpo, l'esito del riquadro (mockup: «Garantito 2HKO», «2HKO Possibile 37%»).
   const riquadro = defaultMove && ko.stato === 'no' ? riquadroKO(esitoKO(voce.atk, voce.def, defaultMove.move, defaultMove.result, field, t), t) : null
   return (

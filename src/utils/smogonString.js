@@ -248,7 +248,7 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
   // una volta (vedi la nota qui sotto sui due cicli).
   const colpi2 = result.colpi ?? 1
   const rollsFiglio2 = result.rollsFiglio ?? null
-  const { voci, eotNet, eotAlTurno } = calcEOT(def, defHP2, field.weather, defTypes2, divisoreTrappola(move, atk.item))
+  const { voci, eotNet, eotAlTurno } = calcEOT(def, defHP2, field.weather, defTypes2, divisoreTrappola(move, atk.item), field.terrain)
 
   // Prima qui c'erano due cicli quasi identici che rifacevano a mano il lavoro
   // di findBestNHKO (§2.6): due implementazioni della stessa cosa, libere di
@@ -277,6 +277,7 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
     const condStr2 = voci.map((v) => {
       if (v.chiave === 'sand')      return 'sandstorm damage'
       if (v.chiave === 'leftovers') return 'Leftovers recovery'
+      if (v.chiave === 'grassy')    return 'Grassy Terrain recovery'
       if (v.chiave === 'trap')      return 'trap damage'
       if (DA_STATO[v.chiave])       return DA_STATO[v.chiave]
       // `_tc` con i trattini gia' tolti: «ice-body» → «Ice Body», che e' come

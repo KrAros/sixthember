@@ -1607,7 +1607,14 @@
 		"power": 50,
 		"priority": 0,
 		"contact": true,
-		"accuracy": 101
+		"accuracy": 101,
+		"recoil": {
+			"type": "maxhp",
+			"fraction": [
+				1,
+				4
+			]
+		}
 	},
 	"sketch": {
 		"num": "166",
@@ -4349,7 +4356,14 @@
 		"power": 120,
 		"priority": 0,
 		"contact": true,
-		"rinculo": true
+		"rinculo": true,
+		"recoil": {
+			"type": "damage",
+			"fraction": [
+				1,
+				3
+			]
+		}
 	},
 	"aqua jet": {
 		"num": "453",
@@ -5211,7 +5225,14 @@
 		"power": 120,
 		"priority": 0,
 		"contact": true,
-		"rinculo": true
+		"rinculo": true,
+		"recoil": {
+			"type": "damage",
+			"fraction": [
+				1,
+				4
+			]
+		}
 	},
 	"gear grind": {
 		"num": "544",

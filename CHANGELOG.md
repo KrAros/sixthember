@@ -14,6 +14,13 @@ Il progetto segue il [versionamento semantico](https://semver.org/lang/it/).
 Fino alla **1.0.0** l'app è in beta: i numeri che produce sono verificati
 contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
+## 0.12.0 — 16 dicembre 2026
+
+### Analisi del turno
+- Col Campo Erboso chi tocca terra recupera 1/16 dei PS a fine turno, e il KO ne tiene conto ovunque: qualche «2HKO» diventa «3HKO»
+- Il contraccolpo è in PS e percentuale, anche con due attaccanti; prima Wood Hammer, Head Charge e Struggle non lo mostravano
+- Per High Jump Kick, Jump Kick, Axe Kick e Supercell Slam c'è la riga «Se manca»
+
 ## 0.11.0 — 16 dicembre 2026
 
 ### Novità nell’app

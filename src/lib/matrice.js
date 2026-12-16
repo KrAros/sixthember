@@ -135,7 +135,7 @@ export function calcolaCella(atkSlot, defSlot, level, field, fieldReversed) {
   ) ?? null
 
   const ko = (mossa, atk, def, f) => mossa
-    ? verdettoTurno(mossa.result, { atk, def, move: mossa.move, weather: f.weather })
+    ? verdettoTurno(mossa.result, { atk, def, move: mossa.move, weather: f.weather, terrain: f.terrain })
     : { stato: 'no', probabilita: 0 }
   const ko1 = ko(migliore1, atkSlot, defSlot, field)
   const ko2 = ko(migliore2, defSlot, atkSlot, fieldReversed)

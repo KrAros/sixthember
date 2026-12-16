@@ -17,6 +17,7 @@ import {
   DANNO_FINE_TURNO_PER_STATO, TETTO_IRIDE,
 } from './rules.js'
 import { normalizeAbilityKey, ABILITY_EFFECTS } from '../data/abilityEffects.js'
+import { ITEM_EFFECTS } from '../data/itemEffects.js'
 
 // ── Costanti ──────────────────────────────────────────────────────────────────
 
@@ -69,6 +70,31 @@ const SAND_IMMUNE_TYPES = new Set([TYPES.ROCK, TYPES.STEEL, TYPES.GROUND])
 const SAND_IMMUNE_ABILITIES = new Set([
   'sand-force', 'sand-rush', 'sand-veil', 'magic-guard', 'overcoat',
 ])
+
+/**
+ * `levitate` NON è più confrontato per nome.
+ *
+ * Il flag `levitate` di ABILITY_EFFECTS ce l'hanno due abilità: Levitate e
+ * Rapidascesa (`eelevate`), che in Champions immunizza alle mosse Terra
+ * esattamente allo stesso modo. Con il confronto per chiave, la seconda non
+ * sarebbe stata immune — e il numero mostrato sarebbe stato un danno pieno
+ * invece di zero, cioè l'errore nella direzione peggiore.
+ */
+export function isGrounded(pokeData, abilEffect, itemEffect) {
+  if (pokeData.type.includes(TYPES.FLYING)) return false
+  if (abilEffect?.levitate) return false
+  // Il Palloncino (`nonAncorato`). Nel riferimento è un termine della stessa
+  // congiunzione — `mon.item != "Air Balloon" && !Levitate && !Flying` — quindi
+  // l'ordine fra i tre non conta: basta che uno sia vero perché non tocchi
+  // terra. Lo strumento arriva già passato al vaglio di Klutz, che lo annulla.
+  //
+  // I DUE TERMINI CHE MANCANO, dichiarati: `field.isGravity` e `field.isIngrain`
+  // non esistono nel nostro campo, e l'Ferroball — che nel riferimento ANCORA
+  // chi lo tiene, vincendo su Volante e Levitate — non ha un campo suo. È il
+  // motivo per cui porta ancora il segnalino «non calcolata».
+  if (itemEffect?.nonAncorato) return false
+  return true
+}
 
 /**
  * Restituisce true se il difensore è immune al danno da tempesta di sabbia.
@@ -270,7 +296,7 @@ export function divisoreTrappola(move, strumentoAttaccante) {
  *   eotNet: number,
  * }}
  */
-export function calcEOT(def, defHP, weather, defTypes = [], trappola = 0) {
+export function calcEOT(def, defHP, weather, defTypes = [], trappola = 0, terreno = null) {
   // Un solo nome per un solo meteo. Prima qui c'era `w === 'sand' || w ===
   // 'sandstorm'`, cioè la terza delle quattro liste di sinonimi sparse per il
   // progetto — e ognuna ne conosceva un pezzo diverso.
@@ -292,6 +318,10 @@ export function calcEOT(def, defHP, weather, defTypes = [], trappola = 0) {
   const voci = []
   if (sandDmgHP > 0) voci.push({ chiave: 'sand', hp: -sandDmgHP, abilita: false })
   voci.push(...daAbilita.filter(v => v.tipo === 'meteo'))
+  // Campo Erboso: 1/16 a chi tocca terra, prima degli Avanzi.
+  const aTerra = isGrounded({ type: defTypes },
+    ABILITY_EFFECTS[normalizeAbilityKey(def.ability || '')], ITEM_EFFECTS[def.item])
+  if (terreno === 'grassy' && aTerra) voci.push({ chiave: 'grassy', hp: Math.floor(defHP / 16), abilita: false })
   if (leftoversHP > 0) voci.push({ chiave: 'leftovers', hp: leftoversHP, abilita: false })
   voci.push(...daStato)
   voci.push(...daAbilita.filter(v => v.tipo === 'stato'))
@@ -376,6 +406,30 @@ export function contraccolpoDaMostrare(recoil, abilita) {
   if (!recoil) return false
   if (recoil.type !== 'damage') return true
   return ABILITY_EFFECTS[normalizeAbilityKey(abilita)]?.annullaContraccolpo !== true
+}
+
+/**
+ * I PS che chi attacca si toglie da solo con questa mossa, o `null`.
+ * `colpo`: sul danno inflitto (mai oltre i PS del bersaglio) o sui PS massimi.
+ * `mancato`: le mosse che fanno male solo se mancano (`rinculo` senza `recoil`).
+ */
+export function contraccolpo(mossa, { abilita, rolls, psBersaglio, psAttaccante }) {
+  const recoil = mossa?.recoil
+  let tipo = 'colpo'
+  let min, max
+  if (!recoil) {
+    if (!mossa?.rinculo || ABILITY_EFFECTS[normalizeAbilityKey(abilita || '')]?.annullaDannoDaStato) return null
+    tipo = 'mancato'
+    min = max = Math.floor(psAttaccante / 2)
+  } else {
+    if (!contraccolpoDaMostrare(recoil, abilita)) return null
+    const [num, den] = recoil.fraction
+    const quota = (ps) => Math.floor(ps * num / den)
+    min = quota(recoil.type === 'damage' ? Math.min(rolls[0], psBersaglio) : psAttaccante)
+    max = quota(recoil.type === 'damage' ? Math.min(rolls[rolls.length - 1], psBersaglio) : psAttaccante)
+  }
+  const pct = (ps) => Math.round(ps * 1000 / psAttaccante) / 10
+  return { tipo, min, max, minPct: pct(min), maxPct: pct(max) }
 }
 
 // ── KO Chance ─────────────────────────────────────────────────────────────────
@@ -799,9 +853,9 @@ export function verdettoKO(risultato, psResidui = undefined, { eotNet = 0, bacca
  * Il verdetto del primo turno con il suo fine turno. È la sola strada di matrice,
  * pannello e fascia: se ne nascesse una seconda, direbbero due numeri diversi.
  */
-export function verdettoTurno(risultato, { atk, def, move, weather }) {
+export function verdettoTurno(risultato, { atk, def, move, weather, terrain }) {
   if (!risultato || risultato.immune) return verdettoKO(risultato)
-  const { eotNet } = calcEOT(def, risultato.defHP, weather, pokemonData[def.key]?.type || [], divisoreTrappola(move, atk?.item))
+  const { eotNet } = calcEOT(def, risultato.defHP, weather, pokemonData[def.key]?.type || [], divisoreTrappola(move, atk?.item), terrain)
   return verdettoKO(risultato, undefined, { eotNet, bacca: def.item === 'sitrus berry' })
 }
 
