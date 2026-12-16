@@ -68,10 +68,11 @@ const DIST = path.join(RADICE, 'dist')
  * (Intimidate → Defiant, Competitive, Rattled) nella tabella delle statistiche
  * costano circa 0,2 kB. Poi a 213 (15/12/2026), sempre su sua decisione: le
  * traduzioni di «Segnala un problema» e il pulsante nel footer (la finestra è
- * già in un chunk a parte) sforavano di 0,27 kB. Se si sfora ancora, prima di
- * alzarla di nuovo si sposta il catalogo flag in un chunk caricato su richiesta.
+ * già in un chunk a parte) sforavano di 0,27 kB. Poi a 215 (16/12/2026), su sua
+ * decisione: il controllo di apertura di «Novità» sforava di 0,95 kB. Il catalogo
+ * flag in un chunk a parte resta la prossima mossa se si sfora ancora.
  */
-export const SOGLIA_KB = 213
+export const SOGLIA_KB = 215
 
 /**
  * I file JS che `index.html` fa scaricare subito: il modulo d'ingresso e i

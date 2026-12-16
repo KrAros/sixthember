@@ -14,7 +14,10 @@ Il progetto segue il [versionamento semantico](https://semver.org/lang/it/).
 Fino alla **1.0.0** l'app è in beta: i numeri che produce sono verificati
 contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
-## Non ancora rilasciato
+## 0.11.0 — 16 dicembre 2026
+
+### Novità nell’app
+- Il numero di versione nel footer apre «Novità»; a ogni versione nuova la finestra si apre da sola, una volta, a chi ha già usato l’app
 
 ### Link di condivisione più corto
 - Il link «Condividi» è circa la metà di prima (12 Pokémon: da 2437 a 1055 caratteri), quindi sta anche nelle email; i link vecchi continuano ad aprirsi

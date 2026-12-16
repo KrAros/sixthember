@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ErrorBoundary from './ErrorBoundary'
 import { DISCORD_URL } from '../lib/segnalazione.js'
+import { daAprire, segnaVista } from '../lib/novitaVista.js'
+import useCalcStore from '../store/useCalcStore.js'
 const IconGitHub = () => (
   <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
     <path fillRule="evenodd" clipRule="evenodd"
@@ -37,10 +39,15 @@ const IconDiscord = () => (
 )
 
 const FinestraSegnala = lazy(() => import('./FinestraSegnala.jsx'))
+const FinestraNovita = lazy(() => import('./FinestraNovita.jsx'))
 
 export default function Footer() {
   const { t } = useTranslation()
   const [aperta, setAperta] = useState(false)
+  // Si decide al primo render e si segna subito: ricaricando non si riapre. Segna anche la prima visita.
+  const [inAttesa] = useState(() => !!useCalcStore.getState().linkInAttesa)
+  const [novita, setNovita] = useState(() => daAprire(__APP_VERSION__, inAttesa))
+  useEffect(() => { if (!inAttesa) segnaVista(__APP_VERSION__) }, [inAttesa])
   return (
     // Come il footer del mockup A-v2: una riga di testo 12 px terziario, fondo
     // trasparente, linea sottile sopra. Il contenuto resta quello di prima
@@ -54,7 +61,14 @@ export default function Footer() {
             diventati due numeri diversi. «beta» è una parola per chi
             legge — per la semantica delle versioni qualunque 0.x è già
             pre-1.0. Diventerà 1.0.0 il giorno del lancio. */}
-        <span className="whitespace-nowrap">The Sixth Ember · v{__APP_VERSION__} beta</span>
+        <span className="whitespace-nowrap">
+          The Sixth Ember ·{' '}
+          <button type="button" onClick={() => setNovita(true)}
+            aria-label={`v${__APP_VERSION__} beta — ${t('novita.titolo')}`}
+            className="underline underline-offset-2 hover:text-gray-100 transition-colors">
+            {`v${__APP_VERSION__} beta`}
+          </button>
+        </span>
         {'\u00a0· '}
         {/* Era scritto in inglese dentro il JSX: l'ultima stringa
             d'interfaccia che non passava da i18next, e un utente italiano la
@@ -95,6 +109,13 @@ export default function Footer() {
         <ErrorBoundary>
         <Suspense fallback={null}>
           <FinestraSegnala onChiudi={() => setAperta(false)} />
+        </Suspense>
+        </ErrorBoundary>
+      )}
+      {novita && (
+        <ErrorBoundary>
+        <Suspense fallback={null}>
+          <FinestraNovita onChiudi={() => setNovita(false)} />
         </Suspense>
         </ErrorBoundary>
       )}

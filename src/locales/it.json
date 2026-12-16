@@ -151,6 +151,9 @@
     "spiegazioneItem": "questo strumento non entra nel danno mostrato",
     "spiegazioneMossa": "questa mossa non entra nel danno mostrato: la tabella segna «~»"
   },
+  "novita": {
+    "titolo": "Novità"
+  },
   "segnala": {
     "titolo": "Segnala un problema",
     "nota": "Cosa è successo? (facoltativo)",
