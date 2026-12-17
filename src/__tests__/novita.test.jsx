@@ -20,6 +20,12 @@ describe('novità', () => {
     expect(readFileSync('CHANGELOG.md', 'utf8')).toMatch(new RegExp(`^## ${v} — `, 'm'))
   })
 
+  it('novita.json tiene solo le ultime due versioni: a ogni release si toglie la più vecchia', () => {
+    // La finestra ne mostra una sola e il test sopra ne usa la seconda: le altre sono peso morto nel bundle
+    // (con la 0.12.1 il margine era sceso a -0,14 kB). Il CHANGELOG le conserva.
+    expect(novita.length).toBeLessThanOrEqual(2)
+  })
+
   it('ogni voce è in italiano e in inglese', () => {
     for (const { voci } of novita) for (const voce of voci) for (const l of ['it', 'en']) {
       expect(voce[l].titolo).toBeTruthy()
