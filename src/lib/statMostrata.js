@@ -404,5 +404,3 @@ export function statMostrata(slot, statIdx, contesto = {}) {
 
 /** Le cinque chiavi di boost, riesportate per chi disegna la colonna. */
 export { CHIAVI_BOOST }
-
-/** Gli indici delle cinque statistiche che hanno uno stadio. */
