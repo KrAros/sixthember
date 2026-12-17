@@ -275,11 +275,13 @@ const ALIAS_MOSSE = {
 
 export function findMoveKey(name) {
   if (!name) return null
-  const slug = String(name).trim().toLowerCase()
-  if (movesData[slug]) return slug
-  const spaced = slug.replace(/-/g, ' ')
-  if (movesData[spaced]) return spaced
-  return ALIAS_MOSSE[spaced] ?? null
+  // L'apostrofo curvo (’) dei testi incollati vale quello dritto; nei dati alcune chiavi lo
+  // tengono («king's shield») e altre no («natures madness»): si prova prima con e poi senza.
+  const slug = String(name).trim().toLowerCase().replace(/’/g, "'")
+  for (const c of [slug, slug.replace(/-/g, ' '), slug.replace(/'/g, ''), slug.replace(/'/g, '').replace(/-/g, ' ')]) {
+    if (movesData[c]) return c
+  }
+  return ALIAS_MOSSE[slug.replace(/-/g, ' ')] ?? null
 }
 
 function findItemKey(name) {
@@ -288,9 +290,9 @@ function findItemKey(name) {
 }
 
 // `abilities.json` usa lo spazio, lo store il trattino: si confronta normalizzando entrambi.
-function findAbilityKey(name) {
-  const slug = normalizeAbilityKey(name.trim())
-  return Object.keys(abilitiesData).find(k => normalizeAbilityKey(k) === slug) ?? null
+export function findAbilityKey(name) {
+  const slug = normalizeAbilityKey(name.trim().replace(/['’]/g, ''))
+  return Object.keys(abilitiesData).find(k => normalizeAbilityKey(k.replace(/['’]/g, '')) === slug) ?? null
 }
 
 // ─── Parser ───────────────────────────────────────────────────────────────────

@@ -14,6 +14,16 @@ Il progetto segue il [versionamento semantico](https://semver.org/lang/it/).
 Fino alla **1.0.0** l'app è in beta: i numeri che produce sono verificati
 contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
+## 0.12.1 — 17 dicembre 2026
+
+### Correzioni
+- Le levette delle abilità (Intimidate e simili) restano accese dopo aver ricaricato la pagina
+- Caricando una squadra dalla Libreria, un'abilità impossibile per la specie viene corretta
+- Se il browser non riesce a salvare (memoria piena o bloccata), l'app lo dice invece di scrivere «Squadra salvata»
+- L'import da Showdown riconosce `Dragon's Maw`, `Mind's Eye` e `Nature's Madness`, anche con l'apostrofo curvo
+- La schermata di errore segue la lingua scelta
+- «Novità» mostra solo la versione nuova e non si segna come vista finché non è comparsa
+
 ## 0.12.0 — 16 dicembre 2026
 
 ### Analisi del turno
