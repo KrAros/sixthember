@@ -1,5 +1,31 @@
 [
   {
+    "versione": "0.12.2",
+    "data": "2026-12",
+    "voci": [
+      {
+        "it": {
+          "titolo": "La tendina dei set dice il vero",
+          "testo": "Dopo un import con altri SP, il menu non mostra più il set di prima: se gli SP sono diversi il set non è più quello."
+        },
+        "en": {
+          "titolo": "The set menu tells the truth",
+          "testo": "After an import with different SPs the menu no longer shows the previous set: different SPs mean it isn't that set any more."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Dalla 0.12.1",
+          "testo": "Levette delle abilità che restano, salvataggio onesto e import più preciso."
+        },
+        "en": {
+          "titolo": "Since 0.12.1",
+          "testo": "Ability toggles that stick, honest saving and a more accurate import."
+        }
+      }
+    ]
+  },
+  {
     "versione": "0.12.1",
     "data": "2026-12",
     "voci": [
@@ -41,42 +67,6 @@
         "en": {
           "titolo": "Since 0.12.0",
           "testo": "Grassy Terrain and recoil in HP are in the turn breakdown."
-        }
-      }
-    ]
-  },
-  {
-    "versione": "0.12.0",
-    "data": "2026-12",
-    "voci": [
-      {
-        "it": {
-          "titolo": "Campo Erboso a fine turno",
-          "testo": "Chi tocca terra recupera PS: l'analisi del turno lo mostra e il KO ne tiene conto."
-        },
-        "en": {
-          "titolo": "Grassy Terrain at end of turn",
-          "testo": "Grounded Pokémon recover HP: the turn breakdown shows it and KO odds include it."
-        }
-      },
-      {
-        "it": {
-          "titolo": "Contraccolpo in PS",
-          "testo": "Mazzuolegno, Ricciolata e Scontro lo mostrano; compare anche con due attaccanti."
-        },
-        "en": {
-          "titolo": "Recoil in HP",
-          "testo": "Wood Hammer, Head Charge and Struggle now show it, including with two attackers."
-        }
-      },
-      {
-        "it": {
-          "titolo": "Se la mossa manca",
-          "testo": "Per Calcinvolo e simili vedi quanti PS perde chi attacca."
-        },
-        "en": {
-          "titolo": "If the move misses",
-          "testo": "For High Jump Kick and similar moves you see how much HP the attacker loses."
         }
       }
     ]

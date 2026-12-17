@@ -51,9 +51,8 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
   // reale dello store, anche dopo import da nomi o caricamento da URL.
   //
   // PRIORITÀ: meta preset > custom set > '__blank__'
-  // Il confronto usa item + ability + nature come firma del set (le mosse
-  // possono avere ordine diverso, ma item+ability+nature sono sufficienti
-  // per distinguere i preset meta comuni).
+  // Il confronto usa item + ability + nature + SP come firma del set (le mosse
+  // possono avere ordine diverso e non contano): vedi `lib/scegliPreset.js`.
   const [manualSelected, setManualSelected] = useState({})
 
 
