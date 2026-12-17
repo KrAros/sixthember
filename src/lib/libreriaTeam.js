@@ -14,10 +14,14 @@ export function loadSavedTeams() {
   }
 }
 
+/** `true` se scritto, `false` se il disco è pieno o bloccato: chi chiama lo dice all'utente. */
 export function persistSavedTeams(teams) {
   try {
     localStorage.setItem(LS_SAVED_TEAMS, JSON.stringify(teams))
-  } catch { /* storage pieno */ }
+    return true
+  } catch {
+    return false
+  }
 }
 
 /** Aggiunge una squadra: `{ squadre }` se salvata, `{ errore: chiaveI18n }` se no. */
@@ -29,6 +33,6 @@ export function salvaSquadra(slots, name) {
   if (salvate.some(s => s.name?.toLowerCase() === trimmed.toLowerCase())) return { errore: 'ui.team_library_name_taken' }
   if (salvate.length >= MAX_SAVED_TEAMS) return { errore: 'ui.team_library_limit' }
   const squadre = [...salvate, { id: Date.now().toString(), name: trimmed, slots, savedAt: new Date().toISOString() }]
-  persistSavedTeams(squadre)
+  if (!persistSavedTeams(squadre)) return { errore: 'ui.storage_error' }
   return { squadre }
 }

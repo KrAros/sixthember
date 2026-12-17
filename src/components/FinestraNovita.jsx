@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
 // Copyright (C) 2026 KrAros
 
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import FinestraModale from './FinestraModale'
 import novita from '../data/novita.json'
+import { segnaVista } from '../lib/novitaVista.js'
 
 export default function FinestraNovita({ onChiudi }) {
   const { t, i18n } = useTranslation()
   const lingua = i18n.language.startsWith('it') ? 'it' : 'en'
+  // Si segna vista solo quando la finestra è davvero comparsa: se il file non arriva, riappare al prossimo avvio.
+  useEffect(() => { segnaVista(__APP_VERSION__) }, [])
   const mese = new Intl.DateTimeFormat(lingua, { month: 'long', year: 'numeric' })
   return (
     <FinestraModale nome={t('novita.titolo')} onChiudi={onChiudi} inBasso>
@@ -18,7 +22,8 @@ export default function FinestraNovita({ onChiudi }) {
       </div>
       {/* `tabIndex`: l'elenco scorre anche da tastiera. */}
       <div tabIndex={0} className="overflow-y-auto p-4 text-[13px]">
-        {novita.map(({ versione, data, voci }) => (
+        {/* Solo la versione nuova: le precedenti restano nel file e nel CHANGELOG. */}
+        {novita.slice(0, 1).map(({ versione, data, voci }) => (
           <section key={versione} className="mb-4 last:mb-0">
             <h2 className="mb-3 font-semibold text-gray-100">
               {versione} beta{' '}

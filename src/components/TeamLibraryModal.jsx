@@ -61,8 +61,8 @@ export default function TeamLibraryModal({ onClose, setTeam, team }) {
 
   function elimina() {
     const updated = savedTeams.filter(s => s.id !== daEliminare.id)
-    setSavedTeams(updated)
-    persistSavedTeams(updated)
+    if (persistSavedTeams(updated)) setSavedTeams(updated)
+    else mostraAvviso(t('ui.storage_error'))
     setDaEliminare(null)
     // Il bottone che aveva il focus sparisce con la scheda: si torna sulla ✕, così Esc funziona ancora.
     requestAnimationFrame(() => chiudi.current?.focus())

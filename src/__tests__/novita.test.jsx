@@ -27,9 +27,9 @@ describe('novità', () => {
     }
   })
 
-  it('la finestra mostra versione, mese e voci del calcolatore', () => {
+  it('la finestra mostra solo l’ultima versione, con mese e voci del calcolatore', () => {
     const h = renderToStaticMarkup(<FinestraNovita onChiudi={() => {}} />)
-    for (const testo of ['Novità', '0.11.0 beta', 'dicembre 2026', 'Segnala un problema']) expect(h).toContain(testo)
-    for (const testo of ['Cloudflare', 'Conteggio', 'Apertura più veloce']) expect(h).not.toContain(testo)
+    for (const testo of ['Novità', `${novita[0].versione} beta`, 'dicembre 2026', novita[0].voci[0].it.titolo]) expect(h).toContain(testo)
+    for (const testo of ['Cloudflare', 'Conteggio', 'Apertura più veloce', `${novita[1].versione} beta`, novita[1].voci[0].it.titolo]) expect(h).not.toContain(testo)
   })
 })

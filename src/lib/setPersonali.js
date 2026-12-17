@@ -14,8 +14,12 @@ export function loadCustomSets() {
   } catch { return {} }
 }
 
+/** `true` se scritto, `false` se il disco è pieno o bloccato: chi chiama lo dice all'utente. */
 export function saveCustomSets(all) {
   try {
     localStorage.setItem(LS_CUSTOM_SETS, JSON.stringify(all))
-  } catch { /* storage pieno */ }
+    return true
+  } catch {
+    return false
+  }
 }

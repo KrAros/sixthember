@@ -80,7 +80,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
       moves:   currentSlot?.moves   ?? [null,null,null,null],
     }
     all[slug] = [...(all[slug] || []), entry]
-    saveCustomSets(all)
+    if (!saveCustomSets(all)) { setSaveError(t('ui.storage_error')); return }
     const updated = all[slug]
     setSets(updated)
     setSaveName('')
@@ -91,7 +91,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
   function elimina() {
     const all = loadCustomSets()
     all[slug] = (all[slug] || []).filter(s => s.id !== daEliminare.id)
-    saveCustomSets(all)
+    if (!saveCustomSets(all)) { mostraAvviso(t('ui.storage_error')); setDaEliminare(null); return }
     const updated = all[slug]
     setSets(updated)
     setDaEliminare(null)

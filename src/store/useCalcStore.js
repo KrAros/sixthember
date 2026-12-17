@@ -522,7 +522,7 @@ const campoIniziale = {
 // Riceve lo stato corrente, il team da modificare ('team1'/'team2'), l'indice
 // dello slot e un oggetto patch (es. { nature: 'adamant' }).
 // Restituisce il frammento di stato da passare a set() di Zustand.
-// Non va usato per setPokemon, che azzera tutto lo slot anziché fare un merge.
+// Per azzerare lo slot (setPokemon) si passa una patch con tutti i campi: `emptyPokemon()`.
 function updateSlot(state, team, index, patch) {
   const t = [...state[team]]
   t[index] = { ...t[index], ...patch }
@@ -607,15 +607,7 @@ const useCalcStore = create((set) => ({
   // Ogni setter che modifica i team chiama saveToLocalStorage dopo l'update.
 
   setPokemon: (team, index, key) =>
-    set((s) => {
-      const t = [...s[team]]
-      t[index] = { ...emptyPokemon(), key }
-      const next = { [team]: t }
-      const t1 = team === 'team1' ? t : s.team1
-      const t2 = team === 'team2' ? t : s.team2
-      saveToLocalStorage(t1, t2)
-      return next
-    }),
+    set((s) => updateSlot(s, team, index, { ...emptyPokemon(), key })),
 
   // Base ↔ Mega: il resto dello slot (mosse, SP, natura, boost) resta.
   cambiaForma: (team, index) =>
@@ -626,15 +618,9 @@ const useCalcStore = create((set) => ({
 
   setMove: (team, pokeIndex, moveIndex, move) =>
     set((s) => {
-      const t = [...s[team]]
-      const moves = [...t[pokeIndex].moves]
+      const moves = [...s[team][pokeIndex].moves]
       moves[moveIndex] = move
-      t[pokeIndex] = { ...t[pokeIndex], moves }
-      const next = { [team]: t }
-      const t1 = team === 'team1' ? t : s.team1
-      const t2 = team === 'team2' ? t : s.team2
-      saveToLocalStorage(t1, t2)
-      return next
+      return updateSlot(s, team, pokeIndex, { moves })
     }),
 
   setStatus: (team, index, status) =>
@@ -677,15 +663,8 @@ const useCalcStore = create((set) => ({
     set((s) => updateSlot(s, team, index, { ability, abilityFlags: { ...DEFAULT_ABILITY_FLAGS } })),
 
   setAbilityFlag: (team, index, flagName, value) =>
-    set((s) => {
-      const t = [...s[team]]
-      t[index] = {
-        ...t[index],
-        abilityFlags: { ...t[index].abilityFlags, [flagName]: value },
-      }
-      // I flag non vengono salvati su localStorage (sono stato effimero di battaglia)
-      return { [team]: t }
-    }),
+    // Le levette si salvano con lo slot: ricaricando restano come le hai messe.
+    set((s) => updateSlot(s, team, index, { abilityFlags: { ...s[team][index].abilityFlags, [flagName]: value } })),
 
   setLastRespectsKOs: (team, index, kos) =>
     set((s) => updateSlot(s, team, index, { lastRespectsKOs: Math.min(3, Math.max(0, kos)) })),
@@ -700,7 +679,8 @@ const useCalcStore = create((set) => ({
   // ma forniamo anche un setter bulk per comodità futura.
   setTeam: (teamKey, slots) =>
     set((s) => {
-      const t = slots.map(slot => slot ? { ...emptyPokemon(), ...slot } : emptyPokemon())
+      // Come al caricamento da disco: un'abilità non della specie si riallinea (Libreria, import).
+      const t = slots.map(slot => slotConAbilitaValida(slot ? { ...emptyPokemon(), ...slot } : emptyPokemon()))
       const t1 = teamKey === 'team1' ? t : s.team1
       const t2 = teamKey === 'team2' ? t : s.team2
       saveToLocalStorage(t1, t2)

@@ -44,10 +44,11 @@ const FinestraNovita = lazy(() => import('./FinestraNovita.jsx'))
 export default function Footer() {
   const { t } = useTranslation()
   const [aperta, setAperta] = useState(false)
-  // Si decide al primo render e si segna subito: ricaricando non si riapre. Segna anche la prima visita.
+  // Si decide al primo render. Se la finestra non si apre da sola (prima visita) si segna subito;
+  // se si apre, la segna lei quando compare (`FinestraNovita`), così un file non arrivato non la brucia.
   const [inAttesa] = useState(() => !!useCalcStore.getState().linkInAttesa)
   const [novita, setNovita] = useState(() => daAprire(__APP_VERSION__, inAttesa))
-  useEffect(() => { if (!inAttesa) segnaVista(__APP_VERSION__) }, [inAttesa])
+  useEffect(() => { if (!inAttesa && !novita) segnaVista(__APP_VERSION__) }, [inAttesa, novita])
   return (
     // Come il footer del mockup A-v2: una riga di testo 12 px terziario, fondo
     // trasparente, linea sottile sopra. Il contenuto resta quello di prima
