@@ -107,15 +107,16 @@ describe('set che la regola larga non separa', () => {
     }
   })
 
-  it('la regola larga sopravvive: uno slot fatto a mano si riconosce lo stesso', () => {
-    // Il motivo per cui il confronto non è stato semplicemente stretto: chi
-    // costruisce la squadra a mano con SP suoi deve continuare a vedere il set
-    // riconosciuto, altrimenti la tendina direbbe «nessuno» a chiunque cambi
-    // un SP.
+  it('gli SP fanno parte del set; le mosse no (Simone, 17/12/2026)', () => {
+    // Prima la regola era larga apposta: chi cambiava un SP vedeva il set
+    // riconosciuto lo stesso. Dopo un import con una spread diversa la tendina
+    // diceva però il set di prima: ora la spread deve coincidere.
     const [slug, a] = coppieAmbigue()[0]
-    const aMano = { ...slotDa(a), sps: [10, 0, 10, 0, 10, 10] }
-    expect(scegliCorrispondente(PRESETS_BY_SLUG[slug], aMano), 'nessuna corrispondenza larga')
-      .toBeTruthy()
+    // SP presi dal set stesso e spostati di un punto: nessun set della specie può averli uguali per caso.
+    const altriSP = { ...slotDa(a), sps: a.sps.map((v, i) => (i === 0 ? v + 1 : v)) }
+    expect(scegliCorrispondente(PRESETS_BY_SLUG[slug], altriSP), 'SP diversi: non è più quel set').toBeUndefined()
+    const altreMosse = { ...slotDa(a), moves: ['protect', null, null, null] }
+    expect(scegliCorrispondente(PRESETS_BY_SLUG[slug], altreMosse), 'mosse diverse: è ancora quel set').toBeTruthy()
   })
 
   it('l\'ordine delle mosse non conta', () => {
@@ -127,12 +128,14 @@ describe('set che la regola larga non separa', () => {
 
   it('un solo candidato non paga nessun raffinamento', () => {
     // Il caso normale, che è la stragrande maggioranza: una specie con un set
-    // solo deve continuare a funzionare come sempre, SP diversi compresi.
+    // solo si riconosce come sempre, anche con mosse diverse; con SP diversi no.
     const soli = Object.values(PRESETS_BY_SLUG).filter(v => v.length === 1)
     expect(soli.length, 'nessuna specie con un set solo?').toBeGreaterThan(0)
     for (const [p] of soli) {
-      const aMano = { ...slotDa(p), sps: [1, 1, 1, 1, 1, 1], moves: ['protect'] }
+      const aMano = { ...slotDa(p), moves: ['protect'] }
       expect(scegliCorrispondente([p], aMano), `${p.slug} non si riconosce più`).toBe(p)
+      const altriSP = { ...slotDa(p), sps: (p.sps ?? [0, 0, 0, 0, 0, 0]).map((v, i) => (i === 0 ? v + 1 : v)) }
+      expect(scegliCorrispondente([p], altriSP), `${p.slug} si riconosce con altri SP`).toBeUndefined()
     }
   })
 

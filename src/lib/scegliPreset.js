@@ -17,9 +17,8 @@
 /**
  * ─── QUALE SET RISULTA SCELTO, QUANDO PIU' D'UNO COMBACIA ──────────────────
  *
- * Il confronto storico guarda strumento, abilita e natura: e' volutamente
- * largo, cosi' una squadra costruita a mano si riconosce lo stesso anche con
- * SP diversi da quelli del set meta.
+ * Il confronto storico guardava strumento, abilita e natura, largo apposta; dal
+ * 17/12/2026 vi si aggiungono gli SP (vedi sotto).
  *
  * Il prezzo e' che due set possono combaciare entrambi, e allora `find`
  * restituiva il primo: la tendina mostrava un'etichetta che mente su cosa c'e'
@@ -36,10 +35,11 @@
  * l'irraggiungibilita' — i due set si possono entrambi scegliere — ma non la
  * RICERCA, che e' dove il difetto stava davvero.
  *
- * Quindi: prima si cercano i candidati con la regola larga di sempre, e se ne
- * sono piu' d'uno si preferisce quello che combacia anche negli SP e nelle
- * mosse. Nessuna corrispondenza esatta -> si torna al primo, cioe' al
- * comportamento di prima.
+ * Quindi: si cercano i candidati (strumento, abilita', natura e, dal
+ * 17/12/2026, SP) e, se ne restano piu' d'uno, si preferisce quello che
+ * combacia anche nelle mosse. Nessuna corrispondenza nelle mosse -> il primo.
+ * (Allora il raffinamento era sugli SP e sulle mosse: gli SP sono passati nel
+ * filtro, restano le mosse a spareggio.)
  */
 const stessiSP = (a, b) =>
   Array.isArray(a) && Array.isArray(b) && a.length === b.length &&
@@ -55,13 +55,26 @@ const stesseMosse = (a, b) => {
   return x.length === y.length && x.every((m, i) => m === y[i])
 }
 
+/**
+ * ─── GLI SP FANNO PARTE DEL SET (Simone, 17/12/2026) ───────────────────────
+ *
+ * Il confronto largo (solo strumento, abilità, natura) faceva dire alla
+ * tendina il set di prima anche dopo un import con una spread diversa: stessa
+ * terna, SP altri, etichetta che mente su cosa c'è nello slot. Ora gli SP
+ * devono coincidere (un set senza SP vale zero, come lo applica la tendina);
+ * le mosse no, perché chi le riordina o ne cambia una ha ancora quel set.
+ */
+const zeri = [0, 0, 0, 0, 0, 0]
+
 export function scegliCorrispondente(presets, slot) {
   const candidati = presets.filter(p =>
-    p.item === slot.item &&
+    // Un set senza strumento ha `""` nei dati NCP e lo slot ha `null`: sono lo stesso «niente».
+    (p.item || null) === (slot.item || null) &&
     p.ability === slot.ability &&
-    p.nature?.toLowerCase() === slot.nature?.toLowerCase()
+    p.nature?.toLowerCase() === slot.nature?.toLowerCase() &&
+    stessiSP(p.sps ?? zeri, slot.sps ?? zeri)
   )
   if (candidati.length <= 1) return candidati[0]
-  return candidati.find(p => stessiSP(p.sps, slot.sps) && stesseMosse(p.moves, slot.moves))
-      ?? candidati[0]
+  // Gli SP coincidono già (filtro sopra): a spareggio restano le mosse.
+  return candidati.find(p => stesseMosse(p.moves, slot.moves)) ?? candidati[0]
 }

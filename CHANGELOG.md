@@ -14,6 +14,12 @@ Il progetto segue il [versionamento semantico](https://semver.org/lang/it/).
 Fino alla **1.0.0** l'app è in beta: i numeri che produce sono verificati
 contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
+## 0.12.2 — 17 dicembre 2026
+
+### Correzioni
+- La tendina dei set non mostra più il set di prima dopo un import con altri SP: gli SP fanno parte del set, quindi cambiandone anche uno la tendina torna su «Set vuoto» (prima restava il nome del set)
+- «Itemless Acrobatics» di Talonflame, e ogni set senza strumento, si riconosce anche dopo un import
+
 ## 0.12.1 — 17 dicembre 2026
 
 ### Correzioni
