@@ -14,6 +14,16 @@ Il progetto segue il [versionamento semantico](https://semver.org/lang/it/).
 Fino alla **1.0.0** l'app è in beta: i numeri che produce sono verificati
 contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
+## 0.13.0 — 18 dicembre 2026
+
+### Novità
+- Il popup delle mosse propone solo quelle che il Pokémon può imparare nel regolamento scelto
+- Una mossa non imparabile arrivata da un set, un link, una squadra salvata o un testo incollato viene tolta dal suo posto, con un avviso
+- La scelta della mossa è una finestra con categoria, tipo, potenza, precisione, priorità, segni (contatto, proiettile…) ed effetto, con ricerca e filtri
+
+### Correzioni
+- Annihilape «Sash Attacker» (M-B) non ha più Bruciapelo, che non può imparare
+
 ## 0.12.2 — 17 dicembre 2026
 
 ### Correzioni

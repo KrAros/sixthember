@@ -1,5 +1,31 @@
 [
   {
+    "versione": "0.13.0",
+    "data": "2026-12",
+    "voci": [
+      {
+        "it": {
+          "titolo": "Solo le mosse che può imparare",
+          "testo": "Ogni Pokémon propone le mosse del regolamento scelto. Una mossa che non può imparare viene tolta, con un avviso."
+        },
+        "en": {
+          "titolo": "Only the moves it can learn",
+          "testo": "Each Pokémon offers its moves for the chosen regulation. A move it can't learn is removed, with a notice."
+        }
+      },
+      {
+        "it": {
+          "titolo": "Nuova finestra delle mosse",
+          "testo": "Tutto l'elenco con categoria, tipo, potenza, precisione, priorità ed effetti; ricerca e filtri."
+        },
+        "en": {
+          "titolo": "New move window",
+          "testo": "The whole list with category, type, power, accuracy, priority and effects, plus search and filters."
+        }
+      }
+    ]
+  },
+  {
     "versione": "0.12.2",
     "data": "2026-12",
     "voci": [
@@ -21,52 +47,6 @@
         "en": {
           "titolo": "Since 0.12.1",
           "testo": "Ability toggles that stick, honest saving and a more accurate import."
-        }
-      }
-    ]
-  },
-  {
-    "versione": "0.12.1",
-    "data": "2026-12",
-    "voci": [
-      {
-        "it": {
-          "titolo": "Le levette delle abilità restano",
-          "testo": "Intimidate e le altre levette non si spengono più ricaricando la pagina."
-        },
-        "en": {
-          "titolo": "Ability toggles stick",
-          "testo": "Intimidate and the other toggles no longer reset when you reload the page."
-        }
-      },
-      {
-        "it": {
-          "titolo": "Salvataggio onesto",
-          "testo": "Se il browser non riesce a salvare, l'app te lo dice invece di scrivere «Squadra salvata»."
-        },
-        "en": {
-          "titolo": "Honest saving",
-          "testo": "If the browser can't save, the app says so instead of showing “Team saved”."
-        }
-      },
-      {
-        "it": {
-          "titolo": "Import più preciso",
-          "testo": "Dragon's Maw, Mind's Eye e Nature's Madness rientrano dall'import, e la Libreria corregge le abilità impossibili."
-        },
-        "en": {
-          "titolo": "More accurate import",
-          "testo": "Dragon's Maw, Mind's Eye and Nature's Madness now import, and the Library fixes impossible abilities."
-        }
-      },
-      {
-        "it": {
-          "titolo": "Dalla 0.12.0",
-          "testo": "Il Campo Erboso e il contraccolpo in PS sono nell'analisi del turno."
-        },
-        "en": {
-          "titolo": "Since 0.12.0",
-          "testo": "Grassy Terrain and recoil in HP are in the turn breakdown."
         }
       }
     ]

@@ -26,10 +26,11 @@ import Popup from './Popup.jsx'
  * `titolo`: intestazione del popup se diversa dal nome accessibile (lo stato: «Stato»). `tagMasc`: il tag della voce scelta al maschile.
  * `elencoLibero`: l'elenco non scorre da solo (lo stato, 6 voci: il popup scorre al massimo a 70vh).
  * `popupDestra`: il popup si allinea al bordo destro dell'ancora (lo stato); `larghezza`: massimo in px del popup (il set 320, gli altri 400).
+ * `finestra(chiudi)`: se c'è, al posto del popup si apre ciò che restituisce (la finestra delle mosse).
  * `apertoIniziale`: solo per i test SSR, che non possono cliccare: rendono il
  * popup già aperto per leggerne le voci.
  */
-export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '', sopra = false, valoreNodo = null, frecciaSempre = false, svuota = '', titolo = null, tagMasc = false, popupDestra = false, larghezza = 440, elencoLibero = false }) {
+export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '', sopra = false, valoreNodo = null, frecciaSempre = false, svuota = '', titolo = null, tagMasc = false, popupDestra = false, larghezza = 440, elencoLibero = false, finestra = null }) {
   const { t } = useTranslation()
   const [aperto, setAperto] = useState(apertoIniziale)
   const [query, setQuery] = useState('')
@@ -39,11 +40,11 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
   // Clic fuori dal chip+popup chiude. Il chip sta dentro `rif`: il suo stesso
   // clic non conta come «fuori», altrimenti chiudere e riaprire si annullano.
   useEffect(() => {
-    if (!aperto) return
+    if (!aperto || finestra) return // la finestra sta fuori da `rif` e si chiude da sé
     const fuori = (e) => { if (!rif.current?.contains(e.target)) setAperto(false) }
     document.addEventListener('pointerdown', fuori)
     return () => document.removeEventListener('pointerdown', fuori)
-  }, [aperto])
+  }, [aperto, finestra])
 
   const chiudi = () => { setAperto(false); setQuery(''); setEvidenziata(null) }
   const sel = (o) => o.chiave === (anteprima ? (evidenziata ?? selezionato) : selezionato)
@@ -56,7 +57,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
       <Chip icona={icona} nome={nome} valore={valore} valoreNodo={valoreNodo} frecciaSempre={frecciaSempre} aperto={aperto} extra={extra} compatto={compatto} iconaNascosta={!!avviso} onClick={() => { if (!aperto && anteprima) setEvidenziata(selezionato || null); setAperto(!aperto) }} />
       {avviso && <span className={`absolute top-1/2 left-3 -translate-y-1/2`}>{avviso}</span>}
       {destra && <span className="absolute top-0 right-0">{destra}</span>}
-      <Popup aperto={aperto} onChiudi={chiudi} nome={nome} titolo={titolo} sopra={sopra} destra={popupDestra} larghezza={larghezza}>
+      {finestra ? aperto && finestra(chiudi) : <Popup aperto={aperto} onChiudi={chiudi} nome={nome} titolo={titolo} sopra={sopra} destra={popupDestra} larghezza={larghezza}>
       <div className="px-1.5">
         {filtra && (
           <label className="mb-1.5 flex h-10 items-center gap-2 rounded-lg bg-gray-700 px-2.5 text-gray-400 border border-gray-600 focus-within:border-brace">
@@ -122,7 +123,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
           </div>
         )}
       </div>
-      </Popup>
+      </Popup>}
     </div>
   )
 }

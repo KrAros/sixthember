@@ -20,6 +20,7 @@ import { NATURES }   from '../data/natures.js'
 import { EV_PER_SP, MAX_SP_PER_STAT, MAX_SP_TOTAL } from '../lib/rules.js'
 import { abilitaPerSpecie } from '../lib/abilitaSpecie.js'
 import i18n from '../i18n.js'
+import { mossaAttuale } from '../lib/mosseRinominate.js'
 
 /**
  * ─── SP ⇄ EV ───────────────────────────────────────────────────────────────
@@ -270,14 +271,14 @@ function senzaGenere(name) {
  */
 // Chiavi nate con un refuso: stanno nei set salvati, quindi si traducono qui.
 const ALIAS_MOSSE = {
-  'strength sap': 'strenght sap', 'floral healing': 'floreal healing', 'vise grip': 'vice grip',
+  'floral healing': 'floreal healing', 'vise grip': 'vice grip',
 }
 
 export function findMoveKey(name) {
   if (!name) return null
   // L'apostrofo curvo (’) dei testi incollati vale quello dritto; nei dati alcune chiavi lo
   // tengono («king's shield») e altre no («natures madness»): si prova prima con e poi senza.
-  const slug = String(name).trim().toLowerCase().replace(/’/g, "'")
+  const slug = mossaAttuale(String(name).trim().toLowerCase().replace(/’/g, "'"))
   for (const c of [slug, slug.replace(/-/g, ' '), slug.replace(/'/g, ''), slug.replace(/'/g, '').replace(/-/g, ' ')]) {
     if (movesData[c]) return c
   }

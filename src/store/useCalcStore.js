@@ -23,6 +23,7 @@ import { NATURE_MODIFIERS } from '../data/natures.js'
 import { MAX_SP_PER_STAT, STATI, ABILITA_A_VITA_BASSA } from '../lib/rules.js'
 import pokemonData from '../data/pokemon.json'
 import movesData from '../data/moves.json'
+import { mossaAttuale, mosseAttuali } from '../lib/mosseRinominate.js'
 
 /** Valori di meteo e terreno che l'interfaccia può produrre. */
 const METEO_VALIDI   = ['sun', 'rain', 'sand', 'snow', 'harsh sunshine', 'heavy rain']
@@ -176,6 +177,7 @@ function loadFromLocalStorage() {
         ? team.map(slot => slotConAbilitaValida({
             ...emptyPokemon(),
             ...slot,
+            moves: mosseAttuali(slot?.moves) ?? emptyPokemon().moves,
             abilityFlags: { ...DEFAULT_ABILITY_FLAGS, ...(slot?.abilityFlags || {}) },
           }))
         : emptyTeam()
@@ -248,7 +250,7 @@ const spsValidi = (v) =>
 
 const mosseValide = (v) =>
   Array.isArray(v)
-    ? [0, 1, 2, 3].map(i => testoValido(v[i], movesData))
+    ? [0, 1, 2, 3].map(i => testoValido(mossaAttuale(v[i]), movesData))
     : [null, null, null, null]
 
 // ─── Codifica ────────────────────────────────────────────────────────────────
@@ -673,6 +675,22 @@ const useCalcStore = create((set) => ({
     set((s) => updateSlot(s, team, index, {
       colpiScelti: colpi == null ? null : Math.min(10, Math.max(1, colpi)),
     })),
+
+  // ── Mosse imparabili ──
+  /** Mosse tolte perché la specie non le impara, in attesa che l'avviso venga chiuso. */
+  mosseTolte: [],
+  // `filtraTeam` arriva da fuori: importarlo qui porterebbe gli elenchi nel bundle iniziale.
+  togliMosseImparabili: (filtraTeam, reg) =>
+    set((s) => {
+      const t1 = filtraTeam(s.team1, reg)
+      const t2 = filtraTeam(s.team2, reg)
+      const tolte = [...t1.tolte, ...t2.tolte]
+      // Lo stato stesso, non `{}`: zustand così non avvisa nessuno.
+      if (!tolte.length) return s
+      saveToLocalStorage(t1.slots, t2.slots)
+      return { team1: t1.slots, team2: t2.slots, mosseTolte: [...s.mosseTolte, ...tolte] }
+    }),
+  chiudiMosseTolte: () => set({ mosseTolte: [] }),
 
   // ── Utility: carica un team intero (usato dall'import Showdown) ──
   // Questo è già gestito slot per slot tramite setPokemon/setMove/ecc.,

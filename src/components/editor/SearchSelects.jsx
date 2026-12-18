@@ -20,46 +20,12 @@ import { flagLevetta } from '../../lib/flagLevetta.js'
 import { normalizeAbilityKey } from '../../data/abilityEffects.js'
 import { IconaAbilita, IconaStrumento, IconaCategoria } from './iconeChip.jsx'
 import { useTranslation } from 'react-i18next'
-import i18n from '../../i18n.js'
+import { COLORE_CATEGORIA, corrisponde, precisione, segniMossa } from './mossaComune.js'
+import '../../i18n.js' // avvia i18next anche dove questo componente è l'unico importato (test)
 
 const ALL_POKEMON = Object.keys(pokemonData).sort()
 const ALL_MOVES   = Object.keys(movesData).sort()
 const ALL_ITEMS   = Object.keys(itemsData).sort()
-
-/**
- * ─── LA RICERCA BIDIREZIONALE SENZA L'IMPORT DIRETTO ───────────────────────
- * Questo file importava `it.json` per conto suo, ed era il motivo per cui il
- * locale italiano non poteva uscire dal bundle: anche togliendolo da
- * `i18n.js` sarebbe rientrato da qui.
- *
- * Ora le traduzioni si chiedono a i18next, che tiene in memoria i pacchetti
- * **caricati**. Per un utente italiano sono due — `en` (fallback, sempre nel
- * bundle) e `it` — quindi cercare "terremoto" o "earthquake" funziona
- * entrambe le volte, come prima. Per un utente inglese c'è solo `en`: la
- * ricerca in italiano non è disponibile, il che è coerente con un'interfaccia
- * che è tutta in inglese.
- *
- * Non si usa `t()` in un ciclo: sarebbero ottocento chiamate per battuta.
- * `getResourceBundle` restituisce l'oggetto e il confronto avviene su quello.
- */
-function nomiTradotti(sezione) {
-  const nomi = []
-  for (const lingua of i18n.languages || []) {
-    const pacchetto = i18n.getResourceBundle(lingua, 'translation')
-    if (pacchetto?.[sezione]) nomi.push(pacchetto[sezione])
-  }
-  return nomi
-}
-
-/** true se `chiave` corrisponde alla query in inglese o in una lingua caricata. */
-function corrisponde(chiave, query, sezione) {
-  if (chiave.toLowerCase().includes(query)) return true
-  for (const nomi of nomiTradotti(sezione)) {
-    const tradotto = nomi[chiave]
-    if (tradotto && tradotto.toLowerCase().includes(query)) return true
-  }
-  return false
-}
 
 // ─── PokemonSearch ────────────────────────────────────────────────────────────
 
@@ -189,16 +155,19 @@ export function PokemonSearch({ value, onChange }) {
 
 // ─── MoveSearch ───────────────────────────────────────────────────────────────
 
-// Fisico arancio, speciale viola, stato grigio (come nel mockup del popup mosse).
-// Flag mostrati come badge nella scheda (prioritaria ed effetto secondario no: la priorità ha il suo riquadro).
-const FLAG_MOSSA = ['contact', 'dance', 'sound', 'bullet', 'pulse', 'punch', 'slicing', 'vento', 'bite', 'spread', 'colpi', 'rinculo', 'koSecco', 'potenzaCrescente', 'useDefAsStat']
-const COLORE_CATEGORIA = ['border-orange-400/50 bg-orange-400/15 text-orange-300', 'border-violet-400/50 bg-violet-400/15 text-violet-300', 'border-gray-400/50 bg-gray-400/15 text-gray-300']
-
 export function MoveSearch({ value, onChange, placeholder, ability, slot = null, terreno = null, avversarioConIntimidate = false, apertoIniziale = false }) {
   const { t, i18n } = useTranslation()
   const weather = useCalcStore(s => s.weather)
 
   const moveDetails = movesData[value]
+
+  // La finestra con l'elenco delle mosse imparabili: chunk a parte. Senza (o senza elenco) resta il popup.
+  const [finestraPer, setFinestraPer] = useState(null)
+  // Solo con una specie: il chunk porta con sé gli elenchi, a squadre vuote non serve.
+  const conSpecie = !!slot?.key
+  useEffect(() => {
+    if (conSpecie) import('./finestraPer.js').then(m => setFinestraPer(() => m.default)).catch(() => {})
+  }, [conSpecie])
 
   // Palla Clima: tipo e BP cambiano col meteo. La tabella sta in
   // `lib/rules.js` dalla sessione Q — qui ce n'era una copia con due chiavi in
@@ -229,7 +198,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
   const etichetta = (m) => t(`moves.${m}`, { defaultValue: m.replace(/-/g, ' ') })
   const nomeTipo = (tipo) => t(`types.${TYPE_NAMES[tipo]}`, { defaultValue: TYPE_NAMES[tipo] })
   const filtra = (q) => q.length >= 2
-    ? ALL_MOVES.filter(m => corrisponde(m, q.toLowerCase(), 'moves')).slice(0, 20)
+    ? ALL_MOVES.filter(m => corrisponde(m, q.toLowerCase(), 'moves', i18n)).slice(0, 20)
         .map(m => ({ chiave: m, etichetta: etichetta(m) }))
     : []
 
@@ -242,7 +211,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
     const fx = i18n.exists(`moves_fx.${m}`) ? t(`moves_fx.${m}`) : null
     const celle = [
       [t('editor.power'), d.power > 0 ? d.power : '—'],
-      [t('editor.accuracy'), (d.accuracy ?? 100) > 100 ? '—' : `${d.accuracy ?? 100}%`], // assente = 100% (gen-effetti-mosse)
+      [t('editor.accuracy'), precisione(d)],
       [t('editor.priority'), d.priority ? `${d.priority > 0 ? '+' : ''}${d.priority}` : '0'],
     ]
     return (
@@ -263,7 +232,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
           ))}
         </div>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {FLAG_MOSSA.filter(k => d[k] || (k === 'rinculo' && d.recoil)).map(k => (
+          {segniMossa(d).map(k => (
             <span key={k} className="inline-flex rounded-md border border-brace/40 px-2 text-xs font-medium text-brace">{t(`editor.flag_${k}`)}</span>
           ))}
           {fx && <span className="inline-flex rounded-md border border-amber-300/50 px-2 text-xs font-medium text-amber-300">{t('editor.flag_effect')}</span>}
@@ -272,6 +241,11 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
       </div>
     )
   }
+
+  const nonCalcolata = value && mossaNonCalcolata(value) ? <BadgeNonCalcolata tipo="move" intero /> : null
+
+  // `null` senza specie, senza elenco o finché il chunk non arriva.
+  const finestra = slot?.key && finestraPer?.({ slug: slot.key, value, ability, posto: placeholder, onScegli: onChange, piede: nonCalcolata })
 
   return (
     <div className="flex items-center gap-2 h-9">
@@ -291,7 +265,11 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
           svuota={value ? t('aria.clear_move') : ''}
           apertoIniziale={apertoIniziale}
           avviso={value && mossaNonCalcolata(value) ? <SegnalinoNonCalcolata tipo="move" margine={false} /> : null}
-          piede={value && mossaNonCalcolata(value) ? <BadgeNonCalcolata tipo="move" intero /> : null}
+          piede={<>
+            {nonCalcolata}
+            {slot?.key && <p role="status" className="px-2 py-1 text-xs text-gray-400">{t('editor.moves_unavailable')}</p>}
+          </>}
+          finestra={finestra}
         />
       </div>
       {moveDetails && (
@@ -318,7 +296,7 @@ export function ItemSearch({ value, onChange }) {
   const descrizione = (i) => i18n.exists(`items_desc.${i}`) ? t(`items_desc.${i}`) : undefined
   // Come prima: dal secondo carattere, venti risultati al massimo.
   const filtra = (q) => q.length >= 2
-    ? ALL_ITEMS.filter(i => corrisponde(i, q.toLowerCase(), 'items')).slice(0, 20)
+    ? ALL_ITEMS.filter(i => corrisponde(i, q.toLowerCase(), 'items', i18n)).slice(0, 20)
         .map(i => ({ chiave: i, etichetta: nomeStrumento(t, i), descrizione: descrizione(i) }))
     : value ? [{ chiave: value, etichetta: nomeStrumento(t, value), descrizione: descrizione(value) }] : [] // a campo vuoto resta visibile lo strumento scelto, come nel mockup
   return (

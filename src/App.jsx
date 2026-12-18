@@ -4,6 +4,8 @@
 import { useRef, lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useCalcStore from './store/useCalcStore'
+import useReg, { regDecisa } from './store/useReg'
+import { caricaElenchi } from './lib/caricaElenchi.js'
 import TopBar from './components/TopBar'
 import DamageTable from './components/DamageTable'
 import TeamEditor from './components/TeamEditor'
@@ -22,6 +24,7 @@ import { selezioneOrfana } from './lib/selezioneVoce'
 
 // Il dettaglio (e ReportPanel con lui) si scarica al primo clic su una cella.
 const PannelloDettaglio = lazy(() => import('./components/PannelloDettaglio.jsx'))
+const AvvisoMosseTolte = lazy(() => import('./components/AvvisoMosseTolte.jsx'))
 
 
 
@@ -63,6 +66,25 @@ function App() {
   const rifiutaLink     = useCalcStore(s => s.rifiutaLink)
   const setTeam1Focus = useCalcStore(s => s.setTeam1Focus)
   const setTeam2Focus = useCalcStore(s => s.setTeam2Focus)
+
+  // Mosse che la specie non impara: un solo controllo per tutti gli ingressi, sulle squadre a schermo.
+  // Con `subscribe` App non si ridisegna a ogni modifica di una squadra.
+  const reg = useReg(s => s.reg)
+  const setCaricati = useReg(s => s.setCaricati)
+  const mosseTolte = useCalcStore(s => s.mosseTolte.length > 0)
+  useEffect(() => {
+    const controlla = () => {
+      const { team1, team2 } = useCalcStore.getState()
+      if (!regDecisa() || ![...team1, ...team2].some(p => p?.moves?.some(Boolean))) return
+      caricaElenchi()
+        .then(m => useCalcStore.getState().togliMosseImparabili(m.filtraTeam, useReg.getState().reg))
+        .catch(() => {}) // senza elenchi non si toglie nulla
+    }
+    controlla()
+    return useCalcStore.subscribe((s, prima) => {
+      if (s.team1 !== prima.team1 || s.team2 !== prima.team2) controlla()
+    })
+  }, [reg, setCaricati])
 
   // In useCallback perché `DamageTable` la usa dentro il proprio useCallback:
   // se cambiasse identità a ogni render di App — e App rirende a ogni
@@ -177,6 +199,14 @@ function App() {
                 {t('ui.dismiss')}
               </button>
             </div>
+          )}
+
+          {mosseTolte && (
+            <ErrorBoundary>
+              <Suspense fallback={null}>
+                <AvvisoMosseTolte />
+              </Suspense>
+            </ErrorBoundary>
           )}
 
           <ControlBar />

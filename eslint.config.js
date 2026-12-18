@@ -10,7 +10,7 @@ export default defineConfig([
   // nostra specifica scritta: non li modifichiamo mai, quindi non ha senso
   // applicarci le nostre regole di stile. Senza questa riga `npm run lint`
   // riporta 689 errori di codice altrui e diventa inutilizzabile in CI.
-  globalIgnores(['dist', 'vendor']),
+  globalIgnores(['dist', 'vendor', '.claude', '.superpowers']),
   {
     // Gli script di tooling girano in Node, non nel browser: hanno process,
     // console e i moduli node:*. Senza questo blocco `npm run lint` li segnala.

@@ -19,7 +19,7 @@ import fs from 'node:fs'
 
 const norm = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, '')
 // Tre mosse del catalogo hanno il nome scritto male rispetto a Showdown.
-const ALIAS = { vicegrip: 'visegrip', florealhealing: 'floralhealing', strenghtsap: 'strengthsap' }
+const ALIAS = { vicegrip: 'visegrip', florealhealing: 'floralhealing' }
 const ps = Object.values(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')))
 const idx = new Map(ps.map(m => [norm(m.name), m]))
 const mosse = JSON.parse(fs.readFileSync('src/data/moves.json', 'utf8'))

@@ -5,7 +5,7 @@
 ## Overview
 La logica di dominio dell'app senza React e senza accesso diretto allo store: formule del danno, preparazione dei due lati, matrice, regole del gioco, registro dei regolamenti, e le funzioni pure che i componenti chiamano (indirizzo `#c=`, link `?share=`, tastiera, segnalazione). Quasi tutti i file sono funzioni pure, così si provano in node senza DOM (test SSR). Il motore vero (`calculateDamage`) sta fuori, in `src/calcEngine.js`: qui ci sono le regole e i pezzi che usa.
 
-Cartella piatta: 32 file, nessuna sottocartella.
+Cartella piatta: 35 file, nessuna sottocartella.
 
 ## Interface
 - **Regole e tabelle del gioco**: `rules.js` (tipo di Weather Ball, abilità -ate, Forecast e Mimicry, SP ed EV, boost, meteo canonico, schermi, potenze speciali per Gyro Ball, Flail, Low Kick, Fling e simili, danni fissi, stati, orbi a doppio tipo, `mossaEntraNelCalcolo`); `stats.js` (`calcStat`, `getBaseStat`, `getNatureModifier`); `modifiers.js` (`pokeRound`, `chainMods`, tabella `MOD` in virgola fissa 4096).
@@ -13,6 +13,7 @@ Cartella piatta: 32 file, nessuna sottocartella.
 - **Dal motore alla schermata**: `battleState.js` (`buildAttackerInput`, `buildDefenderInput`, `buildField`, `buildMatchup`); `matrice.js` (`costruisciMatrice`, `calcolaCella`); `statMostrata.js` (colonna «Mod»); `potenzaMostrata.js` (potenza mostrata nell'editor); `ordineCumulativo.js`; `immuneLabel.js`; `psSlot.js`; `contatoreSP.js`.
 - **Regolamenti**: `reg.js` (stagioni, `regPredefinita`, `regConSetPiuRecente`); `regSpecie.js` (specie per reg o stagione, da importare solo dove serve); `gap.js` (badge «non calcolata»).
 - **Squadre e set**: `libreriaTeam.js` (squadre salvate), `setPersonali.js` (set personali), `scegliPreset.js`, `abilitaSpecie.js`, `formaMega.js`, `flagLevetta.js`, `modificatori.js`, `condizioni.js`.
+- **Mosse imparabili**: `elenchiMosse.js` (`elencoDi`, `filtraTeam`); `caricaElenchi.js` (lo carica a richiesta); `mosseRinominate.js` (converte le chiavi di mossa rinominate, a ogni lettura di dati salvati).
 - **Indirizzi e link**: `linkCompatto.js` (formato `v2.` del link `?share=`), `selezioneUrl.js` e `selezioneVoce.js` (indirizzo `#c=…` e selezione delle celle), `dettaglio.js` (pannello laterale e vista piena), `popupTastiera.js` (frecce e Tab nei popup).
 - **Servizio**: `novitaVista.js` (apertura di «Novità»), `segnalazione.js` («Segnala un problema»), `debugBus.js` (log di debug con `?debug=yes`).
 
@@ -26,6 +27,7 @@ Cartella piatta: 32 file, nessuna sottocartella.
 - **Divergenze volute dal riferimento** registrate in `src/__tests__/divergenzeAggiudicate.test.js` (Rock Head e contraccolpo, Supersweet Syrup, Battle Bond) e in `parentalBond.test.js` (`MOSSE_SENZA_PARENTAL_BOND`): non si «correggono». [damage.js, preparazione.js, rules.js]
 - **`statMostrata` è la fonte unica della colonna «Mod»** e copia l'ordine delle catene di `calcEngine.js`; un test lo confronta col motore. [statMostrata.js]
 - **`regSpecie.js` fuori dal bundle d'ingresso**: `reg.js` non deve importarlo (582 slug in più). [regSpecie.js, reg.js]
+- **`learnsets.json` fuori dal bundle d'ingresso**: `elenchiMosse.js` si importa solo da un chunk a richiesta (`caricaElenchi`, finestra delle mosse). [elenchiMosse.js]
 - **`gapNoti.json` contiene solo chiavi** (più il blocco `meta`, senza le righe di prova); `mossaEntraNelCalcolo` ha due lettori (il motore e `scripts/gen-gap-noti.mjs`) e va tenuta in una copia sola. [gap.js, rules.js]
 - **Salvataggi**: `persistSavedTeams` e `saveCustomSets` restituiscono `true`/`false`; chi chiama deve dirlo a chi usa l'app. Nome squadra non vuoto, al massimo 40 caratteri, unico, al massimo 20 squadre. [libreriaTeam.js, setPersonali.js]
 - **Link `?share=` (`v2.`)**: chiavi di 1-3 lettere minuscole, valori senza `* ~ ! ,`; `leggiCompatto` lancia errore se manca il prefisso e il chiamante lo cattura. [linkCompatto.js]
@@ -34,7 +36,7 @@ Cartella piatta: 32 file, nessuna sottocartella.
 - **Quasi nessuno**: le funzioni sono pure e non modificano gli argomenti.
 - **`localStorage`**: `sixth_ember_saved_teams` (`libreriaTeam.js`), `sixth_ember_custom_sets` (`setPersonali.js`), `sixth_ember_novita_vista` (`novitaVista.js`, che legge anche `lang`, `vgc-overwhelm-teams` e scorre le chiavi `sixth_ember_*`).
 - **Cronologia del browser**: `dettaglio.js` e `selezioneVoce.js` chiamano `pushState`, `replaceState` e `history.back()` sull'oggetto `win` che ricevono.
-- **Stato di modulo**: `debugBus.js` tiene l'ultimo log e gli iscritti, e programma le notifiche con `requestAnimationFrame` (ripiego `setTimeout`); `IS_DEBUG` legge l'indirizzo una volta all'import.
+- **Stato di modulo**: `caricaElenchi.js` tiene la promessa del caricamento (se fallisce si riprova ricaricando); `debugBus.js` tiene l'ultimo log e gli iscritti, e programma le notifiche con `requestAnimationFrame` (ripiego `setTimeout`); `IS_DEBUG` legge l'indirizzo una volta all'import.
 - **Data di sistema**: `reg.js` legge `new Date()` come valore predefinito; `libreriaTeam.js` la usa per id e data di una squadra.
 - **Al caricamento**: `reg.js` importa `regChampions.json` (entra nel bundle d'ingresso); `gap.js`, `psSlot.js`, `abilitaSpecie.js` e `ordineCumulativo.js` costruiscono insiemi dai dati.
 - **Ciclo di import**: `rules.js` e `src/data/itemEffects.js` si importano a vicenda; funziona perché `ITEM_EFFECTS` si legge dentro le funzioni, non al caricamento.

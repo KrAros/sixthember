@@ -54,7 +54,7 @@ const ALIAS_SPECIE = {
   'Tatsugiri-Droopy': 'tatsugiri', 'Tatsugiri-Stretchy': 'tatsugiri',
 }
 const ALIAS_MOSSE = {
-  'strength sap': 'strenght sap', 'floral healing': 'floreal healing', 'vise grip': 'vice grip',
+  'floral healing': 'floreal healing', 'vise grip': 'vice grip',
 }
 const id = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '')
 const strumenti = new Map(Object.keys(items).map(k => [id(k), k]))

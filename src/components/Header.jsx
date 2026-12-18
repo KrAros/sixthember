@@ -95,7 +95,7 @@ export default function Header() {
 
       {/* ── SINISTRA: logo «il sei» (stesso disegno di public/favicon.svg) + nome ── */}
       <div className="flex items-center gap-3 min-w-0">
-        <span className="flex items-center gap-2 text-sm font-medium whitespace-nowrap">
+        <span className="flex items-center gap-1.5 sm:gap-2 text-sm font-medium whitespace-nowrap">
           <svg aria-hidden="true" viewBox="0 0 32 32" className="size-5 shrink-0 text-brace fill-none stroke-current">
             <circle cx="16" cy="19" r="10" strokeWidth="3.6" />
             <path d="M6 19C6 11 12 4 21 3" strokeWidth="3.6" strokeLinecap="round" />

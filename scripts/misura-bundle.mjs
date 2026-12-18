@@ -70,9 +70,11 @@ const DIST = path.join(RADICE, 'dist')
  * traduzioni di «Segnala un problema» e il pulsante nel footer (la finestra è
  * già in un chunk a parte) sforavano di 0,27 kB. Poi a 215 (16/12/2026), su sua
  * decisione: il controllo di apertura di «Novità» sforava di 0,95 kB. Il catalogo
- * flag in un chunk a parte resta la prossima mossa se si sfora ancora.
+ * flag in un chunk a parte resta la prossima mossa se si sfora ancora. Poi a 216
+ * (18/12/2026), su sua decisione: le mosse imparabili (controllo, avviso e
+ * aggancio della finestra mosse) sforavano di 0,30 kB.
  */
-export const SOGLIA_KB = 215
+export const SOGLIA_KB = 216
 
 /**
  * I file JS che `index.html` fa scaricare subito: il modulo d'ingresso e i
