@@ -371,7 +371,7 @@ export const META_PRESETS = [
     item: 'focus sash',
     ability: 'defiant',
     sps: [2, 32, 0, 0, 0, 32],
-    moves: ['fake-out', 'close-combat', 'phantom-force', 'protect'],
+    moves: ['close-combat', 'phantom-force', 'protect'],
     reg: 'M-B',
   },
   {

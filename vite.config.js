@@ -149,8 +149,8 @@ export default defineConfig({
           // comunque, perché l'id porta la query in coda. Il guscio finisce
           // nel chunk d'ingresso (3,1 kB) e il catalogo diventa un chunk
           // pigro suo, che è esattamente quello che si voleva.
-          // `presetNcp.json` è caricato a richiesta: nominarlo qui lo renderebbe eager.
-          if (id.includes('/src/data/') && !id.includes('presetNcp')) return 'dati'
+          // `presetNcp.json` e `learnsets.json` sono caricati a richiesta: nominarli qui li renderebbe eager.
+          if (id.includes('/src/data/') && !id.includes('presetNcp') && !id.includes('learnsets')) return 'dati'
           if (id.includes('node_modules')) return 'vendor'
         },
       },
@@ -165,7 +165,7 @@ export default defineConfig({
   // `react-dom/server`, che in node funziona senza DOM.
   test: {
     environment: 'node',
-    include: ['src/**/*.test.{js,jsx}'],
+    include: ['src/**/*.test.{js,jsx}', 'scripts/**/*.test.js'],
 
     /**
      * Copertura (`npm run test:coverage`). Le soglie stanno appena sotto i valori

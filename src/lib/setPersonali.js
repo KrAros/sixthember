@@ -2,6 +2,8 @@
 // Copyright (C) 2026 KrAros
 
 // Letti sia dal menù dei set (eager) sia dalla modale (lazy): stanno qui per non far dipendere l'una dall'altra.
+import { mosseAttuali } from './mosseRinominate.js'
+
 // ── Costante localStorage ──────────────────────────────────────────────────
 const LS_CUSTOM_SETS = 'sixth_ember_custom_sets'
 
@@ -10,7 +12,9 @@ const LS_CUSTOM_SETS = 'sixth_ember_custom_sets'
 export function loadCustomSets() {
   try {
     const raw = localStorage.getItem(LS_CUSTOM_SETS)
-    return raw ? JSON.parse(raw) : {}
+    const tutti = raw ? JSON.parse(raw) : {}
+    for (const set of Object.values(tutti).flat()) if (set?.moves) set.moves = mosseAttuali(set.moves)
+    return tutti
   } catch { return {} }
 }
 

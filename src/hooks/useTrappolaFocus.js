@@ -4,7 +4,9 @@
 import { useEffect } from 'react'
 import { trappolaTab } from '../lib/popupTastiera.js'
 
-const FOCALIZZABILI = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+// `tabindex="-1"` non è una tappa di Tab nemmeno su un bottone (righe della finestra mossa).
+const FOCALIZZABILI = ['button:not([disabled])', 'input:not([disabled])', 'textarea:not([disabled])', 'select:not([disabled])', '[tabindex]']
+  .map(s => `${s}:not([tabindex="-1"])`).join(', ')
 
 /**
  * La trappola del focus di FinestraModale, condivisa col dettaglio della matrice.

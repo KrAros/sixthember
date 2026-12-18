@@ -2,13 +2,16 @@
 // Copyright (C) 2026 KrAros
 
 // La Libreria team in localStorage: la usano l'editor (eager) e la finestra (lazy).
+import { mosseAttuali } from './mosseRinominate.js'
+
 const LS_SAVED_TEAMS = 'sixth_ember_saved_teams'
 export const MAX_SAVED_TEAMS = 20
 
 export function loadSavedTeams() {
   try {
     const raw = localStorage.getItem(LS_SAVED_TEAMS)
-    return raw ? JSON.parse(raw) : []
+    const squadre = raw ? JSON.parse(raw) : []
+    return squadre.map(sq => ({ ...sq, slots: sq.slots?.map(s => s?.moves ? { ...s, moves: mosseAttuali(s.moves) } : s) }))
   } catch {
     return []
   }

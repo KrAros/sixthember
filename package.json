@@ -1,7 +1,7 @@
 {
   "name": "the-sixth-ember",
   "private": true,
-  "version": "0.12.2",
+  "version": "0.13.0",
   "type": "module",
   "description": "Calcolatore di danno per Pokémon Champions — VGC doppi, livello 50, sistema SP",
   "license": "UNLICENSED",
@@ -48,6 +48,8 @@
     "og:gen": "node scripts/gen-og-image.mjs",
     "roster:gen": "node scripts/gen-roster.mjs",
     "roster:report": "node scripts/gen-roster.mjs --report",
+    "learnsets:gen": "node scripts/gen-learnsets.mjs",
+    "learnsets:report": "node scripts/gen-learnsets.mjs --report",
     "bundle:check": "node scripts/misura-bundle.mjs --check",
     "bundle:report": "node scripts/misura-bundle.mjs --report",
     "font:check": "node scripts/controlla-font.mjs",

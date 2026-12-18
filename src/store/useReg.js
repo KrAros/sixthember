@@ -72,6 +72,16 @@ export function regIniziale() {
   return regConSetPiuRecente(REG_CON_SET) ?? TUTTE
 }
 
+/** La reg è decisa: scelta e salvata dall'utente, o derivata dopo l'arrivo di tutti i set. */
+export function regDecisa() {
+  if (useReg.getState().setCaricati) return true
+  try {
+    return VALIDE.has(localStorage.getItem(LS_KEY))
+  } catch {
+    return false
+  }
+}
+
 const useReg = create((set) => ({
   reg: regIniziale(),
   // Diventa vero quando i set caricati a parte sono arrivati: chi li mostra si ridisegna.
